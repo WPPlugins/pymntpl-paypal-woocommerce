@@ -1,0 +1,49 @@
+=== Payment Plugins for PayPal WooCommerce ===
+Contributors: mr.clayton
+Tags: paypal, paylater, venmo, credit cards
+Requires at least: 4.7
+Tested up to: 5.9
+Requires PHP: 7.2
+Stable tag: 1.0.0
+Copyright: Payment Plugins
+License: GPLv2 or later
+License URI: http://www.gnu.org/licenses/gpl-2.0.html
+
+== Description ==
+Developed exclusively between Payment Plugins and PayPal, PayPal for WooCommerce integrates with PayPal's newest API's.
+To boost conversion rates, you can offer PayPal, Pay Later, Venmo, or credit cards on your site. There are many supported features so
+merchants can tweak the plugin to suit their business needs.
+
+= Supports =
+- WooCommerce Subscriptions
+- WooCommerce Pre-Orders
+- WooCommerce Blocks
+- WooFunnels AeroCheckout and Upsell
+- Integrates with [Payment Plugins for Stripe WooCommerce](https://wordpress.org/plugins/woo-stripe-payment/)
+- [CheckoutWC](https://www.checkoutwc.com/)
+
+= Payment Plugins is an official PayPal Partner =
+
+== Screenshots ==
+1. Offer payment buttons and display Pay Later messaging on product pages
+2. Offer payment buttons and display Pay Later messaging on the cart page
+3. Customize the checkout page button location
+4. Customize the checkout page button location
+5. Express payment buttons on the checkout page
+6. Easily connect your PayPal account to your WooCommerce store
+7. Lots of options for customizing the Pay Later messaging
+
+== Frequently Asked Questions ==
+= How do I test the plugin? =
+The plugin has a sandbox option, where you can test payments. Our documentation shows you how to setup a Sandbox account.
+[Documentation](https://docs.paymentplugins.com/wc-paypal/config/#/create_sandbox_account)
+
+= How do I connect my PayPal account? =
+Our documentation has a step by step guide on how to connect the plugin to your PayPal account. [Documentation](https://docs.paymentplugins.com/wc-paypal/config/#/connect)
+
+= Who is Payment Plugins =
+Payment Plugins is the team behind several of the highest reviewed and installed Payment integrations for WooCommerce.
+
+== Changelog ==
+= 1.0.0- 5/4/22 =
+* Initial release

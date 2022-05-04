@@ -1,0 +1,46 @@
+<?php
+
+
+namespace PaymentPlugins\WooCommerce\PPCP;
+
+
+class Constants {
+
+	const PARTNER_ID = 'PaymentPlugins_PCP';
+
+	const AUTHORIZATION_ID = '_ppcp_authorization_id';
+
+	const ORDER_ID = '_ppcp_paypal_order_id';
+
+	const PPCP_ENVIRONMENT = '_ppcp_environment';
+
+	const ENVIRONMENT = 'environment';
+
+	const BILLING_AGREEMENT_ID = '_billing_agreement_id';
+
+	const CHECKOUT = 'checkout';
+
+	const VAULT = 'vault';
+
+	const PAYER_ID = '_paypal_payer_id';
+
+	const PAYPAL_FEE = '_paypal_fee';
+
+	const PAYPAL_NET = '_paypal_net';
+
+	const PAYPAL_REFUND = '_paypal_refund';
+
+	const ADDRESS_MAPPINGS = [
+		'address_1' => 'address_line_1',
+		'address_2' => 'address_line_2',
+		'state'     => 'admin_area_1',
+		'city'      => 'admin_area_2',
+		'postcode'  => 'postal_code',
+		'country'   => 'country_code'
+	];
+
+	const VERSION_KEY = 'wc_ppcp_version';
+
+	const INSTALL_PROCESS = 'wc_ppcp_install_process';
+
+}

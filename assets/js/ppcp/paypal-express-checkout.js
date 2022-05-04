@@ -1,0 +1,63 @@
+import {CheckoutGateway, BaseGateway} from '../payments/classes';
+import $ from 'jquery';
+import cart from '@ppcp/cart';
+
+class PayPalExpressCheckoutGateway extends CheckoutGateway {
+
+    initialize() {
+        BaseGateway.prototype.initialize.apply(this, arguments);
+        $(document.body).on('updated_checkout', this.updatedCheckout.bind(this));
+    }
+
+    updatedCheckout() {
+        BaseGateway.prototype.initialize.apply(this, arguments);
+        this.paymentMethodSelected();
+    }
+
+    paymentMethodSelected() {
+
+    }
+
+    getButtonContainer() {
+        if (this.settings?.expressElement) {
+            const container = document.querySelector(this.settings.expressElement);
+            if (container) {
+                return container;
+            }
+        }
+        return document.getElementById('wc-ppcp-express-button');
+    }
+
+    onInit(source, data, actions) {
+
+    }
+
+    onClick(data, actions) {
+        $('[name="terms"]').prop('checked', true).trigger('change');
+        $(`[name="payment_method"][value="${this.id}"]`).prop("checked", true).trigger('click');
+    }
+
+    getFunding() {
+        const funding = [];
+        if (this.isFundingActive('paypal') && this.isSectionEnabled('paypal', 'express_checkout')) {
+            funding.push(paypal.FUNDING.PAYPAL);
+        }
+        if (this.isFundingActive('paylater') && this.isSectionEnabled('paylater', 'express_checkout')) {
+            funding.push(paypal.FUNDING.PAYLATER);
+        }
+        if (this.isFundingActive('venmo') && this.isSectionEnabled('venmo', 'express_checkout')) {
+            funding.push(paypal.FUNDING.VENMO);
+        }
+        if (this.isFundingActive('card') && this.isSectionEnabled('credit_card', 'express_checkout')) {
+            funding.push(paypal.FUNDING.CARD);
+        }
+        return funding;
+    }
+
+    createButton() {
+        super.createButton();
+        this.$button?.show();
+    }
+}
+
+new PayPalExpressCheckoutGateway(cart, {id: 'ppcp', context: 'checkout'});

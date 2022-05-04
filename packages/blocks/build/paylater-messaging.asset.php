@@ -1,0 +1,1 @@
+<?php return array('dependencies' => array('wc-blocks-checkout', 'wc-ppcp-utils', 'wc-settings', 'wp-element', 'wp-plugins', 'wp-polyfill'), 'version' => 'fd0c7bf86aa82a2202ff0eb04737b1e0');
