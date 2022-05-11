@@ -35,7 +35,7 @@ class Main {
 
 	private $container;
 
-	private $version = '1.0.0';
+	private $version;
 
 	private $path;
 

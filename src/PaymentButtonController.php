@@ -66,7 +66,7 @@ class PaymentButtonController {
 	public function render_cart_buttons() {
 		$payment_methods = $this->payment_gateways->get_cart_payment_gateways();
 		if ( is_ajax() ) {
-			$data = apply_filters( 'wc_ppcp_cart_data', [ 'cart' => Utils::get_cart_data( WC()->cart ) ] );
+			$data = apply_filters( 'wc_ppcp_cart_data', Utils::get_cart_data( WC()->cart ) );
 			$this->assets_data->print_data( 'wcPPCPCartData', $data );
 		}
 		if ( $this->render_cart_buttons && count( $payment_methods ) > 0 ) {
@@ -91,7 +91,7 @@ class PaymentButtonController {
 	public function get_order_review_fragments( $fragments ) {
 		if ( isset( $fragments['.woocommerce-checkout-payment'] ) ) {
 			ob_start();
-			$data = apply_filters( 'wc_ppcp_cart_data', [ 'cart' => Utils::get_cart_data( WC()->cart ) ] );
+			$data = apply_filters( 'wc_ppcp_cart_data', Utils::get_cart_data( WC()->cart ) );
 			$this->assets_data->print_data( 'wcPPCPCartData', $data );
 			$data                                       = ob_get_clean();
 			$fragments['.woocommerce-checkout-payment'] .= $data;

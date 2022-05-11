@@ -2,16 +2,16 @@
 # This file is distributed under the same license as the Payment Plugins for PayPal WooCommerce plugin.
 msgid ""
 msgstr ""
-"Project-Id-Version: Payment Plugins for PayPal WooCommerce 1.0.0\n"
+"Project-Id-Version: Payment Plugins for PayPal WooCommerce 1.0.1\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/pymntpl-paypal-woocommerce\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2022-05-04T23:56:59+00:00\n"
+"POT-Creation-Date: 2022-05-11T19:58:45+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"X-Generator: WP-CLI 2.5.0\n"
+"X-Generator: WP-CLI 2.6.0\n"
 "X-Domain: pymntpl-paypal-woocommerce\n"
 
 #. Plugin Name of the plugin
@@ -107,55 +107,55 @@ msgstr ""
 msgid "The location of the payment buttons in relation to the Add to Cart button."
 msgstr ""
 
-#: src/Admin/Settings/AdvancedSettings.php:10
-#: src/Admin/Settings/AdvancedSettings.php:18
+#: src/Admin/Settings/AdvancedSettings.php:12
+#: src/Admin/Settings/AdvancedSettings.php:20
 msgid "Advanced Settings"
 msgstr ""
 
-#: src/Admin/Settings/AdvancedSettings.php:25
+#: src/Admin/Settings/AdvancedSettings.php:27
 msgid "This is the business name that is displayed in the PayPal popup."
 msgstr ""
 
-#: src/Admin/Settings/AdvancedSettings.php:28
+#: src/Admin/Settings/AdvancedSettings.php:30
 msgid "Refund On Cancel"
 msgstr ""
 
-#: src/Admin/Settings/AdvancedSettings.php:33
+#: src/Admin/Settings/AdvancedSettings.php:35
 msgid "If enabled, the plugin will process a payment cancellation or refund within PayPal when the order's status is set to cancelled."
 msgstr ""
 
-#: src/Admin/Settings/AdvancedSettings.php:37
+#: src/Admin/Settings/AdvancedSettings.php:39
 msgid "Capture On Complete"
 msgstr ""
 
-#: src/Admin/Settings/AdvancedSettings.php:42
+#: src/Admin/Settings/AdvancedSettings.php:44
 msgid "If enabled, the plugin will capture authorized payments when the order's status is set to complete."
 msgstr ""
 
-#: src/Admin/Settings/AdvancedSettings.php:46
+#: src/Admin/Settings/AdvancedSettings.php:48
 msgid "Cart Button Location"
 msgstr ""
 
-#: src/Admin/Settings/AdvancedSettings.php:50
-#: src/Admin/Settings/AdvancedSettings.php:61
+#: src/Admin/Settings/AdvancedSettings.php:52
+#: src/Admin/Settings/AdvancedSettings.php:63
 #: src/Admin/Settings/PayLaterMessageSettings.php:434
 msgid "Below checkout button"
 msgstr ""
 
-#: src/Admin/Settings/AdvancedSettings.php:51
-#: src/Admin/Settings/AdvancedSettings.php:62
+#: src/Admin/Settings/AdvancedSettings.php:53
+#: src/Admin/Settings/AdvancedSettings.php:64
 msgid "Above checkout button"
 msgstr ""
 
-#: src/Admin/Settings/AdvancedSettings.php:54
+#: src/Admin/Settings/AdvancedSettings.php:56
 msgid "The location of the payment buttons in relation to the Proceed to checkout button."
 msgstr ""
 
-#: src/Admin/Settings/AdvancedSettings.php:57
+#: src/Admin/Settings/AdvancedSettings.php:59
 msgid "Mini-Cart Button Location"
 msgstr ""
 
-#: src/Admin/Settings/AdvancedSettings.php:65
+#: src/Admin/Settings/AdvancedSettings.php:67
 msgid "The location of the payment buttons in relation to the mini-cart checkout button."
 msgstr ""
 
@@ -685,7 +685,7 @@ msgstr ""
 msgid "Please select a shipping method for your order."
 msgstr ""
 
-#: src/Integrations/WooCommerceSubscriptions.php:122
+#: src/Integrations/WooCommerceSubscriptions.php:123
 msgid "Error saving payment method for subscription. Reason: %s"
 msgstr ""
 

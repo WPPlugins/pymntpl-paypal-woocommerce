@@ -5,7 +5,7 @@
         'type' => 'library',
         'install_path' => __DIR__ . '/../../',
         'aliases' => array(),
-        'reference' => 'bea5e8e27a91e08dd809efeaed8da37e23b33d91',
+        'reference' => '6d5bc3174ec7f9fab72a3ef1285aaa5cbce86e0d',
         'name' => '__root__',
         'dev' => false,
     ),
@@ -16,7 +16,7 @@
             'type' => 'library',
             'install_path' => __DIR__ . '/../../',
             'aliases' => array(),
-            'reference' => 'bea5e8e27a91e08dd809efeaed8da37e23b33d91',
+            'reference' => '6d5bc3174ec7f9fab72a3ef1285aaa5cbce86e0d',
             'dev_requirement' => false,
         ),
         'guzzlehttp/guzzle' => array(
@@ -47,14 +47,12 @@
             'dev_requirement' => false,
         ),
         'paymentplugins/paypal-php-sdk' => array(
-            'pretty_version' => 'dev-main',
-            'version' => 'dev-main',
+            'pretty_version' => 'dev-release',
+            'version' => 'dev-release',
             'type' => 'library',
             'install_path' => __DIR__ . '/../paymentplugins/paypal-php-sdk',
-            'aliases' => array(
-                0 => '9999999-dev',
-            ),
-            'reference' => '8c0846e5b7b4d81969c00554294238829f320db3',
+            'aliases' => array(),
+            'reference' => 'b70fba20e08c13521b19bba051b01eb6c75b46ee',
             'dev_requirement' => false,
         ),
         'psr/http-client' => array(

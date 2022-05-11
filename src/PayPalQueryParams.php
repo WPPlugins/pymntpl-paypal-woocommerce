@@ -32,6 +32,9 @@ class PayPalQueryParams {
 
 	public $flow = 'checkout';
 
+	/**
+	 * @var \PaymentPlugins\WooCommerce\PPCP\ContextHandler
+	 */
 	protected $context_handler;
 
 	public function __construct( AssetDataApi $asset_data, APISettings $api_settings ) {
@@ -95,9 +98,10 @@ class PayPalQueryParams {
 		$this->intent              = 'capture';
 
 		if ( $this->context_handler->is_order_pay() ) {
-			global $wp;
-			$order          = wc_get_order( absint( $wp->query_vars['order-pay'] ) );
-			$this->currency = $order->get_currency();
+			$order = Utils::get_order_from_query_vars();
+			if ( $order ) {
+				$this->currency = $order->get_currency();
+			}
 		}
 
 		if ( $this->flow == 'vault' ) {

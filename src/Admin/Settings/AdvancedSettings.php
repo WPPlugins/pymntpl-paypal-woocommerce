@@ -6,6 +6,8 @@ class AdvancedSettings extends AbstractSettings {
 
 	public $id = 'ppcp_advanced';
 
+	protected $tab_label_priority = 20;
+
 	public function __construct( ...$args ) {
 		$this->tab_label = __( 'Advanced Settings', 'pymntpl-paypal-woocommerce' );
 		parent::__construct( ...$args );

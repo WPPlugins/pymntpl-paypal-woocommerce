@@ -88,7 +88,7 @@ class AssetDataApi {
 			$data['product'] = Utils::get_product_data( $product );
 		}
 		if ( isset( $wp->query_vars['order-pay'] ) ) {
-			$order = wc_get_order( absint( $wp->query_vars['order-pay'] ) );
+			$order = Utils::get_order_from_query_vars();
 			if ( $order ) {
 				$data['order'] = Utils::get_order_data( $order );
 			}

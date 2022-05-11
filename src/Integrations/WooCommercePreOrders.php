@@ -14,6 +14,7 @@ use PaymentPlugins\WooCommerce\PPCP\PaymentResult;
 use PaymentPlugins\WooCommerce\PPCP\Payments\Gateways\AbstractGateway;
 use PaymentPlugins\WooCommerce\PPCP\Rest\Routes\CartCheckout;
 use PaymentPlugins\WooCommerce\PPCP\Utilities\PayPalFee;
+use PaymentPlugins\WooCommerce\PPCP\Utils;
 use PaymentPlugins\WooCommerce\PPCP\WPPayPalClient;
 
 class WooCommercePreOrders implements PluginIntegrationType {
@@ -55,8 +56,7 @@ class WooCommercePreOrders implements PluginIntegrationType {
 				$flow = Constants::VAULT;
 			}
 		} elseif ( $context->is_order_pay() ) {
-			global $wp;
-			$order = wc_get_order( absint( $wp->query_vars['order-pay'] ) );
+			$order = Utils::get_order_from_query_vars();
 			if ( \WC_Pre_Orders_Order::order_contains_pre_order( $order ) ) {
 				$flow = Constants::VAULT;
 			}

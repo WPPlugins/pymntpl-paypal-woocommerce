@@ -12,7 +12,7 @@ class PayLaterMessageSettings extends AbstractSettings {
 
 	public $id = 'ppcp_paylater_message';
 
-	protected $tab_label_priority = 30;
+	protected $tab_label_priority = 40;
 
 	private $supported_currencies = [ 'USD', 'GBP', 'EUR', 'AUD' ];
 

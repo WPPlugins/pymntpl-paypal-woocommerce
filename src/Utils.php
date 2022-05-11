@@ -118,4 +118,14 @@ class Utils {
 		];
 	}
 
+	public static function get_order_from_query_vars() {
+		global $wp;
+		$order = null;
+		if ( isset( $wp->query_vars['order-pay'] ) ) {
+			$order = wc_get_order( absint( $wp->query_vars['order-pay'] ) );
+		}
+
+		return $order;
+	}
+
 }

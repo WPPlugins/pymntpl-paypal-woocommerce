@@ -22,7 +22,7 @@ class PageController {
 		add_action( 'admin_enqueue_scripts', [ $this, 'add_assets' ] );
 		add_action( 'wc_ppcp_admin_section_main', [ $this, 'render_main_page' ] );
 		add_action( 'wc_ppcp_admin_section_support', [ $this, 'render_support_page' ] );
-		add_action( 'admin_init', [ $this, 'maybe_add_deactivation_scripts' ] );
+		add_action( 'admin_enqueue_scripts', [ $this, 'maybe_add_deactivation_scripts' ] );
 	}
 
 	public function add_assets() {

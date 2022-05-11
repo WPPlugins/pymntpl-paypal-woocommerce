@@ -16,6 +16,7 @@ use PaymentPlugins\WooCommerce\PPCP\Rest\Routes\AbstractRoute;
 use PaymentPlugins\WooCommerce\PPCP\Rest\Routes\CartCheckout;
 use PaymentPlugins\WooCommerce\PPCP\Tokens\AbstractToken;
 use PaymentPlugins\WooCommerce\PPCP\Utilities\PayPalFee;
+use PaymentPlugins\WooCommerce\PPCP\Utils;
 use PaymentPlugins\WooCommerce\PPCP\WPPayPalClient;
 
 /**
@@ -146,8 +147,7 @@ class WooCommerceSubscriptions implements PluginIntegrationType {
 				$flow = Constants::VAULT;
 			}
 		} elseif ( $context->is_order_pay() ) {
-			global $wp;
-			$order = wc_get_order( absint( $wp->query_vars['order-pay'] ) );
+			$order = Utils::get_order_from_query_vars();
 			if ( \WC_Subscriptions_Change_Payment_Gateway::$is_request_to_change_payment || \wcs_order_contains_subscription( $order ) ) {
 				$flow = Constants::VAULT;
 			}

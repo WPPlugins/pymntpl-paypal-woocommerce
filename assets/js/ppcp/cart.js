@@ -27,7 +27,7 @@ class Cart extends Event {
     }
 
     async onUpdatedCheckout(e) {
-        await this.refreshData(window.wcPPCPCartData ? window.wcPPCPCartData.cart : null);
+        await this.refreshData(window.wcPPCPCartData ? window.wcPPCPCartData : null);
         this.trigger('updatedCheckout', this);
     }
 

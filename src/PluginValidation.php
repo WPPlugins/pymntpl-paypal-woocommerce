@@ -6,7 +6,7 @@ class PluginValidation {
 
 	public static function is_valid( $callback ) {
 		try {
-			self::check_php_version();
+			self::assert_php_version();
 
 			$callback();
 		} catch ( \Exception $e ) {
@@ -14,7 +14,7 @@ class PluginValidation {
 		}
 	}
 
-	private static function check_php_version() {
+	private static function assert_php_version() {
 		if ( version_compare( phpversion(), '7.1', '<' ) ) {
 			throw new \Exception( sprintf( __( 'Payment Plugins for PayPal WooCommerce requires PHP 7.1 or greater.', 'pymntpl-paypal-woocommerce' ) ) );
 		}

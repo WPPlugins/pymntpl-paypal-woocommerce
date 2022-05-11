@@ -22,7 +22,7 @@ class PayPalGateway extends AbstractGateway {
 
 	protected $token_class = PayPalToken::class;
 
-	protected $tab_label_priority = 20;
+	protected $tab_label_priority = 30;
 
 	public function __construct( ...$args ) {
 		parent::__construct( ...$args );
