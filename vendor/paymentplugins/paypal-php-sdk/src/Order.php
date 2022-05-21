@@ -27,7 +27,7 @@ class Order extends AbstractObject {
 	/**
 	 * @return \PaymentPlugins\PayPalSDK\OrderApplicationContext
 	 */
-	public function getApplicationContext(): OrderApplicationContext {
+	public function getApplicationContext() {
 		return $this->application_context;
 	}
 
@@ -43,7 +43,7 @@ class Order extends AbstractObject {
 	/**
 	 * @return string
 	 */
-	public function getId(): string {
+	public function getId() {
 		return $this->id;
 	}
 
@@ -59,7 +59,7 @@ class Order extends AbstractObject {
 	/**
 	 * @return string
 	 */
-	public function getIntent(): string {
+	public function getIntent() {
 		return $this->intent;
 	}
 
@@ -75,7 +75,7 @@ class Order extends AbstractObject {
 	/**
 	 * @return \PaymentPlugins\PayPalSDK\PaymentSource
 	 */
-	public function getPaymentSource(): PaymentSource {
+	public function getPaymentSource() {
 		return $this->payment_source;
 	}
 
@@ -91,7 +91,7 @@ class Order extends AbstractObject {
 	/**
 	 * @return \PaymentPlugins\PayPalSDK\Payer
 	 */
-	public function getPayer(): Payer {
+	public function getPayer() {
 		return $this->payer;
 	}
 
@@ -107,7 +107,7 @@ class Order extends AbstractObject {
 	/**
 	 * @return \PaymentPlugins\PayPalSDK\Collection
 	 */
-	public function getPurchaseUnits(): Collection {
+	public function getPurchaseUnits() {
 		return $this->purchase_units;
 	}
 
@@ -123,7 +123,7 @@ class Order extends AbstractObject {
 	/**
 	 * @return string
 	 */
-	public function getStatus(): string {
+	public function getStatus() {
 		return $this->status;
 	}
 
@@ -139,7 +139,7 @@ class Order extends AbstractObject {
 	/**
 	 * @return \PaymentPlugins\PayPalSDK\Collection
 	 */
-	public function getLinks(): Collection {
+	public function getLinks() {
 		return $this->links;
 	}
 
@@ -155,7 +155,7 @@ class Order extends AbstractObject {
 	/**
 	 * @return string
 	 */
-	public function getCreateTime(): string {
+	public function getCreateTime() {
 		return $this->create_time;
 	}
 
@@ -171,7 +171,7 @@ class Order extends AbstractObject {
 	/**
 	 * @return string
 	 */
-	public function getUpdateTime(): string {
+	public function getUpdateTime() {
 		return $this->update_time;
 	}
 

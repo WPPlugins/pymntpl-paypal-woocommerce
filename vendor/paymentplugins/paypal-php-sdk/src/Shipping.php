@@ -78,4 +78,19 @@ class Shipping extends AbstractObject {
 		return $this;
 	}
 
+	/**
+	 * @return \PaymentPlugins\PayPalSDK\ShippingOption
+	 */
+	public function getSelectedOption() {
+		$option = null;
+		foreach ( $this->getOptions() as $opt ) {
+			if ( $opt->isSelected() ) {
+				$option = $opt;
+				break;
+			}
+		}
+
+		return $option;
+	}
+
 }

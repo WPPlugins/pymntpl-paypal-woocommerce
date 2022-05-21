@@ -1,9 +1,7 @@
-import {useState, useEffect, useCallback, useRef, useMemo} from '@wordpress/element';
-import {isEqual} from 'lodash';
+import {useEffect, useCallback, useRef} from '@wordpress/element';
 import apiFetch from '@wordpress/api-fetch';
-import {getRestRoute, convertPayPalAddressToCart, extractShippingMethod} from "@ppcp/utils";
+import {convertPayPalAddressToCart, extractShippingMethod} from "@ppcp/utils";
 import {
-    getSelectedShippingOptionId,
     extractShippingRateParams,
     getRestPath
 } from '../../../utils';
@@ -114,7 +112,7 @@ export const usePayPalOptions = (
         const selectedShippingOption = data?.selected_shipping_option?.id || '';
         return apiFetch({
             method: 'POST',
-            url: getRestRoute('cart/shipping'),
+            url: getRestPath('wc-ppcp/v1/cart/shipping'),
             data: {
                 order_id: data.orderID,
                 address: intermediateAddress,
@@ -144,10 +142,10 @@ export const usePayPalOptions = (
         try {
             const response = await apiFetch({
                 method: 'POST',
-                url: getRestRoute('cart'),
+                url: getRestPath('wc-ppcp/v1/cart/order'),
                 data: {payment_method: 'ppcp'}
             });
-            return actions.order.create(response);
+            return response;
         } catch (error) {
             return actions.reject();
         }

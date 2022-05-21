@@ -2,14 +2,14 @@
 # This file is distributed under the same license as the Payment Plugins for PayPal WooCommerce plugin.
 msgid ""
 msgstr ""
-"Project-Id-Version: Payment Plugins for PayPal WooCommerce 1.0.1\n"
+"Project-Id-Version: Payment Plugins for PayPal WooCommerce 1.0.2\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/pymntpl-paypal-woocommerce\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2022-05-11T19:58:45+00:00\n"
+"POT-Creation-Date: 2022-05-21T23:45:58+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.6.0\n"
 "X-Domain: pymntpl-paypal-woocommerce\n"
@@ -28,13 +28,6 @@ msgstr ""
 
 #. Author of the plugin
 msgid "Payment Plugins, support@paymentplugins.com"
-msgstr ""
-
-#: packages/checkoutwc/src/Settings.php:17
-#: packages/woofunnels/src/Checkout/Settings.php:16
-#: src/Payments/Gateways/PayPalGateway.php:499
-#: templates/checkout/express-checkout.php:11
-msgid "Express Checkout"
 msgstr ""
 
 #: packages/stripe/src/AdvancedSettings.php:17
@@ -705,39 +698,39 @@ msgstr ""
 msgid "Error processing payment. Reason: %s"
 msgstr ""
 
-#: src/PaymentHandler.php:117
+#: src/PaymentHandler.php:118
 msgid "PayPal order %s created. %s"
 msgstr ""
 
-#: src/PaymentHandler.php:118
+#: src/PaymentHandler.php:119
 msgid "Capture ID: %s"
 msgstr ""
 
-#: src/PaymentHandler.php:118
+#: src/PaymentHandler.php:119
 msgid "Authorization ID: %s"
 msgstr ""
 
-#: src/PaymentHandler.php:219
+#: src/PaymentHandler.php:220
 msgid "To process a refund, there must be a transaction id associated with the order."
 msgstr ""
 
-#: src/PaymentHandler.php:222
+#: src/PaymentHandler.php:223
 msgid "This payment has a status of Authorize. Only captured payments can be refunded."
 msgstr ""
 
-#: src/PaymentHandler.php:253
+#: src/PaymentHandler.php:254
 msgid "Error capturing payment. Reason: %s"
 msgstr ""
 
-#: src/PaymentHandler.php:264
+#: src/PaymentHandler.php:265
 msgid "Payment captured in PayPal. Capture ID: %s Amount: %s"
 msgstr ""
 
-#: src/PaymentHandler.php:296
+#: src/PaymentHandler.php:297
 msgid "A valid authorization ID is required to perform a void."
 msgstr ""
 
-#: src/PaymentHandler.php:310
+#: src/PaymentHandler.php:311
 msgid "Order cancelled via a void."
 msgstr ""
 
@@ -1018,6 +1011,11 @@ msgstr ""
 msgid "Checkout Page"
 msgstr ""
 
+#: src/Payments/Gateways/PayPalGateway.php:499
+#: templates/checkout/express-checkout.php:11
+msgid "Express Checkout"
+msgstr ""
+
 #: src/Payments/Gateways/PayPalGateway.php:500
 msgid "Order Pay"
 msgstr ""
@@ -1050,27 +1048,27 @@ msgstr ""
 msgid "Your API credentials have been saved and your PayPal account is connected."
 msgstr ""
 
-#: src/Rest/Routes/CartCheckout.php:73
+#: src/Rest/Routes/CartCheckout.php:66
 msgid "Please fill out all required fields then click Place Order."
 msgstr ""
 
-#: src/Rest/Routes/CartItem.php:44
+#: src/Rest/Routes/CartItem.php:46
 msgid "Error adding product to cart."
 msgstr ""
 
-#: src/Rest/Routes/CartShipping.php:66
+#: src/Rest/Routes/CartShipping.php:61
 msgid "There are no shipping options available for the provided address."
 msgstr ""
 
-#: src/Rest/Routes/CartShipping.php:73
+#: src/Rest/Routes/CartShipping.php:68
 msgid "Error fetching order %s. Reason: %s"
 msgstr ""
 
-#: src/Rest/Routes/OrderPay.php:61
+#: src/Rest/Routes/OrderPay.php:58
 msgid "Invalid order Id."
 msgstr ""
 
-#: src/Rest/Routes/OrderPay.php:65
+#: src/Rest/Routes/OrderPay.php:62
 msgid "Invalid order key provided."
 msgstr ""
 
@@ -1125,7 +1123,7 @@ msgstr ""
 
 #: packages/blocks/assets/js/payment-methods/paypal/index.js:115
 #: packages/blocks/build/blocks-commons.js:1
-#: packages/blocks/build/blocks-commons.js:518
+#: packages/blocks/build/blocks-commons.js:516
 msgid "Please fill out all required fields and click Place Order."
 msgstr ""
 

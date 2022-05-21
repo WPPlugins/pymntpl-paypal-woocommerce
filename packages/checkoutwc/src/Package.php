@@ -12,7 +12,6 @@ class Package extends AbstractPackage {
 
 	public function initialize() {
 		$this->container->get( PayPalPaymentGateway::class );
-		$this->container->get( Settings::class );
 	}
 
 	public function is_active() {
@@ -27,9 +26,6 @@ class Package extends AbstractPackage {
 			$instance->init();
 
 			return $instance;
-		} );
-		$this->container->register( Settings::class, function () {
-			return new Settings();
 		} );
 	}
 

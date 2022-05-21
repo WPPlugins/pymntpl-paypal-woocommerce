@@ -43,4 +43,12 @@ class Constants {
 
 	const INSTALL_PROCESS = 'wc_ppcp_install_process';
 
+	const SHIPPING_OPTION_REGEX = '/^([\w]+)\:(.+)$/';
+
+	const PPCP_CACHE_KEY = 'wc_ppcp_cache';
+
+	const PPCP_ORDER_SESSION_KEY = 'wc_ppcp_order';
+
+	const BILLING_ADDRESS_PROVIDED = 'billing_address_provided';
+
 }

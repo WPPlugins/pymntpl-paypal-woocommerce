@@ -8,17 +8,30 @@ use PaymentPlugins\PayPalSDK\Name;
 use PaymentPlugins\PayPalSDK\Order;
 use PaymentPlugins\PayPalSDK\OrderApplicationContext;
 use PaymentPlugins\PayPalSDK\Payer;
+use PaymentPlugins\PayPalSDK\PayPalClient;
 use PaymentPlugins\PayPalSDK\PurchaseUnit;
 use PaymentPlugins\PayPalSDK\Shipping;
+use PaymentPlugins\WooCommerce\PPCP\Cache\CacheInterface;
+use PaymentPlugins\WooCommerce\PPCP\Constants;
 use PaymentPlugins\WooCommerce\PPCP\Factories\CoreFactories;
+use PaymentPlugins\WooCommerce\PPCP\Logger;
 use PaymentPlugins\WooCommerce\PPCP\Utils;
 
 class AbstractCart extends AbstractRoute {
 
+	protected $client;
+
+	protected $logger;
+
 	protected $factories;
 
-	public function __construct( CoreFactories $factories ) {
+	protected $cache;
+
+	public function __construct( PayPalClient $client, Logger $logger, CoreFactories $factories, CacheInterface $cache ) {
+		$this->client    = $client;
+		$this->logger    = $logger;
 		$this->factories = $factories;
+		$this->cache     = $cache;
 	}
 
 	public function get_path() {
@@ -52,6 +65,12 @@ class AbstractCart extends AbstractRoute {
 				} else {
 					unset( $purchase_unit->shipping );
 				}
+			}
+			if ( ! Utils::is_valid_address( $order->getPayer()->getAddress() ) ) {
+				unset( $order->getPayer()->address );
+			} else {
+				// Set this value if the billing address has been provided by the frontend.
+				$this->cache->set( Constants::BILLING_ADDRESS_PROVIDED, true );
 			}
 		}
 

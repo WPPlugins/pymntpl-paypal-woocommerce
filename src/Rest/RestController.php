@@ -7,6 +7,7 @@ namespace PaymentPlugins\WooCommerce\PPCP\Rest;
 use PaymentPlugins\PayPalSDK\PayPalClient;
 use PaymentPlugins\PayPalSDK\Utils;
 use PaymentPlugins\WooCommerce\PPCP\Admin\Settings\APISettings;
+use PaymentPlugins\WooCommerce\PPCP\Cache\CacheHandler;
 use PaymentPlugins\WooCommerce\PPCP\Container\Container;
 use PaymentPlugins\WooCommerce\PPCP\ContextHandler;
 use PaymentPlugins\WooCommerce\PPCP\Factories\CoreFactories;
@@ -18,7 +19,6 @@ use PaymentPlugins\WooCommerce\PPCP\Rest\Routes\Admin\AdminWebhookCreate;
 use PaymentPlugins\WooCommerce\PPCP\Rest\Routes\Admin\DeactivationRoute;
 use PaymentPlugins\WooCommerce\PPCP\Rest\Routes\BillingAgreementRoute;
 use PaymentPlugins\WooCommerce\PPCP\Rest\Routes\BillingAgreementToken;
-use PaymentPlugins\WooCommerce\PPCP\Rest\Routes\Cart;
 use PaymentPlugins\WooCommerce\PPCP\Rest\Routes\CartCheckout;
 use PaymentPlugins\WooCommerce\PPCP\Rest\Routes\CartItem;
 use PaymentPlugins\WooCommerce\PPCP\Rest\Routes\CartOrder;
@@ -45,23 +45,23 @@ class RestController {
 	}
 
 	public function initialize() {
-		$factories    = $this->container->get( CoreFactories::class );
+		$cart_args    = [
+			$this->container->get( PayPalClient::class ),
+			$this->container->get( Logger::class ),
+			$this->container->get( CoreFactories::class ),
+			$this->container->get( CacheHandler::class )
+		];
 		$this->routes = [
 			'connect/account'         => new ConnectAccount(
 				$this->container->get( PayPalClient::class ),
 				$this->container->get( APISettings::class ),
 				$this->container->get( Logger::class )
 			),
-			'cart'                    => new Cart( $factories ),
-			'cart/item'               => new CartItem( $factories ),
-			'cart/shipping'           => new CartShipping( $this->container->get( PayPalClient::class ), $factories ),
-			'cart/checkout'           => new CartCheckout( $this->container->get( Logger::class ), $factories ),
+			'cart/item'               => new CartItem( ...$cart_args ),
+			'cart/shipping'           => new CartShipping( ...$cart_args ),
+			'cart/checkout'           => new CartCheckout( ...$cart_args ),
 			'cart/refresh'            => new CartRefresh( $this->container->get( ContextHandler::class ) ),
-			'cart/order'              => new CartOrder(
-				$this->container->get( PayPalClient::class ),
-				$this->container->get( PaymentGateways::class ),
-				$this->container->get( Logger::class ),
-				$factories ),
+			'cart/order'              => new CartOrder( ...$cart_args ),
 			'order/pay'               => new OrderPay(
 				$this->container->get( CoreFactories::class ),
 				$this->container->get( PayPalClient::class ),

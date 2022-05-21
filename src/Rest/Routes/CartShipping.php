@@ -10,17 +10,12 @@ use PaymentPlugins\PayPalSDK\PatchRequest;
 use PaymentPlugins\PayPalSDK\PayPalClient;
 use PaymentPlugins\PayPalSDK\PurchaseUnit;
 use PaymentPlugins\PayPalSDK\Shipping;
+use PaymentPlugins\WooCommerce\PPCP\Cache\CacheInterface;
+use PaymentPlugins\WooCommerce\PPCP\Constants;
 use PaymentPlugins\WooCommerce\PPCP\Payments\Gateways\AbstractGateway;
 use PaymentPlugins\WooCommerce\PPCP\Utilities\NumberUtil;
 
 class CartShipping extends AbstractCart {
-
-	private $client;
-
-	public function __construct( PayPalClient $client, ...$args ) {
-		$this->client = $client;
-		parent::__construct( ...$args );
-	}
 
 	public function get_path() {
 		return 'cart/shipping';
@@ -73,9 +68,9 @@ class CartShipping extends AbstractCart {
 			throw new \Exception( sprintf( __( 'Error fetching order %s. Reason: %s', 'pymntpl-paypal-woocommerce' ), $request['order_id'], $order->get_error_message() ) );
 		}
 
-		return [
-			'patch' => $this->prepare_post_response( $order )
-		];
+		$this->prepare_post_response( $order );
+
+		return true;
 	}
 
 	/**
@@ -100,9 +95,8 @@ class CartShipping extends AbstractCart {
 			$patches[] = $pu->getPatchRequest( '', PatchRequest::REPLACE );
 		}
 		$result = $this->client->orders->update( $order->getId(), $patches );
-		if ( is_wp_error( $result ) ) {
-			error_log( $result->get_error_message() );
-			error_log( print_r( $patches[0], true ) );
+		if ( ! is_wp_error( $result ) ) {
+			$this->cache->delete( Constants::PPCP_ORDER_SESSION_KEY );
 		}
 	}
 

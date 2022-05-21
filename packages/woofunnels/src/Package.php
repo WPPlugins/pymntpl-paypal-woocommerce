@@ -3,8 +3,10 @@
 namespace PaymentPlugins\PPCP\WooFunnels;
 
 use PaymentPlugins\PayPalSDK\PayPalClient;
+use PaymentPlugins\PPCP\WooFunnels\Checkout\FieldMappings;
 use PaymentPlugins\PPCP\WooFunnels\Upsell\PaymentGatewaysController;
 use PaymentPlugins\WooCommerce\PPCP\Assets\AssetsApi;
+use PaymentPlugins\WooCommerce\PPCP\Cache\CacheHandler;
 use PaymentPlugins\WooCommerce\PPCP\Config;
 use PaymentPlugins\WooCommerce\PPCP\Package\AbstractPackage;
 use PaymentPlugins\WooCommerce\PPCP\PaymentHandler;
@@ -23,7 +25,7 @@ class Package extends AbstractPackage {
 		}
 		if ( $this->is_checkout_active() ) {
 			$this->container->get( Checkout\ExpressIntegration::class );
-			$this->container->get( Checkout\Settings::class );
+			$this->container->get( FieldMappings::class );
 		}
 	}
 
@@ -58,8 +60,8 @@ class Package extends AbstractPackage {
 		$this->container->register( Checkout\ExpressIntegration::class, function ( $container ) {
 			return new Checkout\ExpressIntegration( $container->get( self::ASSETS ) );
 		} );
-		$this->container->register( Checkout\Settings::class, function ( $container ) {
-			return new Checkout\Settings();
+		$this->container->register( FieldMappings::class, function ( $container ) {
+			return new FieldMappings( $container->get( CacheHandler::class ) );
 		} );
 	}
 

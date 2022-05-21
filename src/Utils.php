@@ -45,10 +45,11 @@ class Utils {
 			$country  = $address['country'];
 		}
 		$fields = WC()->countries->get_address_fields( $country, $type );
-		foreach ( $address as $key => $value ) {
-			$key2 = isset( $mappings[ $key ] ) ? $type . $mappings[ $key ] : null;
-			if ( $key2 && isset( $fields[ $key2 ] ) && $fields[ $key2 ]['required'] ) {
-				if ( ! \is_string( $address[ $key ] ) || ! strlen( $address[ $key ] ) ) {
+		foreach ( $mappings as $key => $key2 ) {
+			$value = isset( $address[ $key ] ) ? $address[ $key ] : '';
+			$key2  = $type . $key2;
+			if ( isset( $fields[ $key2 ] ) && $fields[ $key2 ]['required'] ) {
+				if ( ! \is_string( $value ) || ! strlen( $value ) ) {
 					return false;
 				}
 			}
@@ -126,6 +127,15 @@ class Utils {
 		}
 
 		return $order;
+	}
+
+	public static function parse_shipping_option( $id ) {
+		preg_match( Constants::SHIPPING_OPTION_REGEX, $id, $matches );
+		if ( $matches && isset( $matches[1], $matches[2] ) ) {
+			return [ $matches[1], $matches[2] ];
+		}
+
+		return null;
 	}
 
 }

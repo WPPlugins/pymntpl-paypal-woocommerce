@@ -76,8 +76,8 @@ class ProductGateway extends BaseGateway {
     }
 
     createOrder(data, actions) {
-        return this.addToCart().then((response) => {
-            return actions.order.create(response);
+        return this.addToCart().then((orderId) => {
+            return orderId;
         });
     }
 

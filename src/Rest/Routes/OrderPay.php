@@ -2,13 +2,8 @@
 
 namespace PaymentPlugins\WooCommerce\PPCP\Rest\Routes;
 
-use PaymentPlugins\PayPalSDK\Amount;
-use PaymentPlugins\PayPalSDK\Collection;
-use PaymentPlugins\PayPalSDK\Order;
 use PaymentPlugins\PayPalSDK\OrderApplicationContext;
-use PaymentPlugins\PayPalSDK\PayPalClient;
 use PaymentPlugins\PayPalSDK\PurchaseUnit;
-use PaymentPlugins\PayPalSDK\Shipping;
 use PaymentPlugins\WooCommerce\PPCP\Factories\CoreFactories;
 use PaymentPlugins\WooCommerce\PPCP\Logger;
 use PaymentPlugins\WooCommerce\PPCP\Utils;
@@ -19,6 +14,8 @@ class OrderPay extends AbstractRoute {
 	private $factories;
 
 	private $client;
+
+	private $logger;
 
 	public function __construct( CoreFactories $factories, WPPayPalClient $client, Logger $logger ) {
 		$this->factories = $factories;

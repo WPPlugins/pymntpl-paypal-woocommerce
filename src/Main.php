@@ -15,6 +15,7 @@ use PaymentPlugins\WooCommerce\PPCP\Admin\Settings\PayLaterMessageSettings;
 use PaymentPlugins\WooCommerce\PPCP\Admin\Settings\SettingsApi;
 use PaymentPlugins\WooCommerce\PPCP\Admin\Update;
 use PaymentPlugins\WooCommerce\PPCP\Assets\AssetDataApi;
+use PaymentPlugins\WooCommerce\PPCP\Cache\CacheHandler;
 use PaymentPlugins\WooCommerce\PPCP\Factories\CoreFactories;
 use PaymentPlugins\WooCommerce\PPCP\Integrations\PluginIntegrationsRegistry;
 use PaymentPlugins\WooCommerce\PPCP\Package\PackageController;
@@ -80,6 +81,7 @@ class Main {
 		$this->container->get( RefundsManager::class );
 		$this->container->get( PayPalQueryParams::class );
 		$this->container->get( ContextHandler::class );
+		$this->container->get( AjaxFrontendHandler::class );
 
 		if ( is_admin() ) {
 			$this->container->get( SettingsApi::class );
@@ -223,6 +225,16 @@ class Main {
 		} );
 		$this->container->register( Conversion\Controller::class, function ( $container ) {
 			return new Conversion\Controller( $container->get( Conversion\Registry::class ) );
+		} );
+		$this->container->register( AjaxFrontendHandler::class, function ( $container ) {
+			return new AjaxFrontendHandler(
+				$container->get( PayPalClient::class ),
+				$container->get( PaymentGateways::class ),
+				$container->get( CacheHandler::class )
+			);
+		} );
+		$this->container->register( CacheHandler::class, function () {
+			return new CacheHandler( Constants::PPCP_CACHE_KEY );
 		} );
 	}
 

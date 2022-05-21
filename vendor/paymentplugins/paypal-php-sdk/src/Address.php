@@ -20,7 +20,7 @@ class Address extends AbstractObject {
 	/**
 	 * @return string
 	 */
-	public function getAddressLine1(): string {
+	public function getAddressLine1() {
 		return $this->address_line_1;
 	}
 
@@ -36,7 +36,7 @@ class Address extends AbstractObject {
 	/**
 	 * @return string
 	 */
-	public function getAddressLine2(): string {
+	public function getAddressLine2() {
 		return $this->address_line_2;
 	}
 
@@ -52,7 +52,7 @@ class Address extends AbstractObject {
 	/**
 	 * @return string
 	 */
-	public function getAdminArea1(): string {
+	public function getAdminArea1() {
 		return $this->admin_area_1;
 	}
 
@@ -68,7 +68,7 @@ class Address extends AbstractObject {
 	/**
 	 * @return string
 	 */
-	public function getAdminArea2(): string {
+	public function getAdminArea2() {
 		return $this->admin_area_2;
 	}
 
@@ -84,7 +84,7 @@ class Address extends AbstractObject {
 	/**
 	 * @return string
 	 */
-	public function getPostalCode(): string {
+	public function getPostalCode() {
 		return $this->postal_code;
 	}
 
@@ -100,7 +100,7 @@ class Address extends AbstractObject {
 	/**
 	 * @return string
 	 */
-	public function getCountryCode(): string {
+	public function getCountryCode() {
 		return $this->country_code;
 	}
 

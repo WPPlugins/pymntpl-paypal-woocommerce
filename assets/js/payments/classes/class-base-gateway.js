@@ -381,7 +381,6 @@ class BaseGateway {
                 return actions.reject();
             } else {
                 return actions.resolve();
-                //return actions.order.patch(response.patch);
             }
         }).catch(error => {
             return actions.reject();

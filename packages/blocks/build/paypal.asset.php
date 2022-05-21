@@ -1,1 +1,1 @@
-<?php return array('dependencies' => array('lodash', 'wc-blocks-registry', 'wc-ppcp-utils', 'wc-settings', 'wp-api-fetch', 'wp-element', 'wp-i18n', 'wp-polyfill'), 'version' => '6c77e9f509307cebd56db1eee86036b4');
+<?php return array('dependencies' => array('lodash', 'wc-blocks-registry', 'wc-ppcp-utils', 'wc-settings', 'wp-api-fetch', 'wp-element', 'wp-i18n', 'wp-polyfill'), 'version' => 'db52ac833cc01ee14f4bbfe79f992906');

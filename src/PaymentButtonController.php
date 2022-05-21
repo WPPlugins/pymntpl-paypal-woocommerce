@@ -40,7 +40,7 @@ class PaymentButtonController {
 		$this->init_dependencies();
 		add_action( 'woocommerce_before_add_to_cart_form', [ $this, 'add_product_action' ] );
 		add_filter( 'woocommerce_update_order_review_fragments', [ $this, 'get_order_review_fragments' ] );
-		add_filter( 'woocommerce_checkout_before_customer_details', [ $this, 'render_express_buttons' ] );
+		add_action( 'woocommerce_checkout_before_customer_details', [ $this, 'render_express_buttons' ] );
 		if ( $this->minicart_location === 'above' ) {
 			add_action( 'woocommerce_widget_shopping_cart_buttons', [ $this, 'render_minicart_buttons' ], 5 );
 		} else {

@@ -84,18 +84,6 @@ class Cart extends Event {
         }
     }
 
-    async fetchOrderArgs(data) {
-        try {
-            return apiFetch({
-                method: 'POST',
-                url: getRestRoute('cart'),
-                data
-            })
-        } catch (error) {
-            throw error;
-        }
-    }
-
     async createOrder(data) {
         try {
             return apiFetch({

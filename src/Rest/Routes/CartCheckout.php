@@ -9,13 +9,6 @@ use PaymentPlugins\WooCommerce\PPCP\Payments\Gateways\AbstractGateway;
 
 class CartCheckout extends AbstractCart {
 
-	private $logger;
-
-	public function __construct( Logger $logger, ...$args ) {
-		$this->logger = $logger;
-		parent::__construct( ...$args );
-	}
-
 	/**
 	 * @var AbstractGateway
 	 */

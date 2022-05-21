@@ -2,9 +2,9 @@
 Contributors: mr.clayton
 Tags: paypal, paylater, venmo, credit cards
 Requires at least: 4.7
-Tested up to: 5.9
-Requires PHP: 7.2
-Stable tag: 1.0.1
+Tested up to: 6.0
+Requires PHP: 7.1
+Stable tag: 1.0.2
 Copyright: Payment Plugins
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
@@ -39,12 +39,14 @@ The plugin has a sandbox option, where you can test payments. Our documentation 
 [Documentation](https://docs.paymentplugins.com/wc-paypal/config/#/create_sandbox_account)
 
 = How do I connect my PayPal account? =
-Our documentation has a step by step guide on how to connect the plugin to your PayPal account. [Documentation](https://docs.paymentplugins.com/wc-paypal/config/#/connect)
+Our documentation has a step-by-step guide on how to connect the plugin to your PayPal account. [Documentation](https://docs.paymentplugins.com/wc-paypal/config/#/connect)
 
 = Who is Payment Plugins =
 Payment Plugins is the team behind several of the highest reviewed and installed Payment integrations for WooCommerce.
 
 == Changelog ==
+= 1.0.2 - 5/20/22 =
+* Fixed - Malformed request error during order creation if Payer's billing address is not valid
 = 1.0.1 - 5/11/22 =
 * Updated - Deactivation modal on Admin plugins page
 * Updated - Improved error handling for PayPal script params.

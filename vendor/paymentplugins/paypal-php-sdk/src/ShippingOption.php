@@ -5,20 +5,21 @@ namespace PaymentPlugins\PayPalSDK;
 
 /**
  * Class ShippingOption
+ *
  * @package PaymentPlugins\PayPalSDK
  *
  * @property string $id
  * @property string $label
  * @property string $type
  * @property Amount $amount
- * @property bool $selected
+ * @property bool   $selected
  */
 class ShippingOption extends AbstractObject {
 
 	/**
 	 * @return string
 	 */
-	public function getId(): string {
+	public function getId() {
 		return $this->id;
 	}
 
@@ -34,7 +35,7 @@ class ShippingOption extends AbstractObject {
 	/**
 	 * @return string
 	 */
-	public function getLabel(): string {
+	public function getLabel() {
 		return $this->label;
 	}
 
@@ -50,7 +51,7 @@ class ShippingOption extends AbstractObject {
 	/**
 	 * @return string
 	 */
-	public function getType(): string {
+	public function getType() {
 		return $this->type;
 	}
 
@@ -66,7 +67,7 @@ class ShippingOption extends AbstractObject {
 	/**
 	 * @return \PaymentPlugins\PayPalSDK\Amount
 	 */
-	public function getAmount(): Amount {
+	public function getAmount() {
 		return $this->amount;
 	}
 
@@ -82,7 +83,7 @@ class ShippingOption extends AbstractObject {
 	/**
 	 * @return bool
 	 */
-	public function isSelected(): bool {
+	public function isSelected() {
 		return $this->selected;
 	}
 

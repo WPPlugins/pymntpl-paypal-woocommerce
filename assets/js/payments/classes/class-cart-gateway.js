@@ -39,8 +39,8 @@ class CartGateway extends BaseGateway {
     }
 
     createOrder(data, actions) {
-        return this.cart.fetchOrderArgs({payment_method: this.id}).then(response => {
-            return actions.order.create(response);
+        return this.cart.createOrder({payment_method: this.id}).then(orderId => {
+            return orderId;
         });
     }
 }

@@ -4,6 +4,8 @@
 namespace PaymentPlugins\WooCommerce\PPCP\Rest\Routes;
 
 
+use PaymentPlugins\PayPalSDK\PayPalClient;
+use PaymentPlugins\WooCommerce\PPCP\Factories\CoreFactories;
 use PaymentPlugins\WooCommerce\PPCP\Payments\Gateways\AbstractGateway;
 use PaymentPlugins\WooCommerce\PPCP\ProductSettings;
 
@@ -46,8 +48,12 @@ class CartItem extends AbstractCart {
 			$setting = new ProductSettings( $product_id );
 			$order   = $this->get_order_from_cart( $request );
 			$order->setIntent( $setting->get_option( 'intent' ) );
+			$result = $this->client->orders->create( $order );
+			if ( is_wp_error( $result ) ) {
+				throw new \Exception( $result->get_error_message() );
+			}
 
-			return $order;
+			return $result->id;
 		} catch ( \Exception $e ) {
 			return new \WP_Error( 'add-to-cart-error', $e->getMessage(), [ 'status' => 200 ] );
 		}

@@ -4,11 +4,6 @@ import cart from '@ppcp/cart';
 
 class PayPalExpressCheckoutGateway extends CheckoutGateway {
 
-    initialize() {
-        BaseGateway.prototype.initialize.apply(this, arguments);
-        $(document.body).on('updated_checkout', this.updatedCheckout.bind(this));
-    }
-
     updatedCheckout() {
         BaseGateway.prototype.initialize.apply(this, arguments);
         this.paymentMethodSelected();
@@ -16,6 +11,15 @@ class PayPalExpressCheckoutGateway extends CheckoutGateway {
 
     paymentMethodSelected() {
 
+    }
+
+    hidePaymentButton() {
+        this.displayPlaceOrderButton();
+        this.displayPaymentReadyMessage();
+        const container = super.getButtonContainer();
+        if (container) {
+            $(container).hide();
+        }
     }
 
     getButtonContainer() {

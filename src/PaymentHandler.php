@@ -111,6 +111,7 @@ class PaymentHandler {
 		}
 		$this->add_payment_complete_message( $order, $result );
 		$this->save_order_meta_data( $order, $paypal_order );
+		do_action( 'wc_ppcp_order_payment_complete', $order, $result, $this );
 	}
 
 	public function add_payment_complete_message( \WC_Order $order, PaymentResult $result ) {

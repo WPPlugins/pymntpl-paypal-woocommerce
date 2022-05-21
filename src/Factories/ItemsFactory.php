@@ -19,7 +19,7 @@ class ItemsFactory extends AbstractFactory {
 		$items    = new Collection();
 		$totals   = 0;
 		foreach ( $this->cart->get_cart() as $key => $cart_item ) {
-			$total  = $incl_tax ? wc_get_price_including_tax( $cart_item['data'], [ 'qty' => $cart_item['quantity'] ] )
+			$total  = $incl_tax ? wc_get_price_including_tax( $cart_item['data'], [ 'qty' => 1 ] )
 				: wc_get_price_excluding_tax( $cart_item['data'], [ 'qty' => 1 ] );
 			$qty    = $cart_item['quantity'];
 			$name   = $cart_item['data']->get_name();
