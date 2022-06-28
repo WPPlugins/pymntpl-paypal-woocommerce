@@ -61,7 +61,7 @@ class PayLaterMessaging {
 	}
 
 	public function add_script_data() {
-		if ( $this->registered ) {
+		if ( $this->registered && ! $this->data_registry->exists( 'paylaterParams' ) ) {
 			$context = $this->context->get_context();
 			$this->data_registry->add( 'paylaterParams', [
 				'enabled' => wc_string_to_bool( $this->settings->get_option( "{$context}_enabled" ) ),

@@ -36,7 +36,9 @@ class QueryParams extends PayPalQueryParams {
 	public function add_query_params() {
 		$this->initialize_paypal_flow();
 		$this->initialize_query_params();
-		$this->data_registry->add( 'paypalQueryParams', $this->prepare_query_params() );
+		if ( ! $this->data_registry->exists( 'paypalQueryParams' ) ) {
+			$this->data_registry->add( 'paypalQueryParams', $this->prepare_query_params() );
+		}
 	}
 
 }

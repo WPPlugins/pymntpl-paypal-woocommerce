@@ -4,11 +4,11 @@
 namespace PaymentPlugins\WooCommerce\PPCP\Rest\Routes;
 
 
-use PaymentPlugins\PayPalSDK\PayPalClient;
-use PaymentPlugins\WooCommerce\PPCP\Factories\CoreFactories;
-use PaymentPlugins\WooCommerce\PPCP\Payments\Gateways\AbstractGateway;
 use PaymentPlugins\WooCommerce\PPCP\ProductSettings;
 
+/**
+ * Route that handles PayPal product page one-click checkout.
+ */
 class CartItem extends AbstractCart {
 
 	public function get_path() {

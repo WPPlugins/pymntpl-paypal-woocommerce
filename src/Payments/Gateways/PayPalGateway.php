@@ -524,7 +524,7 @@ class PayPalGateway extends AbstractGateway {
 				$query_params->intent = $this->get_option( 'intent' );
 				$query_params->vault  = 'false';
 				if ( wc_string_to_bool( $this->get_option( "venmo_enabled" ) ) ) {
-					$query_params->enableFunding = 'venmo';
+					$query_params->add_enabled_funding( 'venmo' );
 				}
 			}
 		}

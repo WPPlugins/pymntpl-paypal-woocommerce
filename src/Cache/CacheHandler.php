@@ -37,6 +37,7 @@ class CacheHandler implements CacheInterface {
 
 	public function delete( $key ) {
 		unset( $this->data[ $key ] );
+		$this->stash();
 	}
 
 	public function exists( $key ) {

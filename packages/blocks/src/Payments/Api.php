@@ -7,9 +7,9 @@ namespace PaymentPlugins\PPCP\Blocks\Payments;
 use Automattic\WooCommerce\Blocks\Assets\AssetDataRegistry;
 use Automattic\WooCommerce\Blocks\Payments\PaymentMethodRegistry;
 use PaymentPlugins\PPCP\Blocks\Package;
+use PaymentPlugins\PPCP\Blocks\Payments\Gateways\PayPalExpressGateway;
 use PaymentPlugins\PPCP\Blocks\Payments\Gateways\PayPalGateway;
 use PaymentPlugins\WooCommerce\PPCP\Admin\Settings\APISettings;
-use PaymentPlugins\WooCommerce\PPCP\Assets\AssetsApi;
 use PaymentPlugins\WooCommerce\PPCP\Container\Container;
 use PaymentPlugins\WooCommerce\PPCP\Rest\RestController;
 
@@ -38,6 +38,9 @@ class Api {
 		add_action( 'woocommerce_blocks_enqueue_checkout_block_scripts_after', [ $this, 'enqueue_assets' ] );
 		add_action( 'woocommerce_blocks_enqueue_cart_block_scripts_after', [ $this, 'dequeue_cart_scripts' ] );
 		add_action( 'woocommerce_blocks_enqueue_checkout_block_scripts_before', [ $this, 'dequeue_cart_scripts' ] );
+		add_filter( 'woocommerce_payment_gateways', [ $this, 'add_payment_gateways' ] );
+		add_action( 'woocommerce_store_api_checkout_update_order_from_request', [ $this, 'update_order_from_request' ] );
+		add_action( 'woocommerce_rest_checkout_process_payment_with_context', array( $this, 'payment_with_context' ), 10 );
 	}
 
 	public function register_payment_gateways( PaymentMethodRegistry $registry ) {
@@ -53,7 +56,7 @@ class Api {
 	}
 
 	public function add_payment_method_data( $context ) {
-		if ( ! $this->data_api->exists( 'generalData' ) ) {
+		if ( ! $this->data_api->exists( 'ppcpGeneralData' ) ) {
 			$data = [
 				'clientId'    => $this->api_settings->get_client_id(),
 				'environment' => $this->api_settings->get_environment(),
@@ -72,6 +75,40 @@ class Api {
 
 	public function dequeue_cart_scripts() {
 		wp_dequeue_script( 'wc-ppcp-minicart-gateway' );
+	}
+
+	public function add_payment_gateways( $gateways ) {
+		if ( ! is_admin() && $this->is_rest_request() ) {
+			$gateways['ppcp_express'] = new PayPalExpressGateway();
+		}
+
+		return $gateways;
+	}
+
+	private function is_rest_request() {
+		if ( method_exists( WC(), 'is_rest_api_request' ) ) {
+			return WC()->is_rest_api_request();
+		}
+
+		return false;
+	}
+
+	/**
+	 * @param \WC_Order $order
+	 */
+	public function update_order_from_request( $order ) {
+		if ( $order->get_payment_method() === 'ppcp_express' ) {
+			$order->set_payment_method( 'ppcp' );
+		}
+	}
+
+	/**
+	 * @param \Automattic\WooCommerce\StoreApi\Payments\PaymentContext $payment_context
+	 */
+	public function payment_with_context( $payment_context ) {
+		if ( $payment_context->get_payment_method_instance() instanceof PayPalExpressGateway ) {
+			$payment_context->set_payment_method( 'ppcp' );
+		}
 	}
 
 }

@@ -66,12 +66,16 @@ class Package extends AbstractPackage {
 		$this->container->register( ContextHandler::class, function () {
 			return new \PaymentPlugins\PPCP\Blocks\ContextHandler();
 		} );
+		$this->container->register( Rest\Controller::class, function () {
+			return new Rest\Controller();
+		} );
 	}
 
 	public function initialize() {
 		$this->container->get( PaymentsApi::class );
 		$this->container->get( PayLaterMessaging::class );
 		$this->container->get( QueryParams::class );
+		$this->container->get( Rest\Controller::class );
 	}
 
 	public function is_active() {

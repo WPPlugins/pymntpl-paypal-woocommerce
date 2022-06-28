@@ -4,7 +4,7 @@ Tags: paypal, paylater, venmo, credit cards
 Requires at least: 4.7
 Tested up to: 6.0
 Requires PHP: 7.1
-Stable tag: 1.0.2
+Stable tag: 1.0.3
 Copyright: Payment Plugins
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
@@ -45,6 +45,11 @@ Our documentation has a step-by-step guide on how to connect the plugin to your 
 Payment Plugins is the team behind several of the highest reviewed and installed Payment integrations for WooCommerce.
 
 == Changelog ==
+= 1.0.3 - 6/27/22 =
+* Fixed - PayLater messaging if option "Display prices in the shop" is enabled.
+* Added - PayPal option in the CheckoutBlock payment gateways section and in the Express section
+* Updated - Improved autofill logic for billing and shipping address
+* Updated - WC tested up to: 6.6
 = 1.0.2 - 5/20/22 =
 * Fixed - Malformed request error during order creation if Payer's billing address is not valid
 = 1.0.1 - 5/11/22 =

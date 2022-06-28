@@ -86,7 +86,8 @@ export const useProcessPayment = (
                             ppcp_paypal_order_id: paymentData.orderId,
                             ppcp_billing_token: paymentData.billingToken
                         },
-                        billingData: {...billingData, ...convertBillingData(paymentData.order)}
+                        billingData: {...billingData, ...convertBillingData(paymentData.order)},
+                        billingAddress: {...billingData, ...convertBillingData(paymentData.order)}
                     }
                 }
                 if (needsShipping) {

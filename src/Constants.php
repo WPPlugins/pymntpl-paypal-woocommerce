@@ -51,4 +51,6 @@ class Constants {
 
 	const BILLING_ADDRESS_PROVIDED = 'billing_address_provided';
 
+	const CAN_UPDATE_ORDER_DATA = 'can_update_order_data';
+
 }

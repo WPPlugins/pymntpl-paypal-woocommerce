@@ -10,12 +10,8 @@ class RestApi {
 
 	public function __construct( RestController $controller ) {
 		$this->controller = $controller;
-		add_action( 'rest_api_init', [ $this, 'register_routes' ] );
+		add_action( 'rest_api_init', [ $this->controller, 'register_rest_routes' ] );
 		add_action( 'wp_ajax_wc_ppcp_admin_request', array( $this, 'process_admin_request' ) );
-	}
-
-	public function register_routes() {
-		$this->controller->register_rest_routes();
 	}
 
 	public static function get_admin_endpoint( $path ) {

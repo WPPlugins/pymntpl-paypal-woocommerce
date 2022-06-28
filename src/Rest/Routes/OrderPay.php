@@ -9,6 +9,9 @@ use PaymentPlugins\WooCommerce\PPCP\Logger;
 use PaymentPlugins\WooCommerce\PPCP\Utils;
 use PaymentPlugins\WooCommerce\PPCP\WPPayPalClient;
 
+/**
+ * Route that handles PayPal order creation requests from the WC pay for order page.
+ */
 class OrderPay extends AbstractRoute {
 
 	private $factories;

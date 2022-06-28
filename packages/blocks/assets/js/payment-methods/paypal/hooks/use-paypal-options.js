@@ -22,7 +22,6 @@ export const usePayPalOptions = (
     const currentShippingData = useRef(shippingData);
     const currentBilling = useRef(billing);
     const currentData = useRef({onClick, onClose});
-    const {billingData} = billing;
     useEffect(() => {
         currentShippingData.current = shippingData;
         currentBilling.current = billing;
@@ -40,10 +39,12 @@ export const usePayPalOptions = (
         if (isExpress) {
             options.onClick = () => currentData.current.onClick();
             options.onCancel = () => currentData.current.onClose()
+        } else {
+            options.onClick = () => setError(null);
         }
         if (isCheckoutFlow()) {
             options.createOrder = createOrder;
-            if (needsShipping && fundingSource !== 'venmo') {
+            if (isExpress && needsShipping && fundingSource !== 'venmo') {
                 options.onShippingChange = onShippingChange;
             }
         } else {
@@ -53,11 +54,13 @@ export const usePayPalOptions = (
         return options;
     }, [
         paypal,
+        isExpress,
         onApprove,
         onError,
         createOrder,
         createBillingAgreement,
-        onShippingChange
+        onShippingChange,
+        setError
     ]);
 
     const getButtonStyle = useCallback(fundingSource => {
@@ -135,19 +138,24 @@ export const usePayPalOptions = (
     }, []);
 
     const onError = useCallback(error => {
+        if (error?.message?.indexOf('Window is closed') > -1) {
+            return;
+        }
         setError(error);
     }, [setError]);
 
     const createOrder = useCallback(async (data, actions) => {
+        const {needsShipping} = currentShippingData.current;
         try {
             const response = await apiFetch({
                 method: 'POST',
                 url: getRestPath('wc-ppcp/v1/cart/order'),
-                data: {payment_method: 'ppcp'}
+                data: {payment_method: 'ppcp', address_provided: !isExpress && needsShipping}
             });
             return response;
         } catch (error) {
-            return actions.reject();
+            console.log(error.message);
+            throw error;
         }
     }, []);
 

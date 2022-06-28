@@ -5,9 +5,7 @@ namespace PaymentPlugins\WooCommerce\PPCP\Rest\Routes;
 
 
 use PaymentPlugins\PayPalSDK\PayPalClient;
-use PaymentPlugins\PayPalSDK\Webhook;
 use PaymentPlugins\PayPalSDK\WebhookEvent;
-use PaymentPlugins\PayPalSDK\WebhookEventType;
 use PaymentPlugins\WooCommerce\PPCP\Admin\Settings\APISettings;
 use PaymentPlugins\WooCommerce\PPCP\Logger;
 

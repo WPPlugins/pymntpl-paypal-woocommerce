@@ -90,7 +90,7 @@ class Utils {
 			'id'            => $product->get_id(),
 			'needsShipping' => $product->needs_shipping(),
 			'total'         => NumberUtil::round( $product->get_price() ),
-			'price'         => NumberUtil::round( $product->get_price() ),
+			'price'         => NumberUtil::round( wc_get_price_to_display( $product ) ),
 			'currency'      => get_woocommerce_currency()
 		];
 	}

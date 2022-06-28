@@ -2,15 +2,8 @@
 
 namespace PaymentPlugins\WooCommerce\PPCP\Rest\Routes;
 
-use PaymentPlugins\PayPalSDK\Amount;
-use PaymentPlugins\PayPalSDK\Collection;
-use PaymentPlugins\PayPalSDK\Name;
-use PaymentPlugins\PayPalSDK\Order;
-use PaymentPlugins\PayPalSDK\OrderApplicationContext;
-use PaymentPlugins\PayPalSDK\Payer;
 use PaymentPlugins\PayPalSDK\PayPalClient;
 use PaymentPlugins\PayPalSDK\PurchaseUnit;
-use PaymentPlugins\PayPalSDK\Shipping;
 use PaymentPlugins\WooCommerce\PPCP\Cache\CacheInterface;
 use PaymentPlugins\WooCommerce\PPCP\Constants;
 use PaymentPlugins\WooCommerce\PPCP\Factories\CoreFactories;
@@ -73,6 +66,7 @@ class AbstractCart extends AbstractRoute {
 				$this->cache->set( Constants::BILLING_ADDRESS_PROVIDED, true );
 			}
 		}
+		do_action( 'wc_ppcp_get_order_from_cart', $order, $request );
 
 		return $order;
 	}

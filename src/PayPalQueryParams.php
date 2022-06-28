@@ -18,12 +18,13 @@ class PayPalQueryParams {
 	const QUERY_PARAMS = 'queryParams';
 
 	private $params = [
-		'client-id'  => 'sb',
-		'intent'     => '',
-		'vault'      => 'false',
-		'commit'     => 'true',
-		'components' => [ 'buttons', 'messages' ],
-		'currency'   => ''
+		'client-id'      => 'sb',
+		'intent'         => '',
+		'vault'          => 'false',
+		'commit'         => 'true',
+		'components'     => [ 'buttons', 'messages' ],
+		'currency'       => '',
+		'enable-funding' => [ 'paylater' ]
 	];
 
 	private $asset_data;
@@ -113,15 +114,23 @@ class PayPalQueryParams {
 	}
 
 	protected function prepare_query_params() {
-		if ( is_array( $this->components ) ) {
-			$this->components = implode( ',', $this->components );
+		$params = [];
+		foreach ( $this->params as $key => $value ) {
+			if ( \is_array( $value ) ) {
+				$value = implode( ',', $value );
+			}
+			$params[ $key ] = $value;
 		}
 
-		return $this->params;
+		return $params;
 	}
 
 	public function set_context_handler( $context ) {
 		$this->context_handler = $context;
+	}
+
+	public function add_enabled_funding( $type ) {
+		$this->params['enable-funding'][] = $type;
 	}
 
 }

@@ -46,7 +46,7 @@ class AjaxFrontendHandler {
 
 	private function get_update_data( $id, $payment_method, $processing_checkout = false ) {
 		$data = [];
-		if ( $id && $payment_method && $this->payment_gateways->has_gateway( $payment_method ) ) {
+		if ( $this->can_update_data() && $id && $payment_method && $this->payment_gateways->has_gateway( $payment_method ) ) {
 			// add the address info in case it's missing.
 			$paypal_order = $this->retrieve_order( $id );
 			if ( ! is_wp_error( $paypal_order ) ) {
@@ -95,6 +95,7 @@ class AjaxFrontendHandler {
 					}
 				}
 			}
+			$this->cache->delete( Constants::CAN_UPDATE_ORDER_DATA );
 			$data = apply_filters( 'wc_ppcp_update_checkout_data', $data, $paypal_order, $processing_checkout );
 		}
 
@@ -116,6 +117,10 @@ class AjaxFrontendHandler {
 		}
 
 		return $order;
+	}
+
+	private function can_update_data() {
+		return $this->cache->get( Constants::CAN_UPDATE_ORDER_DATA ) === true;
 	}
 
 }

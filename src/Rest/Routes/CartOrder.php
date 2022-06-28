@@ -2,21 +2,11 @@
 
 namespace PaymentPlugins\WooCommerce\PPCP\Rest\Routes;
 
-use PaymentPlugins\PayPalSDK\Address;
-use PaymentPlugins\PayPalSDK\Amount;
-use PaymentPlugins\PayPalSDK\Breakdown;
-use PaymentPlugins\PayPalSDK\Collection;
-use PaymentPlugins\PayPalSDK\Name;
-use PaymentPlugins\PayPalSDK\Order;
-use PaymentPlugins\PayPalSDK\OrderApplicationContext;
-use PaymentPlugins\PayPalSDK\Payer;
-use PaymentPlugins\PayPalSDK\PayPalClient;
-use PaymentPlugins\PayPalSDK\PurchaseUnit;
-use PaymentPlugins\PayPalSDK\Shipping;
-use PaymentPlugins\WooCommerce\PPCP\Logger;
-use PaymentPlugins\WooCommerce\PPCP\Payments\PaymentGateways;
-use PaymentPlugins\WooCommerce\PPCP\Utils;
+use PaymentPlugins\WooCommerce\PPCP\Constants;
 
+/**
+ * Route that is called when the PayPal integration requests an order ID.
+ */
 class CartOrder extends AbstractCart {
 
 	public function get_path() {
@@ -39,14 +29,14 @@ class CartOrder extends AbstractCart {
 
 	public function handle_post_request( \WP_REST_Request $request ) {
 		wc_maybe_define_constant( 'WOOCOMMERCE_CHECKOUT', true );
-		$customer = WC()->customer;
-		$this->update_customer_data( $customer, $request );
+		$this->update_customer_data( WC()->customer, $request );
 		$order = $this->get_order_from_cart( $request );
 		try {
 			$result = $this->client->orders->create( $order );
 			if ( is_wp_error( $result ) ) {
 				throw new \Exception( $result->get_error_message() );
 			}
+			$this->cache->set( Constants::CAN_UPDATE_ORDER_DATA, true );
 
 			return $result->id;
 		} catch ( \Exception $e ) {

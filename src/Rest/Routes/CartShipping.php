@@ -4,17 +4,14 @@
 namespace PaymentPlugins\WooCommerce\PPCP\Rest\Routes;
 
 
-use PaymentPlugins\PayPalSDK\Amount;
 use PaymentPlugins\PayPalSDK\Order;
 use PaymentPlugins\PayPalSDK\PatchRequest;
-use PaymentPlugins\PayPalSDK\PayPalClient;
 use PaymentPlugins\PayPalSDK\PurchaseUnit;
-use PaymentPlugins\PayPalSDK\Shipping;
-use PaymentPlugins\WooCommerce\PPCP\Cache\CacheInterface;
 use PaymentPlugins\WooCommerce\PPCP\Constants;
-use PaymentPlugins\WooCommerce\PPCP\Payments\Gateways\AbstractGateway;
-use PaymentPlugins\WooCommerce\PPCP\Utilities\NumberUtil;
 
+/**
+ * Route that handles onShippingChange events from the PayPal modal.
+ */
 class CartShipping extends AbstractCart {
 
 	public function get_path() {

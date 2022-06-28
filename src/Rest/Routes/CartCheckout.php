@@ -4,9 +4,11 @@
 namespace PaymentPlugins\WooCommerce\PPCP\Rest\Routes;
 
 
-use PaymentPlugins\WooCommerce\PPCP\Logger;
 use PaymentPlugins\WooCommerce\PPCP\Payments\Gateways\AbstractGateway;
 
+/**
+ * Route that handles requests to process the checkout.
+ */
 class CartCheckout extends AbstractCart {
 
 	/**

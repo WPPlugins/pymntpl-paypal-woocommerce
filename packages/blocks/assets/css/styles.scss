@@ -1,5 +1,14 @@
-.wc-ppcp-payment__notice {
+@mixin errorNotice {
   background-color: #cc1818;
   color: #fff;
   padding: 10px;
+}
+
+.wc-ppcp-payment__notice {
+  @include errorNotice;
+}
+
+.wc-ppcp-error__message {
+  @include errorNotice;
+  margin-bottom: 10px;
 }

@@ -1,7 +1,8 @@
-import {registerExpressPaymentMethod} from '@woocommerce/blocks-registry';
+import {useState, useCallback} from '@wordpress/element';
+import {registerPaymentMethod, registerExpressPaymentMethod} from '@woocommerce/blocks-registry';
 import {getSetting} from '@woocommerce/settings';
-import {__} from '@wordpress/i18n';
-import {useLoadPayPalScript, usePaymentMethodNotices} from "../../hooks";
+import {__, sprintf} from '@wordpress/i18n';
+import {useLoadPayPalScript} from "../../hooks";
 import {usePayPalOptions, usePayPalFundingSources, useProcessPayment} from "./hooks";
 import './styles.scss';
 import {useProcessPaymentFailure} from "../../hooks";
@@ -33,22 +34,14 @@ const isExpressEnabled = () => {
 const ExpressPaymentMethod = (props) => {
     return <PayPalPaymentMethod
         context={'express_checkout'}
-        paymentMethodId='ppcp'
+        isExpress={true}
+        paymentMethodId='ppcp_express'
         {...props}/>;
-}
-
-const PaymentMethod = (props) => {
-    const {addErrorNotice: onError} = usePaymentMethodNotices();
-    return <PayPalPaymentMethod
-        {...props}
-        paymentMethodId='ppcp'
-        isExpress={false}
-        onError={onError}/>;
 }
 
 const PayPalPaymentMethod = (
     {
-        isExpress = true,
+        isExpress = false,
         context,
         billing,
         shippingData,
@@ -62,12 +55,17 @@ const PayPalPaymentMethod = (
         paymentMethodId,
         ...props
     }) => {
+    const [error, setError] = useState(false);
     const queryParams = getSetting('paypalQueryParams');
     const vault = queryParams.vault === 'true';
     const {billingData} = billing;
     const {onPaymentProcessing, onCheckoutAfterProcessingWithError} = eventRegistration;
     const {responseTypes, noticeContexts} = emitResponse;
-
+    if (!isExpress) {
+        onError = useCallback((error) => {
+            setError(error?.message ? error.message : error);
+        }, []);
+    }
     const {paymentData, setPaymentData} = useProcessPayment({
         onSubmit,
         billingData,
@@ -107,6 +105,10 @@ const PayPalPaymentMethod = (
         context,
         vault
     });
+    const cancelPayment = e => {
+        e.preventDefault();
+        setPaymentData(null);
+    }
     if (isExpress && paymentData) {
         const validAddress = isAddressValid(billingData);
         return (
@@ -119,6 +121,17 @@ const PayPalPaymentMethod = (
             </div>
         )
     }
+    if (!isExpress && paymentData) {
+        return (
+            <>
+                <div className={'wc-ppcp-order-review__message'}>
+                    {__('Your PayPal payment method is ready to be processed. Please review your order details then click Place Order',
+                        'pymntpl-paypal-woocommerce')}
+                </div>
+                <a href={'#'} onClick={cancelPayment} className={'wc-ppcp-cancel__payment'}>{__('Cancel', 'pymntpl-paypal-woocommerce')}</a>
+            </>
+        );
+    }
     if (paypal && sources) {
         const Button = paypal.Buttons.driver("react", {React, ReactDOM});
         const BUTTONS = sources.map(source => {
@@ -127,9 +140,12 @@ const PayPalPaymentMethod = (
             return button.isEligible() ? <Button key={source} {...options}/> : null;
         });
         return (
-            <div className='wc-ppcp-paypal__buttons'>
-                {BUTTONS}
-            </div>
+            <>
+                {!isExpress && <ErrorMessage msg={error}/>}
+                <div className='wc-ppcp-paypal__buttons'>
+                    {BUTTONS}
+                </div>
+            </>
         );
     }
     return null;
@@ -148,9 +164,20 @@ const PaymentMethodLabel = ({components, title, icons, id}) => {
     )
 };
 
+const ErrorMessage = ({msg}) => {
+    if (msg) {
+        return (
+            <div className={'wc-ppcp-error__message'}>
+                {msg}
+            </div>
+        )
+    }
+    return null;
+}
+
 if (isExpressEnabled()) {
     registerExpressPaymentMethod({
-        name: 'ppcp',
+        name: 'ppcp_express',
         canMakePayment: () => true,
         content: <ExpressPaymentMethod/>,
         edit: <ExpressPaymentMethod/>,
@@ -160,7 +187,7 @@ if (isExpressEnabled()) {
     });
 }
 
-/*registerPaymentMethod({
+registerPaymentMethod({
     name: 'ppcp',
     label: <PaymentMethodLabel
         id='ppcp'
@@ -168,14 +195,14 @@ if (isExpressEnabled()) {
         icons={data('icons')}/>,
     ariaLabel: 'PayPal',
     canMakePayment: () => true,
-    content: <PaymentMethod context={'checkout'}/>,
-    edit: <PaymentMethod/>,
+    content: <PayPalPaymentMethod context={'checkout'} paymentMethodId={'ppcp'}/>,
+    edit: <PayPalPaymentMethod context={'checkout'} paymentMethodId={'ppcp'}/>,
     supports: {
         showSavedCards: false,
         showSaveOption: false,
         features: data('features')
     }
-});*/
+});
 
 
 
