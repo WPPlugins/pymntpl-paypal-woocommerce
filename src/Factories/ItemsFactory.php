@@ -17,14 +17,20 @@ class ItemsFactory extends AbstractFactory {
 	public function from_cart() {
 		$incl_tax = $this->display_prices_including_tax();
 		$items    = new Collection();
-		$totals   = 0;
 		foreach ( $this->cart->get_cart() as $key => $cart_item ) {
-			$total  = $incl_tax ? wc_get_price_including_tax( $cart_item['data'], [ 'qty' => 1 ] )
-				: wc_get_price_excluding_tax( $cart_item['data'], [ 'qty' => 1 ] );
-			$qty    = $cart_item['quantity'];
-			$name   = $cart_item['data']->get_name();
-			$total  = NumberUtil::round( $total );
-			$totals += $total;
+			/**
+			 * Calculate the individual item price using the line_subtotal since that takes into
+			 * consideration things like discounts, order bumps etc. We divide by quantity so we know
+			 * the per unit price since PayPal does their own unit_price * quantity.
+			 */
+			if ( $incl_tax ) {
+				$total = ( $cart_item['line_subtotal'] + $cart_item['line_subtotal_tax'] ) / (int) $cart_item['quantity'];
+			} else {
+				$total = $cart_item['line_subtotal'] / (int) $cart_item['quantity'];
+			}
+			$qty   = $cart_item['quantity'];
+			$name  = $cart_item['data']->get_name();
+			$total = NumberUtil::round( $total );
 			$items->add( $this->get_cart_item( $total, $name, $qty, $cart_item ) );
 		}
 		if ( 0 < $this->cart->get_fee_total() ) {

@@ -475,6 +475,7 @@ class BaseGateway {
         }
         if (response?.payer?.phone?.phone_number?.national_number) {
             setFieldValue('billing_phone', response.payer.phone.phone_number.national_number);
+            setFieldValue('shipping_phone', response.payer.phone.phone_number.national_number);
         }
         if (this.needsShipping() && response?.purchase_units?.[0]?.shipping) {
             const address = convertPayPalAddressToCart(response.purchase_units[0].shipping.address)

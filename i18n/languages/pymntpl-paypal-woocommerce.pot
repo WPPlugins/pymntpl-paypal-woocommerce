@@ -2,14 +2,14 @@
 # This file is distributed under the same license as the Payment Plugins for PayPal WooCommerce plugin.
 msgid ""
 msgstr ""
-"Project-Id-Version: Payment Plugins for PayPal WooCommerce 1.0.3\n"
+"Project-Id-Version: Payment Plugins for PayPal WooCommerce 1.0.4\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/pymntpl-paypal-woocommerce\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2022-06-28T03:09:12+00:00\n"
+"POT-Creation-Date: 2022-07-21T21:52:10+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.6.0\n"
 "X-Domain: pymntpl-paypal-woocommerce\n"
@@ -105,50 +105,62 @@ msgstr ""
 msgid "Advanced Settings"
 msgstr ""
 
+#: src/Admin/Settings/AdvancedSettings.php:23
+msgid "Display Name"
+msgstr ""
+
 #: src/Admin/Settings/AdvancedSettings.php:27
 msgid "This is the business name that is displayed in the PayPal popup."
 msgstr ""
 
 #: src/Admin/Settings/AdvancedSettings.php:30
+msgid "Order Prefix"
+msgstr ""
+
+#: src/Admin/Settings/AdvancedSettings.php:34
+msgid "If you're using the same PayPal account on multiple sites we recommend adding an order prefix to prevent invoice duplicates in PayPal."
+msgstr ""
+
+#: src/Admin/Settings/AdvancedSettings.php:38
 msgid "Refund On Cancel"
 msgstr ""
 
-#: src/Admin/Settings/AdvancedSettings.php:35
+#: src/Admin/Settings/AdvancedSettings.php:43
 msgid "If enabled, the plugin will process a payment cancellation or refund within PayPal when the order's status is set to cancelled."
 msgstr ""
 
-#: src/Admin/Settings/AdvancedSettings.php:39
+#: src/Admin/Settings/AdvancedSettings.php:47
 msgid "Capture On Complete"
 msgstr ""
 
-#: src/Admin/Settings/AdvancedSettings.php:44
+#: src/Admin/Settings/AdvancedSettings.php:52
 msgid "If enabled, the plugin will capture authorized payments when the order's status is set to complete."
 msgstr ""
 
-#: src/Admin/Settings/AdvancedSettings.php:48
+#: src/Admin/Settings/AdvancedSettings.php:56
 msgid "Cart Button Location"
 msgstr ""
 
-#: src/Admin/Settings/AdvancedSettings.php:52
-#: src/Admin/Settings/AdvancedSettings.php:63
+#: src/Admin/Settings/AdvancedSettings.php:60
+#: src/Admin/Settings/AdvancedSettings.php:71
 #: src/Admin/Settings/PayLaterMessageSettings.php:434
 msgid "Below checkout button"
 msgstr ""
 
-#: src/Admin/Settings/AdvancedSettings.php:53
-#: src/Admin/Settings/AdvancedSettings.php:64
+#: src/Admin/Settings/AdvancedSettings.php:61
+#: src/Admin/Settings/AdvancedSettings.php:72
 msgid "Above checkout button"
 msgstr ""
 
-#: src/Admin/Settings/AdvancedSettings.php:56
+#: src/Admin/Settings/AdvancedSettings.php:64
 msgid "The location of the payment buttons in relation to the Proceed to checkout button."
 msgstr ""
 
-#: src/Admin/Settings/AdvancedSettings.php:59
+#: src/Admin/Settings/AdvancedSettings.php:67
 msgid "Mini-Cart Button Location"
 msgstr ""
 
-#: src/Admin/Settings/AdvancedSettings.php:67
+#: src/Admin/Settings/AdvancedSettings.php:75
 msgid "The location of the payment buttons in relation to the mini-cart checkout button."
 msgstr ""
 
@@ -656,16 +668,16 @@ msgstr ""
 msgid "Create Ticket"
 msgstr ""
 
-#: src/Factories/ItemsFactory.php:31
-#: src/Factories/ItemsFactory.php:80
+#: src/Factories/ItemsFactory.php:37
+#: src/Factories/ItemsFactory.php:86
 msgid "Fees"
 msgstr ""
 
-#: src/Factories/PurchaseUnitFactory.php:49
+#: src/Factories/PurchaseUnitFactory.php:60
 msgid "Order %1$s from %2$s"
 msgstr ""
 
-#: src/Factories/PurchaseUnitFactory.php:67
+#: src/Factories/PurchaseUnitFactory.php:78
 msgid "Reconciliation"
 msgstr ""
 
@@ -744,7 +756,7 @@ msgid "Error processing refund. Reason: %s"
 msgstr ""
 
 #: src/Payments/Gateways/AbstractGateway.php:253
-#: src/WebhookEventReceiver.php:87
+#: src/WebhookEventReceiver.php:84
 msgid "Order refunded in PayPal. Amount: %1$s. Refund ID: %2$s"
 msgstr ""
 
@@ -782,6 +794,11 @@ msgstr ""
 
 #: src/Payments/Gateways/PayPalGateway.php:63
 msgid "This is the description that appears when the payment gateway is selected on the checkout page."
+msgstr ""
+
+#: src/Payments/Gateways/PayPalGateway.php:68
+#: src/Payments/Gateways/PayPalGateway.php:448
+msgid "Transaction Type"
 msgstr ""
 
 #: src/Payments/Gateways/PayPalGateway.php:72
@@ -1092,7 +1109,7 @@ msgstr ""
 msgid "Click to copy"
 msgstr ""
 
-#: src/WebhookEventReceiver.php:75
+#: src/WebhookEventReceiver.php:72
 msgid "Refund created within PayPal."
 msgstr ""
 
@@ -1116,7 +1133,7 @@ msgstr ""
 #: templates/checkout/paypal.php:25
 #: packages/blocks/assets/js/payment-methods/paypal/index.js:131
 #: packages/blocks/build/blocks-commons.js:1
-#: packages/blocks/build/blocks-commons.js:541
+#: packages/blocks/build/blocks-commons.js:585
 msgid "Cancel"
 msgstr ""
 
@@ -1124,15 +1141,27 @@ msgstr ""
 msgid "Please connect your PayPal account before using PayPal."
 msgstr ""
 
+#: packages/blocks/assets/js/payment-methods/paypal/hooks/use-paypal-options.js:73
+#: packages/blocks/build/blocks-commons.js:1
+#: packages/blocks/build/blocks-commons.js:189
+msgid "Please fill out all billing and shipping fields before clicking PayPal."
+msgstr ""
+
+#: packages/blocks/assets/js/payment-methods/paypal/hooks/use-paypal-options.js:75
+#: packages/blocks/build/blocks-commons.js:1
+#: packages/blocks/build/blocks-commons.js:191
+msgid "Please fill out all billing fields before clicking PayPal."
+msgstr ""
+
 #: packages/blocks/assets/js/payment-methods/paypal/index.js:117
 #: packages/blocks/build/blocks-commons.js:1
-#: packages/blocks/build/blocks-commons.js:527
+#: packages/blocks/build/blocks-commons.js:571
 msgid "Please fill out all required fields and click Place Order."
 msgstr ""
 
 #: packages/blocks/assets/js/payment-methods/paypal/index.js:128
 #: packages/blocks/build/blocks-commons.js:1
-#: packages/blocks/build/blocks-commons.js:538
+#: packages/blocks/build/blocks-commons.js:582
 msgid "Your PayPal payment method is ready to be processed. Please review your order details then click Place Order"
 msgstr ""
 

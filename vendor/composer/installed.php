@@ -5,7 +5,7 @@
         'type' => 'library',
         'install_path' => __DIR__ . '/../../',
         'aliases' => array(),
-        'reference' => '609f7168179b021f7592e4d48ac9f7c1ad66559f',
+        'reference' => 'c089b4dd0145f5bc1b8fbac3b8c0a291ada84ed7',
         'name' => '__root__',
         'dev' => false,
     ),
@@ -16,7 +16,7 @@
             'type' => 'library',
             'install_path' => __DIR__ . '/../../',
             'aliases' => array(),
-            'reference' => '609f7168179b021f7592e4d48ac9f7c1ad66559f',
+            'reference' => 'c089b4dd0145f5bc1b8fbac3b8c0a291ada84ed7',
             'dev_requirement' => false,
         ),
         'guzzlehttp/guzzle' => array(
@@ -110,8 +110,8 @@
             'dev_requirement' => false,
         ),
         'symfony/deprecation-contracts' => array(
-            'pretty_version' => 'v2.5.1',
-            'version' => '2.5.1.0',
+            'pretty_version' => 'v2.5.2',
+            'version' => '2.5.2.0',
             'type' => 'library',
             'install_path' => __DIR__ . '/../symfony/deprecation-contracts',
             'aliases' => array(),

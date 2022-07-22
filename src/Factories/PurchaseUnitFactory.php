@@ -7,9 +7,20 @@ use PaymentPlugins\PayPalSDK\Collection;
 use PaymentPlugins\PayPalSDK\Money;
 use PaymentPlugins\PayPalSDK\PurchaseUnit;
 use PaymentPlugins\PayPalSDK\Shipping;
+use PaymentPlugins\WooCommerce\PPCP\Admin\Settings\AdvancedSettings;
 use PaymentPlugins\WooCommerce\PPCP\Utilities\NumberUtil;
 
 class PurchaseUnitFactory extends AbstractFactory {
+
+	/**
+	 * @var \PaymentPlugins\WooCommerce\PPCP\Admin\Settings\AdvancedSettings
+	 */
+	private $settings;
+
+	public function __construct( AdvancedSettings $settings, ...$args ) {
+		$this->settings = $settings;
+		parent::__construct( ...$args );
+	}
 
 	public function from_cart() {
 		$purchase_unit = ( new PurchaseUnit() )
@@ -32,7 +43,7 @@ class PurchaseUnitFactory extends AbstractFactory {
 				->setValue( NumberUtil::round( $this->order->get_total(), 2 ) )
 				->setCurrencyCode( $this->currency )
 				->setBreakdown( $this->factories->breakdown->from_order() ) )
-			->setInvoiceId( $this->order->get_order_number() )
+			->setInvoiceId( $this->generate_invoice_id( $this->order->get_order_number() ) )
 			->setCustomId( $this->order->get_id() )
 			->setItems( $this->factories->items->from_order() )
 			->setDescription( $this->get_description_from_order() );
@@ -78,6 +89,15 @@ class PurchaseUnitFactory extends AbstractFactory {
 				$discount->setValue( NumberUtil::round( $discount->getValue() + abs( $diff2 ) ) );
 			}
 		}
+	}
+
+	private function generate_invoice_id( $id ) {
+		$prefix = $this->settings->get_option( 'order_prefix' );
+		if ( $prefix ) {
+			$id = $prefix . $id;
+		}
+
+		return $id;
 	}
 
 }

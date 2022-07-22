@@ -20,12 +20,20 @@ class AdvancedSettings extends AbstractSettings {
 				'title' => __( 'Advanced Settings', 'pymntpl-paypal-woocommerce' ),
 			],
 			'display_name'        => [
-				'title'       => __( 'Display Name', 'woo-payment-gateway' ),
+				'title'       => __( 'Display Name', 'pymntpl-paypal-woocommerce' ),
 				'type'        => 'text',
 				'default'     => get_option( 'blogname' ),
 				'desc_tip'    => true,
 				'description' => __( 'This is the business name that is displayed in the PayPal popup.', 'pymntpl-paypal-woocommerce' ),
 			],
+			'order_prefix'        => [
+				'title'       => __( 'Order Prefix', 'pymntpl-paypal-woocommerce' ),
+				'type'        => 'text',
+				'default'     => '',
+				'desc_tip'    => true,
+				'description' => __( 'If you\'re using the same PayPal account on multiple sites we recommend adding an order prefix to prevent invoice duplicates in PayPal.', 'pymntpl-paypal-woocommerce' )
+			]
+			,
 			'refund_cancel'       => array(
 				'title'       => __( 'Refund On Cancel', 'pymntpl-paypal-woocommerce' ),
 				'type'        => 'checkbox',

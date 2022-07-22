@@ -35,7 +35,7 @@ const ExpressPaymentMethod = (props) => {
     return <PayPalPaymentMethod
         context={'express_checkout'}
         isExpress={true}
-        paymentMethodId='ppcp_express'
+        paymentMethodId='paymentplugins_ppcp_express'
         {...props}/>;
 }
 
@@ -177,7 +177,7 @@ const ErrorMessage = ({msg}) => {
 
 if (isExpressEnabled()) {
     registerExpressPaymentMethod({
-        name: 'ppcp_express',
+        name: 'paymentplugins_ppcp_express',
         canMakePayment: () => true,
         content: <ExpressPaymentMethod/>,
         edit: <ExpressPaymentMethod/>,

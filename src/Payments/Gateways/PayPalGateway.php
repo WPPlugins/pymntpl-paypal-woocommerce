@@ -65,7 +65,7 @@ class PayPalGateway extends AbstractGateway {
 			'intent'                        => [
 				'type'        => 'select',
 				'class'       => 'wc-enhanced-select',
-				'title'       => __( 'Transaction Type', 'woo-payment-gateway' ),
+				'title'       => __( 'Transaction Type', 'pymntpl-paypal-woocommerce' ),
 				'default'     => 'capture',
 				'options'     => [
 					'capture'   => __( 'Capture', 'pymntpl-paypal-woocommerce' ),
@@ -445,7 +445,7 @@ class PayPalGateway extends AbstractGateway {
 				'intent'           => [
 					'type'        => 'select',
 					'class'       => 'wc-enhanced-select',
-					'title'       => __( 'Transaction Type', 'woo-payment-gateway' ),
+					'title'       => __( 'Transaction Type', 'pymntpl-paypal-woocommerce' ),
 					'default'     => $this->get_option( 'intent' ),
 					'value'       => 'yes',
 					'options'     => [

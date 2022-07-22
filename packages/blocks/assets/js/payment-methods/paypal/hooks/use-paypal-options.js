@@ -1,9 +1,11 @@
 import {useEffect, useCallback, useRef} from '@wordpress/element';
+import {__} from '@wordpress/i18n';
 import apiFetch from '@wordpress/api-fetch';
 import {convertPayPalAddressToCart, extractShippingMethod} from "@ppcp/utils";
 import {
     extractShippingRateParams,
-    getRestPath
+    getRestPath,
+    isAddressValid
 } from '../../../utils';
 
 export const usePayPalOptions = (
@@ -21,15 +23,38 @@ export const usePayPalOptions = (
     }) => {
     const currentShippingData = useRef(shippingData);
     const currentBilling = useRef(billing);
-    const currentData = useRef({onClick, onClose});
+    const currentData = useRef({onClick, onClose, buttonState: true, actions: {}});
     useEffect(() => {
         currentShippingData.current = shippingData;
         currentBilling.current = billing;
-        currentData.current = {onClick, onClose};
+        currentData.current = {...currentData.current, onClick, onClose};
+        const {needsShipping, shippingAddress} = shippingData;
+        const billingAddress = billing.billingData;
+        // if address fields not valid, disable the buttons
+        if (!isAddressValid(billingAddress) || (needsShipping && !isAddressValid(shippingAddress))) {
+            disableButtons()
+        } else {
+            enableButtons();
+        }
     });
 
+    const disableButtons = useCallback(() => {
+        Object.keys(currentData.current.actions).forEach(key => {
+            currentData.current.actions[key].disable();
+            currentData.current.buttonState = false;
+        });
+    }, []);
+
+    const enableButtons = useCallback(() => {
+        Object.keys(currentData.current.actions).forEach(key => {
+            currentData.current.actions[key].enable();
+            currentData.current.buttonState = true;
+        });
+    }, []);
+
     const getOptions = useCallback(fundingSource => {
-        const {needsShipping} = currentShippingData.current;
+        const {needsShipping, shippingAddress} = currentShippingData.current;
+        const billingAddress = billing.billingData;
         const options = {
             fundingSource: fundingSource,
             style: getButtonStyle(fundingSource),
@@ -40,7 +65,26 @@ export const usePayPalOptions = (
             options.onClick = () => currentData.current.onClick();
             options.onCancel = () => currentData.current.onClose()
         } else {
-            options.onClick = () => setError(null);
+            options.onClick = () => {
+                setError(null);
+                // if address is not valid, show a notification that address data must be filled out first
+                if (!isExpress && !currentData.current.buttonState) {
+                    if (needsShipping) {
+                        setError(__('Please fill out all billing and shipping fields before clicking PayPal.', 'pymntpl-paypal-woocommerce'));
+                    } else {
+                        setError(__('Please fill out all billing fields before clicking PayPal.', 'pymntpl-paypal-woocommerce'));
+                    }
+                }
+            }
+        }
+        options.onInit = (data, actions) => {
+            if (!isExpress) {
+                currentData.current.buttonState = true;
+                currentData.current.actions[fundingSource] = actions;
+                if (!isAddressValid(billingAddress) || (needsShipping && !isAddressValid(shippingAddress))) {
+                    disableButtons();
+                }
+            }
         }
         if (isCheckoutFlow()) {
             options.createOrder = createOrder;

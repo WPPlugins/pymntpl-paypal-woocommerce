@@ -92,6 +92,9 @@ class AjaxFrontendHandler {
 						$data["{$prefix}city"]           = $address->getAdminArea2();
 						$data["{$prefix}{$address_key}"] = $address->getAddressLine1();
 						$data["{$prefix}address_2"]      = $address->getAddressLine2();
+						if ( $processing_checkout && ! empty( $payer->phone->phone_number->national_number ) ) {
+							$data["{$prefix}phone"] = $payer->phone->phone_number->national_number;
+						}
 					}
 				}
 			}

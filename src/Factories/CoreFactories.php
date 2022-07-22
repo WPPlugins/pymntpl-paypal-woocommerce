@@ -43,7 +43,7 @@ class CoreFactories {
 			'shippingOptions'    => new ShippingOptionsFactory( $this ),
 			'items'              => new ItemsFactory( $this ),
 			'applicationContext' => new ApplicationContextFactory( $container->get( AdvancedSettings::class ), $this ),
-			'purchaseUnit'       => new PurchaseUnitFactory( $this ),
+			'purchaseUnit'       => new PurchaseUnitFactory( $container->get( AdvancedSettings::class ), $this ),
 			'name'               => new NameFactory( $this ),
 			'paymentSource'      => new PaymentSourceFactory( $this )
 		];

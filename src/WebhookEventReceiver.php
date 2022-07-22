@@ -14,10 +14,7 @@ class WebhookEventReceiver {
 
 	private $logger;
 
-	public function __construct(
-		WPPayPalClient $client,
-		PaymentHandler $payment_handler, Logger $logger
-	) {
+	public function __construct( WPPayPalClient $client, PaymentHandler $payment_handler, Logger $logger ) {
 		$this->client          = $client;
 		$this->payment_handler = $payment_handler;
 		$this->logger          = $logger;
@@ -35,7 +32,7 @@ class WebhookEventReceiver {
 	 */
 	public function do_capture_completed( $capture, $event ) {
 		//only process if the order doesn't have a lock
-		$order = wc_get_order( $capture->invoice_id );
+		$order = wc_get_order( $capture->custom_id );
 		if ( $order && ! OrderLock::has_order_lock( $order ) ) {
 			$transaction_id = $order->get_transaction_id();
 			if ( ! $transaction_id ) {
@@ -90,6 +87,17 @@ class WebhookEventReceiver {
 				}
 			}
 		}
+	}
+
+	private function query_order_id( $id ) {
+		global $wpdb;
+		$order_id = $wpdb->get_var( $wpdb->prepare( "SELECT ID FROM {$wpdb->posts} AS posts LEFT JOIN {$wpdb->postmeta} AS meta ON posts.ID = meta.post_id WHERE posts.post_type = %s AND meta.meta_key = %s AND meta.meta_value = %s LIMIT 1",
+			'shop_order', Constants::ORDER_ID, $id ) );
+		if ( $order_id ) {
+			return wc_get_order( $order_id );
+		}
+
+		return null;
 	}
 
 }
