@@ -10,6 +10,8 @@ class Token extends AbstractObject {
 
 	const BILLING_AGREEMENT = 'BILLING_AGREEMENT';
 
+	const PAYMENT_METHOD_TOKEN = 'PAYMENT_METHOD_TOKEN';
+
 	/**
 	 * @return string
 	 */
@@ -41,4 +43,5 @@ class Token extends AbstractObject {
 
 		return $this;
 	}
+
 }

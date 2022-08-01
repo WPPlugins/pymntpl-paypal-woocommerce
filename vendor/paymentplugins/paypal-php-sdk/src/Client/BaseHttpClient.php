@@ -33,7 +33,6 @@ abstract class BaseHttpClient extends AbstractClient {
 	private $merchantId;
 
 	public function __construct( $config = array() ) {
-
 		$this->initialize( $config );
 
 		// setup guzzle client.
@@ -68,12 +67,15 @@ abstract class BaseHttpClient extends AbstractClient {
 		try {
 			$options = (object) $this->getRequestOptions( $options );
 			if ( $params ) {
-				if ( $options->headers['Content-Type'] === 'application/json' ) {
-					$options->json = $params;
-				} elseif ( $options->headers['Content-Type'] === 'application/x-www-form-urlencoded' ) {
-					$options->form_params = $params;
+				if ( $method === 'GET' ) {
+					$options->query = $params;
+				} else {
+					if ( $options->headers['Content-Type'] === 'application/json' ) {
+						$options->json = $params;
+					} elseif ( $options->headers['Content-Type'] === 'application/x-www-form-urlencoded' ) {
+						$options->form_params = $params;
+					}
 				}
-
 			}
 			$response = $this->client->request( strtoupper( $method ), $this->getRequestUrl( $path ), (array) $options );
 
@@ -189,7 +191,6 @@ abstract class BaseHttpClient extends AbstractClient {
 				return 'https://api-m.paypal.com';
 			case self::SANDBOX:
 				return 'https://api-m.sandbox.paypal.com';
-
 		}
 
 		return '';
@@ -226,4 +227,5 @@ abstract class BaseHttpClient extends AbstractClient {
 	public function getEnvironment() {
 		return $this->environment;
 	}
+
 }

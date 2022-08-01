@@ -39,8 +39,8 @@ abstract class BaseService {
 		return $this->request( 'PATCH', $path, $responseClass, $params, $options );
 	}
 
-	public function get( $path, $responseClass = null, $options = null ) {
-		return $this->request( 'GET', $path, $responseClass, null, $options );
+	public function get( $path, $responseClass = null, $params = null, $options = null ) {
+		return $this->request( 'GET', $path, $responseClass, $params, $options );
 	}
 
 	protected function buildPath( $path, ...$args ) {
@@ -51,4 +51,5 @@ abstract class BaseService {
 
 		return $path;
 	}
+
 }

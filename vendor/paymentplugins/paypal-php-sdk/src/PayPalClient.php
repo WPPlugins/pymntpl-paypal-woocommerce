@@ -13,19 +13,22 @@ use PaymentPlugins\PayPalSDK\Service\PaymentAuthorizationService;
 use PaymentPlugins\PayPalSDK\Service\PaymentCaptureService;
 use PaymentPlugins\PayPalSDK\Service\PaymentService;
 use PaymentPlugins\PayPalSDK\Service\WebhookService;
+use PaymentPlugins\PayPalSDK\Service\PaymentTokenService;
 
 /**
  * Class PayPalClient
+ *
  * @package PaymentPlugins\PayPalSDK
  *
- * @property OrderService $orders
- * @property OAuthTokenService $auth
- * @property PartnerService $partner
- * @property PaymentCaptureService $captures
- * @property PaymentAuthorizationService $authorizations
- * @property BillingAgreementService $billingAgreements
+ * @property OrderService                 $orders
+ * @property OAuthTokenService            $auth
+ * @property PartnerService               $partner
+ * @property PaymentCaptureService        $captures
+ * @property PaymentAuthorizationService  $authorizations
+ * @property BillingAgreementService      $billingAgreements
  * @property BillingAgreementTokenService $billingAgreementTokens
- * @property WebhookService $webhooks
+ * @property WebhookService               $webhooks
+ * @property PaymentTokenService          $paymentTokens
  */
 class PayPalClient extends Client\BaseHttpClient {
 
@@ -51,4 +54,5 @@ class PayPalClient extends Client\BaseHttpClient {
 	public function getEnvironment() {
 		return $this->environment;
 	}
+
 }

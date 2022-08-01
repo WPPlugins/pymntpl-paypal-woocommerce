@@ -10,6 +10,7 @@ use PaymentPlugins\PayPalSDK\Order;
  * Service class that wraps all API calls to the Orders API.
  *
  * Class OrderService
+ *
  * @package PaymentPlugins\PayPalSDK\Service
  */
 class OrderService extends BaseService {
@@ -17,7 +18,7 @@ class OrderService extends BaseService {
 	protected $path = 'v2/checkout';
 
 	/**
-	 * @param $params
+	 * @param       $params
 	 * @param array $options
 	 *
 	 * @return Order
@@ -27,8 +28,8 @@ class OrderService extends BaseService {
 	}
 
 	/**
-	 * @param $id
-	 * @param $params
+	 * @param       $id
+	 * @param       $params
 	 * @param array $options
 	 *
 	 * @return Order
@@ -38,17 +39,17 @@ class OrderService extends BaseService {
 	}
 
 	/**
-	 * @param $id
+	 * @param      $id
 	 * @param null $options
 	 *
 	 * @return Order
 	 */
 	public function retrieve( $id, $options = null ) {
-		return $this->get( $this->buildPath( '/orders/%s', $id ), Order::class, $options );
+		return $this->get( $this->buildPath( '/orders/%s', $id ), Order::class, null, $options );
 	}
 
 	/**
-	 * @param $id
+	 * @param       $id
 	 * @param array $params
 	 * @param array $options
 	 *
@@ -59,7 +60,7 @@ class OrderService extends BaseService {
 	}
 
 	/**
-	 * @param $id
+	 * @param       $id
 	 * @param array $params
 	 * @param array $options
 	 *
@@ -68,4 +69,5 @@ class OrderService extends BaseService {
 	public function capture( $id, $params = [], $options = [] ) {
 		return $this->post( $this->buildPath( '/orders/%s/capture', $id ), Order::class, $params, $options );
 	}
+
 }

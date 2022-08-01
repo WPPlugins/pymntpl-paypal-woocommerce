@@ -15,7 +15,7 @@ class PaymentService extends BaseService {
 	protected $path = 'v2/payments';
 
 	public function retrieve( $id, $options = null ) {
-		return $this->get( $this->buildPath( '/authorizations/%s', $id ), Payment::class, $options );
+		return $this->get( $this->buildPath( '/authorizations/%s', $id ), Payment::class, null, $options );
 	}
 
 	public function capture( $id, $options = null ) {

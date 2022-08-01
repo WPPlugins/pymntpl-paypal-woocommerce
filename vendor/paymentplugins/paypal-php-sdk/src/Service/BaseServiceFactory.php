@@ -5,6 +5,7 @@ namespace PaymentPlugins\PayPalSDK\Service;
 
 /**
  * Class BaseServiceFactory
+ *
  * @package PaymentPlugins\PayPalSDK\Service
  *
  */
@@ -18,10 +19,12 @@ class BaseServiceFactory extends AbstractServiceFactory {
 		'authorizations'         => PaymentAuthorizationService::class,
 		'billingAgreements'      => BillingAgreementService::class,
 		'billingAgreementTokens' => BillingAgreementTokenService::class,
-		'webhooks'               => WebhookService::class
+		'webhooks'               => WebhookService::class,
+		'paymentTokens'          => PaymentTokenService::class
 	);
 
 	public function getClass( $classname ) {
 		return isset( $this->classmap[ $classname ] ) ? $this->classmap[ $classname ] : null;
 	}
+
 }

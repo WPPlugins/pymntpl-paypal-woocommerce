@@ -339,12 +339,12 @@
             "source": {
                 "type": "git",
                 "url": "git@github.com:paymentplugins/paypal-php-sdk.git",
-                "reference": "5500b8070f02c3330c3bfc0bef1f7ea407168208"
+                "reference": "822a6c9951fef681e7720e0ee5ebe0299b15e513"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/paymentplugins/paypal-php-sdk/zipball/5500b8070f02c3330c3bfc0bef1f7ea407168208",
-                "reference": "5500b8070f02c3330c3bfc0bef1f7ea407168208",
+                "url": "https://api.github.com/repos/paymentplugins/paypal-php-sdk/zipball/822a6c9951fef681e7720e0ee5ebe0299b15e513",
+                "reference": "822a6c9951fef681e7720e0ee5ebe0299b15e513",
                 "shasum": ""
             },
             "require": {
@@ -353,7 +353,7 @@
             "require-dev": {
                 "phpunit/phpunit": "^8.5.5 || ^9.3.5"
             },
-            "time": "2022-05-20T19:34:38+00:00",
+            "time": "2022-07-28T06:03:17+00:00",
             "type": "library",
             "installation-source": "dist",
             "autoload": {

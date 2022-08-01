@@ -19,7 +19,7 @@ class PaymentAuthorizationService extends BaseService {
 	 * @return Authorization
 	 */
 	public function retrieve( $id, $options = null ) {
-		return $this->get( $this->buildPath( '/authorizations/%s', $id ), Authorization::class, $options );
+		return $this->get( $this->buildPath( '/authorizations/%s', $id ), Authorization::class, null, $options );
 	}
 
 	/**

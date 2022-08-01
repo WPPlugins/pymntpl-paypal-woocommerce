@@ -21,6 +21,6 @@ class BillingAgreementTokenService extends BaseService {
 	}
 
 	public function retrieve( $id, $options = [] ) {
-		return $this->get( $this->buildPath( '/%s', $id ), BillingAgreementToken::class, $options );
+		return $this->get( $this->buildPath( '/%s', $id ), BillingAgreementToken::class, null, $options );
 	}
 }

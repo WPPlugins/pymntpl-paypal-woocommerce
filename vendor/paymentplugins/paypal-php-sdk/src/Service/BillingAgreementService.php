@@ -21,6 +21,6 @@ class BillingAgreementService extends BaseService {
 	}
 
 	public function retrieve( $id, $options = [] ) {
-		return $this->get( $this->buildPath( '/agreements/%s', $id ), BillingAgreement::class, $options );
+		return $this->get( $this->buildPath( '/agreements/%s', $id ), BillingAgreement::class, null, $options );
 	}
 }
