@@ -108,8 +108,8 @@ class CheckoutGateway extends BaseGateway {
 
     createOrder(data, actions) {
         if (this.isPage('checkout')) {
-            const form = $('form.checkout').serializeArray().reduce((prev, current) => ({...prev, [current.name]: current.value}), {});
-            return this.cart.createOrder(form).then(orderId => {
+            const formData = this.convertFormToData();
+            return this.cart.createOrder(formData).then(orderId => {
                 return orderId;
             })
         } else {
@@ -352,7 +352,7 @@ class CheckoutGateway extends BaseGateway {
                 }
             }
         }
-        return super.onShippingChange(data, actions);
+        return super.onShippingChange(data, actions, this.convertFormToData());
     }
 
     shipToDifferentAddressChecked() {
@@ -402,6 +402,10 @@ class CheckoutGateway extends BaseGateway {
 
     isReadyToCheckout() {
         return this.getVariable('readyToCheckout', false);
+    }
+
+    convertFormToData() {
+        return $('form.checkout').serializeArray().reduce((prev, current) => ({...prev, [current.name]: current.value}), {});
     }
 }
 

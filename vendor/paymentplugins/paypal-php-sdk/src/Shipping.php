@@ -17,7 +17,7 @@ class Shipping extends AbstractObject {
 	/**
 	 * @return \PaymentPlugins\PayPalSDK\Name
 	 */
-	public function getName(): Name {
+	public function getName() {
 		return $this->name;
 	}
 
@@ -33,7 +33,7 @@ class Shipping extends AbstractObject {
 	/**
 	 * @return string
 	 */
-	public function getType(): string {
+	public function getType() {
 		return $this->type;
 	}
 
@@ -49,7 +49,7 @@ class Shipping extends AbstractObject {
 	/**
 	 * @return \PaymentPlugins\PayPalSDK\Address
 	 */
-	public function getAddress(): Address {
+	public function getAddress() {
 		return $this->address;
 	}
 
@@ -65,7 +65,7 @@ class Shipping extends AbstractObject {
 	/**
 	 * @return \PaymentPlugins\PayPalSDK\Collection
 	 */
-	public function getOptions(): Collection {
+	public function getOptions() {
 		return $this->options;
 	}
 
@@ -82,11 +82,14 @@ class Shipping extends AbstractObject {
 	 * @return \PaymentPlugins\PayPalSDK\ShippingOption
 	 */
 	public function getSelectedOption() {
-		$option = null;
-		foreach ( $this->getOptions() as $opt ) {
-			if ( $opt->isSelected() ) {
-				$option = $opt;
-				break;
+		$option  = null;
+		$options = $this->getOptions();
+		if ( $options ) {
+			foreach ( $options as $opt ) {
+				if ( $opt->isSelected() ) {
+					$option = $opt;
+					break;
+				}
 			}
 		}
 

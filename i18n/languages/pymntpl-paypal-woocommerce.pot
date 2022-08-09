@@ -2,14 +2,14 @@
 # This file is distributed under the same license as the Payment Plugins for PayPal WooCommerce plugin.
 msgid ""
 msgstr ""
-"Project-Id-Version: Payment Plugins for PayPal WooCommerce 1.0.5\n"
+"Project-Id-Version: Payment Plugins for PayPal WooCommerce 1.0.6\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/pymntpl-paypal-woocommerce\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2022-07-29T21:30:28+00:00\n"
+"POT-Creation-Date: 2022-08-09T00:16:41+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.6.0\n"
 "X-Domain: pymntpl-paypal-woocommerce\n"
@@ -668,8 +668,8 @@ msgstr ""
 msgid "Create Ticket"
 msgstr ""
 
-#: src/Factories/ItemsFactory.php:37
-#: src/Factories/ItemsFactory.php:86
+#: src/Factories/ItemsFactory.php:50
+#: src/Factories/ItemsFactory.php:100
 msgid "Fees"
 msgstr ""
 
@@ -1073,11 +1073,11 @@ msgstr ""
 msgid "Error adding product to cart."
 msgstr ""
 
-#: src/Rest/Routes/CartShipping.php:58
+#: src/Rest/Routes/CartShipping.php:61
 msgid "There are no shipping options available for the provided address."
 msgstr ""
 
-#: src/Rest/Routes/CartShipping.php:65
+#: src/Rest/Routes/CartShipping.php:68
 msgid "Error fetching order %s. Reason: %s"
 msgstr ""
 

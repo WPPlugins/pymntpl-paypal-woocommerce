@@ -84,4 +84,16 @@ class AbstractCart extends AbstractRoute {
 		WC()->cart->calculate_totals();
 	}
 
+	/**
+	 * @param $request
+	 *
+	 * @since 1.0.6
+	 */
+	protected function populate_post_data( $request ) {
+		/**
+		 * Some 3rd party plugins depend on the $_POST array being populated
+		 */
+		$_POST = array_merge( $_POST, $request->get_json_params() );
+	}
+
 }

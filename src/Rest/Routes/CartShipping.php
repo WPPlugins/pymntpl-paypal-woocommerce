@@ -50,6 +50,9 @@ class CartShipping extends AbstractCart {
 		if ( isset( $request['shipping_method'] ) ) {
 			$this->update_shipping_methods( $request['shipping_method'] );
 		}
+
+		$this->populate_post_data( $request );
+
 		$this->calculate_totals();
 
 		// check if there are any shipping rates available.

@@ -38,11 +38,17 @@ class BreakdownFactory extends AbstractFactory {
 	 */
 	protected function get_cart_items_total() {
 		$incl_tax = $this->display_prices_including_tax();
-
+		$fees     = [ $this->cart->get_fee_total(), $this->cart->get_fee_tax() ];
 		if ( $incl_tax ) {
-			$item_total = $this->cart->get_subtotal() + $this->cart->get_subtotal_tax() + $this->cart->get_fee_total() + $this->cart->get_fee_tax();
+			$item_total = $this->cart->get_subtotal() + $this->cart->get_subtotal_tax();
+			if ( $fees[0] > 0 ) {
+				$item_total += array_sum( $fees );
+			}
 		} else {
-			$item_total = $this->cart->get_subtotal() + $this->cart->get_fee_total();
+			$item_total = $this->cart->get_subtotal();
+			if ( $fees[0] > 0 ) {
+				$item_total += $fees[0];
+			}
 		}
 
 		return ( new Money() )->setCurrencyCode( $this->currency )
@@ -88,9 +94,17 @@ class BreakdownFactory extends AbstractFactory {
 	 * @return Money
 	 */
 	protected function get_cart_discount_total() {
-		$total = $this->cart->get_discount_total();
+		$incl_tax = $this->display_prices_including_tax();
+		$total    = $this->cart->get_discount_total();
 		if ( 0 < $total ) {
-			$total = $this->display_prices_including_tax() ? $total + $this->cart->get_discount_tax() + $total : $total;
+			$total = $incl_tax ? $total + $this->cart->get_discount_tax() + $total : $total;
+		}
+
+		// make sure negative fees get added as a discount
+		foreach ( $this->cart->get_fees() as $fee ) {
+			if ( $fee->total < 0 ) {
+				$total += $incl_tax ? abs( $fee->total + $fee->tax ) : abs( $fee->total );
+			}
 		}
 
 		return ( new Money() )

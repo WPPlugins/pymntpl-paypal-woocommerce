@@ -34,7 +34,21 @@ class ItemsFactory extends AbstractFactory {
 			$items->add( $this->get_cart_item( $total, $name, $qty, $cart_item ) );
 		}
 		if ( 0 < $this->cart->get_fee_total() ) {
-			$items->add( $this->get_cart_item( NumberUtil::round( $this->cart->get_fee_total() ), __( 'Fees', 'pymntpl-paypal-woocommerce' ), 1, $this->currency, null ) );
+			$fees = $this->cart->get_fees();
+			/**
+			 * 1.0.6 - There is a chance the fee total is greater than $0 but the fees array is not populated.
+			 * Make sure the fee total gets added either as one value or all the fees
+			 */
+			if ( count( $fees ) > 0 ) {
+				foreach ( $fees as $fee ) {
+					if ( $fee->total > 0 ) {
+						$total = $incl_tax ? $fee->total + $fee->tax : $fee->total;
+						$items->add( $this->get_cart_item( NumberUtil::round( $total ), $fee->name, 1, null ) );
+					}
+				}
+			} else {
+				$items->add( $this->get_cart_item( NumberUtil::round( $this->cart->get_fee_total() ), __( 'Fees', 'pymntpl-paypal-woocommerce' ), 1, null ) );
+			}
 		}
 
 		return $items;

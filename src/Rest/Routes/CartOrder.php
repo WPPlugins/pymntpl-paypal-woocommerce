@@ -30,6 +30,8 @@ class CartOrder extends AbstractCart {
 	public function handle_post_request( \WP_REST_Request $request ) {
 		wc_maybe_define_constant( 'WOOCOMMERCE_CHECKOUT', true );
 		$this->update_customer_data( WC()->customer, $request );
+		$this->populate_post_data( $request );
+		$this->calculate_totals();
 		$order = $this->get_order_from_cart( $request );
 		try {
 			$result = $this->client->orders->create( $order );

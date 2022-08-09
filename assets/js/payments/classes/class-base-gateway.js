@@ -364,7 +364,7 @@ class BaseGateway {
         })
     }
 
-    onShippingChange(data, actions) {
+    onShippingChange(data, actions, extraData = {}) {
         const address = convertPayPalAddressToCart(data?.shipping_address || {}, true);
         const shipping_method = extractShippingMethod(data?.selected_shipping_option?.id || '');
         return apiFetch({
@@ -374,7 +374,8 @@ class BaseGateway {
                 order_id: data.orderID,
                 address,
                 shipping_method,
-                payment_method: this.id
+                payment_method: this.id,
+                ...extraData
             }
         }).then(response => {
             if (response.code) {
