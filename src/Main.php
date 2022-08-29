@@ -54,10 +54,11 @@ class Main {
 	/**
 	 * Main constructor.
 	 *
+	 * @param string $version
 	 * @param string $path
 	 * @param string $plugin_name
 	 */
-	public function __construct( string $version, string $path, string $plugin_name ) {
+	public function __construct( $version, $path, $plugin_name ) {
 		$this->path        = $path;
 		$this->plugin_name = $plugin_name;
 		$this->version     = $version;

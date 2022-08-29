@@ -16,6 +16,7 @@
 
     .wc-ppcp-cart-payment-method {
       margin: 0;
+      list-style: none;
 
       &.or {
         margin: 10px 0;
@@ -49,6 +50,7 @@
 
     .wc-ppcp-product-payment-method {
       margin: 0;
+      list-style: none;
 
       .disabled {
         opacity: 0.4;
