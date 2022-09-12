@@ -96,7 +96,13 @@ class PaypalSettings extends BaseSettings {
                 style.color = this.getFieldValue('paylater_button_color');
                 break;
             case paypal.FUNDING.CARD:
+                style.tagline = this.getFieldValue('card_tagline_enabled');
+                style.layout = 'horizontal';
                 style.color = this.getFieldValue('card_button_color');
+                if (style.tagline) {
+                    style.layout = 'vertical';
+                    delete style.tagline;
+                }
                 break;
 
         }

@@ -1,3 +1,4 @@
+import $ from 'jquery';
 import BaseGateway from "./class-base-gateway";
 import {
     submitErrorMessage
@@ -13,7 +14,14 @@ class CartGateway extends BaseGateway {
 
     initialize() {
         this.cart.on('cartUpdated', this.onCartUpdated.bind(this));
+        $(window).on('resize', this.doCartHtml.bind(this));
         super.initialize();
+        this.doCartHtml();
+    }
+
+    onInit(...params) {
+        super.onInit(...params);
+        this.cart.trigger('cartButtonOnInit');
     }
 
     needsShipping() {
@@ -26,6 +34,7 @@ class CartGateway extends BaseGateway {
 
     onCartUpdated() {
         super.initialize();
+        this.doCartHtml();
     }
 
     submitError(error) {
@@ -42,6 +51,17 @@ class CartGateway extends BaseGateway {
         return this.cart.createOrder({payment_method: this.id}).then(orderId => {
             return orderId;
         });
+    }
+
+    doCartHtml() {
+        const $button = $('.checkout-button');
+        const width = $button.outerWidth();
+        if (width && $('.wc-ppcp-cart-payments__container').length) {
+            $('.wc-ppcp-cart-payments__container').width(width);
+        }
+        if ($button.css('float') !== 'none') {
+            $('.wc-ppcp-cart-payments__container ').css('float', $button.css('float'));
+        }
     }
 }
 

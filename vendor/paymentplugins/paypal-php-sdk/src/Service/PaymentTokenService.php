@@ -2,7 +2,8 @@
 
 namespace PaymentPlugins\PayPalSDK\Service;
 
-use PaymentPlugins\PayPalSDK\Token;
+use PaymentPlugins\PayPalSDK\Collection;
+use PaymentPlugins\PayPalSDK\Utils;
 
 class PaymentTokenService extends BaseService {
 
@@ -15,7 +16,9 @@ class PaymentTokenService extends BaseService {
 	 * @return mixed|object|void
 	 */
 	public function all( $params = [], $options = [] ) {
-		return $this->get( $this->buildPath( '/payment-tokens' ), Token::class, $params, $options );
+		$response = $this->get( $this->buildPath( '/payment-tokens' ), null, $params, $options );
+
+		return Utils::convertResponseToObject( Collection::class, $response->payment_tokens );
 	}
 
 }

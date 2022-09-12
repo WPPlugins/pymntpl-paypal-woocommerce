@@ -273,7 +273,13 @@ class BaseGateway {
                 style = this.settings?.buttons?.paylater;
                 break;
             case paypal.FUNDING.CARD:
-                style = this.settings?.buttons?.card;
+                style = {...this.settings?.buttons?.card};
+                if (style.tagline) {
+                    delete style.tagline;
+                    style.layout = 'vertical';
+                } else {
+                    style.layout = 'horizontal';
+                }
                 break;
             case paypal.FUNDING.VENMO:
                 const {color = '', label = '', ...venmoStyle} = this.settings?.buttons?.paypal;

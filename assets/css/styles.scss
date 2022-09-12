@@ -3,6 +3,8 @@
 }
 
 .wc-ppcp-cart-payments__container {
+  max-width: 100%;
+
   &.below {
     .wc-ppcp-cart-payment__methods {
       margin: 10px 0 0 0;

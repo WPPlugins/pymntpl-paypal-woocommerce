@@ -296,8 +296,20 @@ class PayPalGateway extends AbstractGateway {
 					'white' => __( 'White', 'pymntpl-paypal-woocommerce' )
 				],
 			],
+			'card_tagline_enabled'          => [
+				'type'              => 'checkbox',
+				'title'             => __( 'Tagline enabled', 'pymntpl-paypal-woocommerce' ),
+				'class'             => 'wc-ppcp-smartbutton-option',
+				'default'           => 'no',
+				'value'             => 'yes',
+				'desc_tip'          => true,
+				'description'       => __( 'If enabled, the card button tagline will be rendered beneath the button.', 'pymntpl-paypal-woocommerce' ),
+				'custom_attributes' => [
+					'data-show-if' => 'card_enabled=true'
+				],
+			],
 			'credit_card_sections'          => [
-				'title'             => __( 'Credt Card Payment Sections', 'pymntpl-paypal-woocommerce' ),
+				'title'             => __( 'Credit Card Payment Sections', 'pymntpl-paypal-woocommerce' ),
 				'type'              => 'multiselect',
 				'class'             => 'wc-enhanced-select',
 				'default'           => [ 'cart', 'checkout', 'order_pay' ],
@@ -398,11 +410,12 @@ class PayPalGateway extends AbstractGateway {
 					'color'  => $this->get_option( 'paylater_button_color' )
 				],
 				'card'     => [
-					'layout' => 'vertical',
-					'label'  => $this->get_option( 'button_label' ),
-					'shape'  => $this->get_option( 'button_shape' ),
-					'height' => (int) $this->get_option( 'button_height' ),
-					'color'  => $this->get_option( 'card_button_color' )
+					'layout'  => 'vertical',
+					'label'   => $this->get_option( 'button_label' ),
+					'shape'   => $this->get_option( 'button_shape' ),
+					'height'  => (int) $this->get_option( 'button_height' ),
+					'color'   => $this->get_option( 'card_button_color' ),
+					'tagline' => wc_string_to_bool( $this->get_option( 'card_tagline_enabled' ) )
 				]
 			],
 			'paypal_sections'      => array_merge( $this->get_option( 'sections', [] ), [ 'checkout' ] ),

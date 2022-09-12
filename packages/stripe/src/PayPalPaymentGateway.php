@@ -46,6 +46,30 @@ class PayPalPaymentGateway extends \PaymentPlugins\WooCommerce\PPCP\Payments\Gat
 		return $handles;
 	}
 
+	public function get_product_script_handles() {
+		$handles = parent::get_product_script_handles();
+		$this->assets->register_script( 'wc-ppcp-stripe-compatibility', 'packages/stripe/build/stripe-compatibility.js' );
+		$handles[] = 'wc-ppcp-stripe-compatibility';
+
+		return $handles;
+	}
+
+	public function get_cart_script_handles() {
+		$handles = parent::get_cart_script_handles();
+		$this->assets->register_script( 'wc-ppcp-stripe-compatibility', 'packages/stripe/build/stripe-compatibility.js' );
+		$handles[] = 'wc-ppcp-stripe-compatibility';
+
+		return $handles;
+	}
+
+	public function get_checkout_script_handles() {
+		$handles = parent::get_checkout_script_handles();
+		$this->assets->register_script( 'wc-ppcp-stripe-compatibility', 'packages/stripe/build/stripe-compatibility.js' );
+		$handles[] = 'wc-ppcp-stripe-compatibility';
+
+		return $handles;
+	}
+
 	public function get_payment_method_data( $context = 'checkout' ) {
 		$data        = parent::get_payment_method_data( $context );
 		$checkout_wc = $this->packages->get( 'checkoutwc' );

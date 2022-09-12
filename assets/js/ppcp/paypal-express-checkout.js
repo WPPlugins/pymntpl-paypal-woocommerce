@@ -33,7 +33,7 @@ class PayPalExpressCheckoutGateway extends CheckoutGateway {
     }
 
     onInit(source, data, actions) {
-
+        this.cart.trigger('expressCheckoutButtonOnInit');
     }
 
     onClick(data, actions) {

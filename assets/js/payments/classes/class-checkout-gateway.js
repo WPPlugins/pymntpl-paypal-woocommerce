@@ -238,14 +238,15 @@ class CheckoutGateway extends BaseGateway {
     populateCheckoutFields(response) {
         if (!isEmpty(response?.payer?.address)) {
             let address = convertPayPalAddressToCart(response.payer.address);
-            if (!isEqual(this.getCartAddress('billing'), address)) {
+            if (isValidAddress(address, ['first_name', 'last_name']) && !isEqual(this.getCartAddress('billing'), address)) {
                 this.populateBillingAddressFields(address);
             }
         }
         if (response?.payer?.name) {
             this.populateNameFields(response.payer.name, 'billing');
         }
-        if (response?.payer?.email_address) {
+        // only overwrite billing email if the field is blank
+        if (response?.payer?.email_address && !isValidFieldValue(getFieldValue('billing_email'))) {
             setFieldValue('billing_email', response.payer.email_address);
         }
         if (response?.payer?.phone?.phone_number?.national_number) {

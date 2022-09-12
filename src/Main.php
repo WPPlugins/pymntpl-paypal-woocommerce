@@ -65,6 +65,7 @@ class Main {
 		$this->container   = self::container();
 		add_action( 'woocommerce_init', [ $this, 'register_woocommerce_dependencies' ], 10 );
 		add_action( 'woocommerce_init', [ $this, 'initialize' ], 15 );
+		add_action( 'plugins_loaded', [ $this, 'load_text_domain' ] );
 		$this->register();
 		$this->container->get( Install::class );
 		$this->container->get( Update::class );
@@ -298,6 +299,10 @@ class Main {
 
 			return $package_controller;
 		} );
+	}
+
+	public function load_text_domain() {
+		load_plugin_textdomain( 'pymntpl-paypal-woocommerce', false, $this->path . 'i18n/languages' );
 	}
 
 }

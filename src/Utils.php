@@ -45,6 +45,13 @@ class Utils {
 			$country  = $address['country'];
 		}
 		$fields = WC()->countries->get_address_fields( $country, $type );
+		/**
+		 * Country must be required, regardless of site settings. Some sites set billing country to
+		 * false for example which can allow this validation to pass. We set country required to true
+		 * to avoid this.
+		 */
+		$fields[ $type . 'country' ]['required'] = true;
+
 		foreach ( $mappings as $key => $key2 ) {
 			$value = isset( $address[ $key ] ) ? $address[ $key ] : '';
 			$key2  = $type . $key2;

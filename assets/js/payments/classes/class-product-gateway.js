@@ -18,6 +18,11 @@ class ProductGateway extends BaseGateway {
         super.initialize();
     }
 
+    onInit(...params) {
+        super.onInit(...params);
+        this.cart.trigger('productButtonOnInit');
+    }
+
     setOptions(options) {
         for (let key in options) {
             this.setOption(key, options[key]);

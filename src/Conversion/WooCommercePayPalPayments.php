@@ -34,9 +34,13 @@ class WooCommercePayPalPayments extends GeneralPayPalPlugin {
 				// try to find the token another way.
 				$customer_id = $this->get_customer_id( $order->get_customer_id() );
 				if ( $customer_id ) {
+					/**
+					 * @var $tokens \PaymentPlugins\PayPalSDK\Collection
+					 */
 					$tokens = $this->client->paymentTokens->all( [ 'customer_id' => $customer_id ] );
-					if ( ! is_wp_error( $tokens ) ) {
-						$payment_source->setToken( current( $tokens ) );
+					if ( ! is_wp_error( $tokens ) && $tokens->count() > 0 ) {
+						$token = $tokens->get( 0 );
+						$payment_source->setToken( new Token( [ 'id' => $token->id ] ) );
 					}
 				}
 			}

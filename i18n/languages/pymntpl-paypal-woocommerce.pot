@@ -2,14 +2,14 @@
 # This file is distributed under the same license as the Payment Plugins for PayPal WooCommerce plugin.
 msgid ""
 msgstr ""
-"Project-Id-Version: Payment Plugins for PayPal WooCommerce 1.0.7\n"
+"Project-Id-Version: Payment Plugins for PayPal WooCommerce 1.0.8\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/pymntpl-paypal-woocommerce\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2022-08-29T22:45:18+00:00\n"
+"POT-Creation-Date: 2022-09-12T18:32:40+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.6.0\n"
 "X-Domain: pymntpl-paypal-woocommerce\n"
@@ -58,7 +58,7 @@ msgstr ""
 
 #: src/Admin/MetaBoxes/Order.php:64
 #: src/Payments/Gateways/PayPalGateway.php:71
-#: src/Payments/Gateways/PayPalGateway.php:452
+#: src/Payments/Gateways/PayPalGateway.php:465
 msgid "Capture"
 msgstr ""
 
@@ -747,7 +747,7 @@ msgid "Order cancelled via a void."
 msgstr ""
 
 #: src/Payments/Gateways/AbstractGateway.php:220
-#: src/Payments/Gateways/PayPalGateway.php:489
+#: src/Payments/Gateways/PayPalGateway.php:502
 msgid "There was an error processing your payment. Reason: %s"
 msgstr ""
 
@@ -797,17 +797,17 @@ msgid "This is the description that appears when the payment gateway is selected
 msgstr ""
 
 #: src/Payments/Gateways/PayPalGateway.php:68
-#: src/Payments/Gateways/PayPalGateway.php:448
+#: src/Payments/Gateways/PayPalGateway.php:461
 msgid "Transaction Type"
 msgstr ""
 
 #: src/Payments/Gateways/PayPalGateway.php:72
-#: src/Payments/Gateways/PayPalGateway.php:453
+#: src/Payments/Gateways/PayPalGateway.php:466
 msgid "Authorize"
 msgstr ""
 
 #: src/Payments/Gateways/PayPalGateway.php:75
-#: src/Payments/Gateways/PayPalGateway.php:456
+#: src/Payments/Gateways/PayPalGateway.php:469
 msgid ""
 "If set to capture, funds will be captured immediately during checkout. Authorized transactions put a hold on the customer's funds but\r\n"
 "\t\t\t\t\t\tno payment is taken until the charge is captured. Authorized charges can be captured on the Admin Order page."
@@ -968,7 +968,7 @@ msgid "Pay Later Payment Sections"
 msgstr ""
 
 #: src/Payments/Gateways/PayPalGateway.php:271
-#: src/Payments/Gateways/PayPalGateway.php:312
+#: src/Payments/Gateways/PayPalGateway.php:324
 msgid "These are the sections that the PayPal payment buttons will appear."
 msgstr ""
 
@@ -984,60 +984,68 @@ msgstr ""
 msgid "Card Button Color"
 msgstr ""
 
-#: src/Payments/Gateways/PayPalGateway.php:300
-msgid "Credt Card Payment Sections"
+#: src/Payments/Gateways/PayPalGateway.php:301
+msgid "Tagline enabled"
 msgstr ""
 
-#: src/Payments/Gateways/PayPalGateway.php:441
+#: src/Payments/Gateways/PayPalGateway.php:306
+msgid "If enabled, the card button tagline will be rendered beneath the button."
+msgstr ""
+
+#: src/Payments/Gateways/PayPalGateway.php:312
+msgid "Credit Card Payment Sections"
+msgstr ""
+
+#: src/Payments/Gateways/PayPalGateway.php:454
 msgid "PayPal Enabled"
 msgstr ""
 
-#: src/Payments/Gateways/PayPalGateway.php:462
+#: src/Payments/Gateways/PayPalGateway.php:475
 msgid "Pay Later Enabled"
 msgstr ""
 
-#: src/Payments/Gateways/PayPalGateway.php:468
+#: src/Payments/Gateways/PayPalGateway.php:481
 msgid "Credit Card Enabled"
 msgstr ""
 
-#: src/Payments/Gateways/PayPalGateway.php:474
+#: src/Payments/Gateways/PayPalGateway.php:487
 msgid "Button Width"
 msgstr ""
 
-#: src/Payments/Gateways/PayPalGateway.php:478
+#: src/Payments/Gateways/PayPalGateway.php:491
 msgid "Match add to cart button width"
 msgstr ""
 
-#: src/Payments/Gateways/PayPalGateway.php:479
+#: src/Payments/Gateways/PayPalGateway.php:492
 msgid "Match width of container"
 msgstr ""
 
-#: src/Payments/Gateways/PayPalGateway.php:481
+#: src/Payments/Gateways/PayPalGateway.php:494
 msgid "This option allows you to control the width of the payment buttons."
 msgstr ""
 
-#: src/Payments/Gateways/PayPalGateway.php:496
+#: src/Payments/Gateways/PayPalGateway.php:509
 msgid "Product Page"
 msgstr ""
 
-#: src/Payments/Gateways/PayPalGateway.php:497
+#: src/Payments/Gateways/PayPalGateway.php:510
 msgid "Cart Page"
 msgstr ""
 
-#: src/Payments/Gateways/PayPalGateway.php:498
+#: src/Payments/Gateways/PayPalGateway.php:511
 msgid "Checkout Page"
 msgstr ""
 
-#: src/Payments/Gateways/PayPalGateway.php:499
+#: src/Payments/Gateways/PayPalGateway.php:512
 #: templates/checkout/express-checkout.php:11
 msgid "Express Checkout"
 msgstr ""
 
-#: src/Payments/Gateways/PayPalGateway.php:500
+#: src/Payments/Gateways/PayPalGateway.php:513
 msgid "Order Pay"
 msgstr ""
 
-#: src/Payments/Gateways/PayPalGateway.php:501
+#: src/Payments/Gateways/PayPalGateway.php:514
 msgid "Minicart"
 msgstr ""
 
