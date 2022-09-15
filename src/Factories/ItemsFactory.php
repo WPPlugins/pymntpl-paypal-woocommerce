@@ -82,14 +82,14 @@ class ItemsFactory extends AbstractFactory {
 	 */
 	public function get_cart_item( $total, $name, $qty, $cart_item ) {
 		return apply_filters( 'wc_ppcp_get_cart_item',
-			( new Item() )->setName( $name )
+			( new Item() )->setName( substr( $name, 0, 127 ) )
 			              ->setQuantity( $qty )
 			              ->setUnitAmount( ( new Money() )->setCurrencyCode( $this->currency )
 			                                              ->setValue( (string) $total ) ), $cart_item );
 	}
 
 	public function get_order_item( $item ) {
-		return ( new Item() )->setName( $item->get_name() )
+		return ( new Item() )->setName( substr( $item->get_name(), 0, 127 ) )
 		                     ->setQuantity( $item->get_quantity() )
 		                     ->setUnitAmount( ( new Money() )->setCurrencyCode( $this->currency )
 		                                                     ->setValue( NumberUtil::round( $item->get_subtotal() / $item->get_quantity() ) ) );

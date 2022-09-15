@@ -256,6 +256,13 @@
   }
 }
 
+body {
+  &.vx_has-spinner {
+    overflow: hidden;
+    position: fixed;
+  }
+}
+
 .vx_has-spinner {
   position: relative;
 }
@@ -280,12 +287,11 @@
     bottom: 15%;
     content: '';
     display: block;
-    left: calc(50% - 64px);;
-    transform: translateX(-50%);
+    left: calc(50% - 64px);
+    top: calc(50% - 64px);
     margin: 0;
     position: absolute;
     right: 0;
-    top: 75px;
     z-index: 1001;
   }
 }

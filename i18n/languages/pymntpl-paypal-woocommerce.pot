@@ -2,14 +2,14 @@
 # This file is distributed under the same license as the Payment Plugins for PayPal WooCommerce plugin.
 msgid ""
 msgstr ""
-"Project-Id-Version: Payment Plugins for PayPal WooCommerce 1.0.8\n"
+"Project-Id-Version: Payment Plugins for PayPal WooCommerce 1.0.9\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/pymntpl-paypal-woocommerce\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2022-09-12T18:32:40+00:00\n"
+"POT-Creation-Date: 2022-09-15T03:21:44+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.6.0\n"
 "X-Domain: pymntpl-paypal-woocommerce\n"
@@ -1139,9 +1139,9 @@ msgid "Your PayPal payment method is ready to be processed. Please review your o
 msgstr ""
 
 #: templates/checkout/paypal.php:25
-#: packages/blocks/assets/js/payment-methods/paypal/index.js:131
+#: packages/blocks/assets/js/payment-methods/paypal/index.js:140
 #: packages/blocks/build/blocks-commons.js:1
-#: packages/blocks/build/blocks-commons.js:585
+#: packages/blocks/build/blocks-commons.js:619
 msgid "Cancel"
 msgstr ""
 
@@ -1151,25 +1151,25 @@ msgstr ""
 
 #: packages/blocks/assets/js/payment-methods/paypal/hooks/use-paypal-options.js:73
 #: packages/blocks/build/blocks-commons.js:1
-#: packages/blocks/build/blocks-commons.js:189
+#: packages/blocks/build/blocks-commons.js:214
 msgid "Please fill out all billing and shipping fields before clicking PayPal."
 msgstr ""
 
 #: packages/blocks/assets/js/payment-methods/paypal/hooks/use-paypal-options.js:75
 #: packages/blocks/build/blocks-commons.js:1
-#: packages/blocks/build/blocks-commons.js:191
+#: packages/blocks/build/blocks-commons.js:216
 msgid "Please fill out all billing fields before clicking PayPal."
 msgstr ""
 
-#: packages/blocks/assets/js/payment-methods/paypal/index.js:117
+#: packages/blocks/assets/js/payment-methods/paypal/index.js:126
 #: packages/blocks/build/blocks-commons.js:1
-#: packages/blocks/build/blocks-commons.js:571
+#: packages/blocks/build/blocks-commons.js:605
 msgid "Please fill out all required fields and click Place Order."
 msgstr ""
 
-#: packages/blocks/assets/js/payment-methods/paypal/index.js:128
+#: packages/blocks/assets/js/payment-methods/paypal/index.js:137
 #: packages/blocks/build/blocks-commons.js:1
-#: packages/blocks/build/blocks-commons.js:582
+#: packages/blocks/build/blocks-commons.js:616
 msgid "Your PayPal payment method is ready to be processed. Please review your order details then click Place Order"
 msgstr ""
 

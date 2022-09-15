@@ -5,7 +5,7 @@
         'type' => 'library',
         'install_path' => __DIR__ . '/../../',
         'aliases' => array(),
-        'reference' => '4ec69cbfae56d74a39cdbb6b486775fcda75ac96',
+        'reference' => 'd9591e95bb7aaff47335f5b28e81aea7f9f7b39f',
         'name' => '__root__',
         'dev' => false,
     ),
@@ -16,7 +16,7 @@
             'type' => 'library',
             'install_path' => __DIR__ . '/../../',
             'aliases' => array(),
-            'reference' => '4ec69cbfae56d74a39cdbb6b486775fcda75ac96',
+            'reference' => 'd9591e95bb7aaff47335f5b28e81aea7f9f7b39f',
             'dev_requirement' => false,
         ),
         'guzzlehttp/guzzle' => array(

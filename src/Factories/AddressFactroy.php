@@ -7,6 +7,14 @@ use PaymentPlugins\WooCommerce\PPCP\Constants;
 
 class AddressFactroy extends AbstractFactory {
 
+	private $lengths = [
+		'address_line_1' => 300,
+		'address_line_2' => 300,
+		'admin_area_1'   => 300,
+		'admin_area_2'   => 120,
+		'postal_code'    => 60
+	];
+
 	/**
 	 * @param \WC_Customer $customer
 	 *
@@ -40,6 +48,9 @@ class AddressFactroy extends AbstractFactory {
 				$props[ $key2 ] = $object->{$method}();
 			} else {
 				$props[ $key2 ] = $object->get_meta( $key );
+			}
+			if ( isset( $this->lengths[ $key2 ] ) ) {
+				$props[ $key2 ] = substr( $props[ $key2 ], 0, $this->lengths[ $key2 ] );
 			}
 		}
 

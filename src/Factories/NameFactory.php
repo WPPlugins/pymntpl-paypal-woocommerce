@@ -24,7 +24,7 @@ class NameFactory extends AbstractFactory {
 	private function get_name_from_object( $object, $prefix ) {
 		$name = sprintf( '%s %s', $object->{"get_{$prefix}_first_name"}(), $object->{"get_{$prefix}_last_name"}() );
 
-		return ( new Name() )->setFullName( $name );
+		return ( new Name() )->setFullName( substr( $name, 0, 300 ) );
 	}
 
 }

@@ -2,7 +2,7 @@ import {useState, useCallback} from '@wordpress/element';
 import {registerPaymentMethod, registerExpressPaymentMethod} from '@woocommerce/blocks-registry';
 import {getSetting} from '@woocommerce/settings';
 import {__, sprintf} from '@wordpress/i18n';
-import {useLoadPayPalScript} from "../../hooks";
+import {useBreakpointWidth, useLoadPayPalScript} from "../../hooks";
 import {usePayPalOptions, usePayPalFundingSources, useProcessPayment} from "./hooks";
 import './styles.scss';
 import {useProcessPaymentFailure} from "../../hooks";
@@ -61,11 +61,20 @@ const PayPalPaymentMethod = (
     const {billingData} = billing;
     const {onPaymentProcessing, onCheckoutAfterProcessingWithError} = eventRegistration;
     const {responseTypes, noticeContexts} = emitResponse;
+    const [buttonsContainer, setButtonsContainer] = useState();
+
+    useBreakpointWidth({width: 375, node: buttonsContainer});
+
     if (!isExpress) {
         onError = useCallback((error) => {
             setError(error?.message ? error.message : error);
         }, []);
     }
+
+    const setButtonContainerRef = useCallback(el => {
+        setButtonsContainer(el?.parentElement?.parentElement);
+    }, []);
+
     const {paymentData, setPaymentData} = useProcessPayment({
         onSubmit,
         billingData,
@@ -142,7 +151,7 @@ const PayPalPaymentMethod = (
         return (
             <>
                 {!isExpress && <ErrorMessage msg={error}/>}
-                <div className='wc-ppcp-paypal__buttons'>
+                <div className='wc-ppcp-paypal__buttons' ref={setButtonContainerRef}>
                     {BUTTONS}
                 </div>
             </>

@@ -57,7 +57,7 @@ class PurchaseUnitFactory extends AbstractFactory {
 	}
 
 	public function get_description_from_order() {
-		return substr( sprintf( __( 'Order %1$s from %2$s', 'pymntpl-paypal-woocommerce' ), $this->order->get_order_number(), get_bloginfo( 'name' ) ), 0, 126 );
+		return substr( sprintf( __( 'Order %1$s from %2$s', 'pymntpl-paypal-woocommerce' ), $this->order->get_order_number(), get_bloginfo( 'name' ) ), 0, 127 );
 	}
 
 	public function filter_purchase_unit( PurchaseUnit $pu, $total ) {

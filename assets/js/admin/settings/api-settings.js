@@ -175,15 +175,15 @@ class ApiSettings extends BaseSettings {
     }
 
     block(message = null) {
-        $('div.woocommerce').addClass('vx_has-spinner vx_has-spinner-large');
+        $('body').addClass('vx_has-spinner vx_has-spinner-large');
         if (message) {
-            $('div.woocommerce').append(`<div class="vx_spinner-message">${message}</div>`);
+            $('body').append(`<div class="vx_spinner-message">${message}</div>`);
         }
     }
 
     unblock() {
-        $('div.woocommerce').removeClass(['vx_has-spinner vx_has-spinner-large']);
-        $('div.woocommerce').find('.vx_spinner-message').remove();
+        $('body').removeClass(['vx_has-spinner vx_has-spinner-large']);
+        $('body').find('.vx_spinner-message').remove();
     }
 
     async deleteConnection(e) {
