@@ -3,10 +3,7 @@
 namespace PaymentPlugins\WooCommerce\PPCP\Factories;
 
 use PaymentPlugins\PayPalSDK\Amount;
-use PaymentPlugins\PayPalSDK\Collection;
-use PaymentPlugins\PayPalSDK\Money;
 use PaymentPlugins\PayPalSDK\PurchaseUnit;
-use PaymentPlugins\PayPalSDK\Shipping;
 use PaymentPlugins\WooCommerce\PPCP\Admin\Settings\AdvancedSettings;
 use PaymentPlugins\WooCommerce\PPCP\Utilities\NumberUtil;
 
@@ -97,7 +94,7 @@ class PurchaseUnitFactory extends AbstractFactory {
 			$id = $prefix . $id;
 		}
 
-		return $id;
+		return trim( $id );
 	}
 
 }

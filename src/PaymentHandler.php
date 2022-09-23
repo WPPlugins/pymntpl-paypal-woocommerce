@@ -7,6 +7,7 @@ namespace PaymentPlugins\WooCommerce\PPCP;
 use PaymentPlugins\PayPalSDK\Order;
 use PaymentPlugins\PayPalSDK\PurchaseUnit;
 use PaymentPlugins\PayPalSDK\ShippingAddress;
+use PaymentPlugins\WooCommerce\PPCP\Admin\Settings\AdvancedSettings;
 use PaymentPlugins\WooCommerce\PPCP\Factories\CoreFactories;
 use PaymentPlugins\WooCommerce\PPCP\Payments\Gateways\AbstractGateway;
 use PaymentPlugins\WooCommerce\PPCP\Utilities\NumberUtil;
@@ -224,13 +225,20 @@ class PaymentHandler {
 					'pymntpl-paypal-woocommerce' ) );
 			}
 		}
+		$refunds = $order->get_refunds();
+		usort( $refunds, function ( $a, $b ) {
+			return $a < $b ? 1 : - 1;
+		} );
+
+		// get latest refund
+		$settings = Main::container()->get( AdvancedSettings::class );
 
 		return $this->client->orderMode( $order )->captures->refund( $id, [
 			'amount'        => [
 				'value'         => NumberUtil::round( $amount ),
 				'currency_code' => $order->get_currency()
 			],
-			'invoice_id'    => $order->get_id(),
+			'invoice_id'    => trim( $settings->get_option( 'order_prefix' ) . $refunds[0]->get_id() ),
 			'note_to_payer' => ! $reason ? null : $reason
 		] );
 	}

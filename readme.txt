@@ -4,7 +4,7 @@ Tags: paypal, paylater, venmo, credit cards
 Requires at least: 4.7
 Tested up to: 6.0
 Requires PHP: 7.1
-Stable tag: 1.0.9
+Stable tag: 1.0.10
 Copyright: Payment Plugins
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
@@ -45,6 +45,10 @@ Our documentation has a step-by-step guide on how to connect the plugin to your 
 Payment Plugins is the team behind several of the highest reviewed and installed Payment integrations for WooCommerce.
 
 == Changelog ==
+= 1.0.10 - 9/23/22 =
+* Updated - Use refund ID instead of order ID when processing refund.
+* Updated - Don't override the shipping address first, last name if already populated on checkout page
+* Fixed - WooFunnels One Click upsell, upsell not being triggered
 = 1.0.9 - 9/14/22 =
 * Fixed - Restrict item name length to 127 characters to prevent invalid schema error
 * Updated - WC tested up to: 6.9

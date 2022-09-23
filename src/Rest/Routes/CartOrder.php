@@ -53,7 +53,7 @@ class CartOrder extends AbstractCart {
 	 */
 	private function update_customer_data( $customer, $request ) {
 		$customer->set_billing_email( isset( $request['billing_email'] ) ? $request['billing_email'] : null );
-		$fields         = [ 'country', 'state', 'postcode', 'city', 'address_1', 'address_2' ];
+		$fields         = [ 'first_name', 'last_name', 'country', 'state', 'postcode', 'city', 'address_1', 'address_2' ];
 		$billing_prefix = apply_filters( 'wc_ppcp_cart_order_billing_prefix', 'billing', $request );
 		$props          = [];
 		foreach ( $fields as $field ) {

@@ -1,5 +1,5 @@
 import $ from 'jquery';
-import {getRestRoute, getSetting} from "@ppcp/utils";
+import {getRestRoute, getSetting, setSetting} from "@ppcp/utils";
 import apiFetch from "@wordpress/api-fetch";
 import Event from './event';
 
@@ -19,15 +19,16 @@ class Cart extends Event {
     async onCartUpdated(e) {
         if (window.wcPPCPCartData) {
             await this.refreshData(window.wcPPCPCartData);
-            wcPPCPSettings.queryParams = window.wcPPCPCartData.queryParams;
         } else {
             await this.refreshData(null);
         }
+        setSetting('queryParams', this.data.queryParams);
         this.trigger('cartUpdated', this);
     }
 
     async onUpdatedCheckout(e) {
         await this.refreshData(window.wcPPCPCartData ? window.wcPPCPCartData : null);
+        setSetting('queryParams', this.data.queryParams);
         this.trigger('updatedCheckout', this);
     }
 
@@ -62,7 +63,7 @@ class Cart extends Event {
                         data: {page: this.page},
                     });
                     this.data = {...this.data, ...response.cart};
-                    wcPPCPSettings.queryParams = response.queryParams;
+                    this.data.queryParams = response.queryParams;
                 } catch (error) {
                     console.log(error);
                 } finally {

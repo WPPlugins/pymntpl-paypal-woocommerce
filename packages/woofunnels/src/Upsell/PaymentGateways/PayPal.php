@@ -22,7 +22,7 @@ class PayPal extends AbstractGateway {
 	}
 
 	public function get_paypal_flow( $flow, $context ) {
-		if ( $context === 'checkout' && $this->should_tokenize() ) {
+		if ( $flow === 'checkout' && $this->should_tokenize() ) {
 			$flow = 'vault';
 		}
 

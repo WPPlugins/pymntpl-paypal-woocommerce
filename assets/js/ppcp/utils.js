@@ -1,10 +1,11 @@
 import {isEqual, isEmpty} from 'lodash';
 import $ from 'jquery';
 import {defaultHooks} from "@wordpress/hooks";
+import {loadScript} from '@paypal/paypal-js';
 
 let urlParams = {};
 
-const src = 'https://www.paypal.com/sdk/js';
+let isLoading = false;
 
 const fields = new Map();
 
@@ -45,28 +46,27 @@ const hasPayPalScript = (id) => {
 export const loadPayPalSdk = (params = null) => {
     return new Promise((resolve, reject) => {
 
-        // params have changed so reload script
-        if (params && !isEqual(params, urlParams)) {
+        // params may have changed so reload script¬
+        if (params && !isEmpty(params) && !isEqual(params, urlParams)) {
             urlParams = params;
-
-            // remove exist script tag if it exists.
-            removeScriptById('paypal-woocommerce-script');
-
-            window.paypal = null;
-            var script = document.createElement('script');
-            script.src = src + '?' + Object.entries(params).map(([key, value]) => `${key}=${value}`).join('&');
-            script.id = 'paypal-woocommerce-script';
-            script.setAttribute('data-partner-attribution-id', 'PaymentPlugins_PCP');
-            script.onload = () => {
-                resolve(window.paypal);
-                defaultHooks.doAction('paypalInstanceCreated', window.paypal, urlParams);
-            }
-            script.onerror = () => {
-                reject();
-            }
-            document.head.appendChild(script);
-        } else {
             if (window.paypal) {
+                // cleanup
+                defaultHooks.doAction('paypalInstanceCleanup', window.paypal);
+            }
+            isLoading = true;
+            loadScript({...params}).then(paypal => {
+                resolve(paypal);
+                defaultHooks.doAction('paypalInstanceCreated', paypal, urlParams);
+            }).catch(error => {
+                console.log(error);
+                reject();
+                defaultHooks.doAction('paypalInstanceCreated', paypal, urlParams);
+            }).finally(() => {
+                isLoading = false;
+            })
+            defaultHooks.doAction('paypalLoadError');
+        } else {
+            if (window.paypal && !isLoading) {
                 resolve(window.paypal);
             } else {
                 defaultHooks.addAction('paypalInstanceCreated', 'wcPPCP', (paypal) => {
@@ -85,6 +85,12 @@ export const getSetting = (key) => {
         return window.wcPPCPSettings[key] || {};
     }
     return {};
+}
+
+export const setSetting = (key, value) => {
+    if (typeof window.wcPPCPSettings !== 'undefined') {
+        return window.wcPPCPSettings[key] = value;
+    }
 }
 
 export const getPayPalQueryParams = () => getSetting('queryParams');

@@ -8,7 +8,7 @@ class ShippingFactory extends AbstractFactory {
 
 	public function from_customer( $prefix = 'billing' ) {
 		return ( new Shipping() )
-			->setName( $this->factories->name->from_customer() )
+			->setName( $this->factories->name->from_customer( $prefix ) )
 			->setAddress( $this->factories->address->from_customer( $prefix ) )
 			->setOptions( $this->factories->shippingOptions->from_cart() );
 	}

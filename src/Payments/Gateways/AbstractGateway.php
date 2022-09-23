@@ -4,23 +4,7 @@
 namespace PaymentPlugins\WooCommerce\PPCP\Payments\Gateways;
 
 
-use PaymentPlugins\PayPalSDK\Address;
-use PaymentPlugins\PayPalSDK\Amount;
-use PaymentPlugins\PayPalSDK\Breakdown;
-use PaymentPlugins\PayPalSDK\Collection;
-use PaymentPlugins\PayPalSDK\Item;
-use PaymentPlugins\PayPalSDK\Money;
-use PaymentPlugins\PayPalSDK\Name;
-use PaymentPlugins\PayPalSDK\Order;
-use PaymentPlugins\PayPalSDK\OrderApplicationContext;
-use PaymentPlugins\PayPalSDK\Payer;
-use PaymentPlugins\PayPalSDK\Payment;
-use PaymentPlugins\PayPalSDK\PayPalClient;
-use PaymentPlugins\PayPalSDK\PurchaseUnit;
-use PaymentPlugins\PayPalSDK\Shipping;
-use PaymentPlugins\PayPalSDK\ShippingOption;
 use PaymentPlugins\WooCommerce\PPCP\Main;
-use PaymentPlugins\WooCommerce\PPCP\ProductSettings;
 use PaymentPlugins\WooCommerce\PPCP\Assets\AssetsApi;
 use PaymentPlugins\WooCommerce\PPCP\Constants;
 use PaymentPlugins\WooCommerce\PPCP\Logger;
@@ -31,10 +15,8 @@ use PaymentPlugins\WooCommerce\PPCP\RefundsManager;
 use PaymentPlugins\WooCommerce\PPCP\TemplateLoader;
 use PaymentPlugins\WooCommerce\PPCP\Tokens\AbstractToken;
 use PaymentPlugins\WooCommerce\PPCP\Traits\Settings as SettingsTrait;
-use PaymentPlugins\WooCommerce\PPCP\Utilities\NumberUtil;
 use PaymentPlugins\WooCommerce\PPCP\Utilities\OrderLock;
 use PaymentPlugins\WooCommerce\PPCP\Utilities\PayPalFee;
-use PaymentPlugins\WooCommerce\PPCP\Utils;
 
 /**
  * Class AbstractGateway

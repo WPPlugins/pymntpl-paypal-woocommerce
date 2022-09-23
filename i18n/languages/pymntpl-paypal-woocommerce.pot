@@ -2,14 +2,14 @@
 # This file is distributed under the same license as the Payment Plugins for PayPal WooCommerce plugin.
 msgid ""
 msgstr ""
-"Project-Id-Version: Payment Plugins for PayPal WooCommerce 1.0.9\n"
+"Project-Id-Version: Payment Plugins for PayPal WooCommerce 1.0.10\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/pymntpl-paypal-woocommerce\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2022-09-15T03:21:44+00:00\n"
+"POT-Creation-Date: 2022-09-23T04:33:12+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.6.0\n"
 "X-Domain: pymntpl-paypal-woocommerce\n"
@@ -242,7 +242,7 @@ msgstr ""
 #: src/Admin/Settings/APISettings.php:146
 #: src/Admin/Settings/APISettings.php:166
 msgid ""
-"The webhook ID represents the configured webhook in your PayPal account. If the plugin is unable to create the webhook \r\n"
+"The webhook ID represents the configured webhook in your PayPal account. If the plugin is unable to create the webhook \n"
 "\t\t\t\tautomatically, you can manually create it and enter the ID here."
 msgstr ""
 
@@ -593,8 +593,8 @@ msgstr ""
 
 #: src/Admin/Views/html-activation-tmpl.php:33
 msgid ""
-"In order to start processing payments in production or sandbox, you must connect the plugin. You can either\r\n"
-"                                    connect by manually entering your client ID and secret, or using our automated connect integration. Click %1$shere%2$s to\r\n"
+"In order to start processing payments in production or sandbox, you must connect the plugin. You can either\n"
+"                                    connect by manually entering your client ID and secret, or using our automated connect integration. Click %1$shere%2$s to\n"
 "                                    navigate to the API Settings page where you can connect."
 msgstr ""
 
@@ -673,11 +673,11 @@ msgstr ""
 msgid "Fees"
 msgstr ""
 
-#: src/Factories/PurchaseUnitFactory.php:60
+#: src/Factories/PurchaseUnitFactory.php:57
 msgid "Order %1$s from %2$s"
 msgstr ""
 
-#: src/Factories/PurchaseUnitFactory.php:78
+#: src/Factories/PurchaseUnitFactory.php:75
 msgid "Reconciliation"
 msgstr ""
 
@@ -706,56 +706,56 @@ msgstr ""
 msgid "Please check the terms and conditions before proceeding."
 msgstr ""
 
-#: src/PaymentHandler.php:78
+#: src/PaymentHandler.php:79
 msgid "Error processing payment. Reason: %s"
 msgstr ""
 
-#: src/PaymentHandler.php:118
+#: src/PaymentHandler.php:119
 msgid "PayPal order %s created. %s"
 msgstr ""
 
-#: src/PaymentHandler.php:119
+#: src/PaymentHandler.php:120
 msgid "Capture ID: %s"
 msgstr ""
 
-#: src/PaymentHandler.php:119
+#: src/PaymentHandler.php:120
 msgid "Authorization ID: %s"
 msgstr ""
 
-#: src/PaymentHandler.php:220
+#: src/PaymentHandler.php:221
 msgid "To process a refund, there must be a transaction id associated with the order."
 msgstr ""
 
-#: src/PaymentHandler.php:223
+#: src/PaymentHandler.php:224
 msgid "This payment has a status of Authorize. Only captured payments can be refunded."
 msgstr ""
 
-#: src/PaymentHandler.php:254
+#: src/PaymentHandler.php:262
 msgid "Error capturing payment. Reason: %s"
 msgstr ""
 
-#: src/PaymentHandler.php:265
+#: src/PaymentHandler.php:273
 msgid "Payment captured in PayPal. Capture ID: %s Amount: %s"
 msgstr ""
 
-#: src/PaymentHandler.php:297
+#: src/PaymentHandler.php:305
 msgid "A valid authorization ID is required to perform a void."
 msgstr ""
 
-#: src/PaymentHandler.php:311
+#: src/PaymentHandler.php:319
 msgid "Order cancelled via a void."
 msgstr ""
 
-#: src/Payments/Gateways/AbstractGateway.php:220
+#: src/Payments/Gateways/AbstractGateway.php:202
 #: src/Payments/Gateways/PayPalGateway.php:502
 msgid "There was an error processing your payment. Reason: %s"
 msgstr ""
 
-#: src/Payments/Gateways/AbstractGateway.php:237
+#: src/Payments/Gateways/AbstractGateway.php:219
 msgid "Error processing refund. Reason: %s"
 msgstr ""
 
-#: src/Payments/Gateways/AbstractGateway.php:253
+#: src/Payments/Gateways/AbstractGateway.php:235
 #: src/WebhookEventReceiver.php:84
 msgid "Order refunded in PayPal. Amount: %1$s. Refund ID: %2$s"
 msgstr ""
@@ -809,7 +809,7 @@ msgstr ""
 #: src/Payments/Gateways/PayPalGateway.php:75
 #: src/Payments/Gateways/PayPalGateway.php:469
 msgid ""
-"If set to capture, funds will be captured immediately during checkout. Authorized transactions put a hold on the customer's funds but\r\n"
+"If set to capture, funds will be captured immediately during checkout. Authorized transactions put a hold on the customer's funds but\n"
 "\t\t\t\t\t\tno payment is taken until the charge is captured. Authorized charges can be captured on the Admin Order page."
 msgstr ""
 
@@ -1141,7 +1141,7 @@ msgstr ""
 #: templates/checkout/paypal.php:25
 #: packages/blocks/assets/js/payment-methods/paypal/index.js:140
 #: packages/blocks/build/blocks-commons.js:1
-#: packages/blocks/build/blocks-commons.js:619
+#: packages/blocks/build/blocks-commons.js:618
 msgid "Cancel"
 msgstr ""
 
@@ -1151,25 +1151,25 @@ msgstr ""
 
 #: packages/blocks/assets/js/payment-methods/paypal/hooks/use-paypal-options.js:73
 #: packages/blocks/build/blocks-commons.js:1
-#: packages/blocks/build/blocks-commons.js:214
+#: packages/blocks/build/blocks-commons.js:213
 msgid "Please fill out all billing and shipping fields before clicking PayPal."
 msgstr ""
 
 #: packages/blocks/assets/js/payment-methods/paypal/hooks/use-paypal-options.js:75
 #: packages/blocks/build/blocks-commons.js:1
-#: packages/blocks/build/blocks-commons.js:216
+#: packages/blocks/build/blocks-commons.js:215
 msgid "Please fill out all billing fields before clicking PayPal."
 msgstr ""
 
 #: packages/blocks/assets/js/payment-methods/paypal/index.js:126
 #: packages/blocks/build/blocks-commons.js:1
-#: packages/blocks/build/blocks-commons.js:605
+#: packages/blocks/build/blocks-commons.js:604
 msgid "Please fill out all required fields and click Place Order."
 msgstr ""
 
 #: packages/blocks/assets/js/payment-methods/paypal/index.js:137
 #: packages/blocks/build/blocks-commons.js:1
-#: packages/blocks/build/blocks-commons.js:616
+#: packages/blocks/build/blocks-commons.js:615
 msgid "Your PayPal payment method is ready to be processed. Please review your order details then click Place Order"
 msgstr ""
 

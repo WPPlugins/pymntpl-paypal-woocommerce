@@ -18,13 +18,14 @@ class PayPalQueryParams {
 	const QUERY_PARAMS = 'queryParams';
 
 	private $params = [
-		'client-id'      => 'sb',
-		'intent'         => '',
-		'vault'          => 'false',
-		'commit'         => 'true',
-		'components'     => [ 'buttons', 'messages' ],
-		'currency'       => '',
-		'enable-funding' => [ 'paylater' ]
+		'client-id'                   => 'sb',
+		'intent'                      => '',
+		'vault'                       => 'false',
+		'commit'                      => 'true',
+		'components'                  => [ 'buttons', 'messages' ],
+		'currency'                    => '',
+		'enable-funding'              => [ 'paylater' ],
+		'data-partner-attribution-id' => 'PaymentPlugins_PCP'
 	];
 
 	private $asset_data;
