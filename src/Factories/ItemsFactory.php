@@ -28,9 +28,8 @@ class ItemsFactory extends AbstractFactory {
 			} else {
 				$total = $cart_item['line_subtotal'] / (int) $cart_item['quantity'];
 			}
-			$qty   = $cart_item['quantity'];
-			$name  = $cart_item['data']->get_name();
-			$total = NumberUtil::round( $total );
+			$qty  = $cart_item['quantity'];
+			$name = $cart_item['data']->get_name();
 			$items->add( $this->get_cart_item( $total, $name, $qty, $cart_item ) );
 		}
 		if ( 0 < $this->cart->get_fee_total() ) {
@@ -43,11 +42,11 @@ class ItemsFactory extends AbstractFactory {
 				foreach ( $fees as $fee ) {
 					if ( $fee->total > 0 ) {
 						$total = $incl_tax ? $fee->total + $fee->tax : $fee->total;
-						$items->add( $this->get_cart_item( NumberUtil::round( $total ), $fee->name, 1, null ) );
+						$items->add( $this->get_cart_item( $total, $fee->name, 1, null ) );
 					}
 				}
 			} else {
-				$items->add( $this->get_cart_item( NumberUtil::round( $this->cart->get_fee_total() ), __( 'Fees', 'pymntpl-paypal-woocommerce' ), 1, null ) );
+				$items->add( $this->get_cart_item( $this->cart->get_fee_total(), __( 'Fees', 'pymntpl-paypal-woocommerce' ), 1, null ) );
 			}
 		}
 
@@ -85,20 +84,20 @@ class ItemsFactory extends AbstractFactory {
 			( new Item() )->setName( substr( $name, 0, 127 ) )
 			              ->setQuantity( $qty )
 			              ->setUnitAmount( ( new Money() )->setCurrencyCode( $this->currency )
-			                                              ->setValue( (string) $total ) ), $cart_item );
+			                                              ->setValue( (string) $this->round( $total ) ) ), $cart_item );
 	}
 
 	public function get_order_item( $item ) {
 		return ( new Item() )->setName( substr( $item->get_name(), 0, 127 ) )
 		                     ->setQuantity( $item->get_quantity() )
 		                     ->setUnitAmount( ( new Money() )->setCurrencyCode( $this->currency )
-		                                                     ->setValue( NumberUtil::round( $item->get_subtotal() / $item->get_quantity() ) ) );
+		                                                     ->setValue( $this->round( $item->get_subtotal() / $item->get_quantity() ) ) );
 	}
 
 	protected function get_order_fees() {
 		return ( new Item() )
 			->setName( __( 'Fees', 'pymntpl-paypal-woocommerce' ) )
-			->setUnitAmount( ( new Money() )->setCurrencyCode( $this->currency )->setValue( NumberUtil::round( $this->get_order_total_fees() ) ) )
+			->setUnitAmount( ( new Money() )->setCurrencyCode( $this->currency )->setValue( $this->round( $this->get_order_total_fees() ) ) )
 			->setQuantity( 1 );
 	}
 

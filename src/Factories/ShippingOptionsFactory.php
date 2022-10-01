@@ -25,7 +25,6 @@ class ShippingOptionsFactory extends AbstractFactory {
 				 * @var WC_Shipping_Rate $method
 				 */
 				$amount   = $incl_tax ? $method->cost + $method->get_shipping_tax() : $method->cost;
-				$amount   = NumberUtil::round( $amount, $decimals );
 				$selected = isset( $chosen_shipping_methods[ $i ] ) && $chosen_shipping_methods[ $i ] === $method->id;
 				$methods->add( $this->get_shipping_method_option( $amount, $method, $i, $selected ) );
 			}
@@ -48,7 +47,7 @@ class ShippingOptionsFactory extends AbstractFactory {
 		                               ->setType( 'SHIPPING' )
 		                               ->setSelected( $selected )
 		                               ->setAmount( ( new Amount() )
-			                               ->setValue( $amount )
+			                               ->setValue( $this->round( $amount ) )
 			                               ->setCurrencyCode( $this->currency ) );
 	}
 

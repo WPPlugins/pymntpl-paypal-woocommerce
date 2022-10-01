@@ -3,8 +3,15 @@
 namespace PaymentPlugins\PPCP\WooFunnels\Upsell\PaymentGateways;
 
 use PaymentPlugins\PayPalSDK\Amount;
+use PaymentPlugins\PayPalSDK\Breakdown;
+use PaymentPlugins\PayPalSDK\Collection;
+use PaymentPlugins\PayPalSDK\Item;
+use PaymentPlugins\PayPalSDK\Money;
 use PaymentPlugins\PayPalSDK\Order;
+use PaymentPlugins\PayPalSDK\OrderApplicationContext;
+use PaymentPlugins\PayPalSDK\PurchaseUnit;
 use PaymentPlugins\PayPalSDK\Refund;
+use PaymentPlugins\PayPalSDK\Shipping;
 use PaymentPlugins\WooCommerce\PPCP\Assets\AssetsApi;
 use PaymentPlugins\WooCommerce\PPCP\Main;
 use PaymentPlugins\WooCommerce\PPCP\PaymentHandler;
@@ -67,6 +74,7 @@ class AbstractGateway extends \WFOCU_Gateway {
 				throw new \WFOCU_Payment_Gateway_Exception( $result->get_error_message(), 400 );
 			}
 		} catch ( \Exception $e ) {
+			$this->logger->log( sprintf( 'WC-PPCP - could not complete upsell payment. Order: %1$s. Error: %2$s', $order->get_id(), $e->getMessage() ) );
 			throw new \WFOCU_Payment_Gateway_Exception( $e->getMessage() );
 		}
 	}
@@ -78,14 +86,64 @@ class AbstractGateway extends \WFOCU_Gateway {
 		}
 	}
 
+	/**
+	 * @param \WC_Order $order
+	 *
+	 * @return \PaymentPlugins\PayPalSDK\Order
+	 */
 	private function get_create_order_params( $order ) {
-		$paypal_order  = $this->payment_handler->get_create_order_params( $order );
-		$current_offer = WFOCU_Core()->data->get( 'current_offer' );
-		if ( $current_offer ) {
-			$paypal_order->getPurchaseUnits()->get( 0 )->invoice_id = sprintf( '%s-%s', $order->get_id(), $current_offer );
+		$currency       = $order->get_currency();
+		$package        = WFOCU_Core()->data->get( '_upsell_package' );
+		$paypal_order   = $this->payment_handler->get_create_order_params( $order );
+		$current_offer  = WFOCU_Core()->data->get( 'current_offer' );
+		$item_total     = array_reduce( $package['products'], function ( $total, $product ) {
+			return $total + $product['price'];
+		}, 0 );
+		$purchase_units = new Collection();
+		$purchase_unit  = ( new PurchaseUnit() )
+			->setAmount( ( new Amount() )
+				->setValue( NumberUtil::round_incl_currency( $package['total'], $currency ) )
+				->setCurrencyCode( $currency )
+				->setBreakdown( ( new Breakdown() )
+					->setItemTotal( ( new Money() )
+						->setCurrencyCode( $currency )
+						->setValue( NumberUtil::round_incl_currency( $item_total, $currency ) ) )
+					->setShipping( ( new Money() )
+						->setCurrencyCode( $currency )
+						->setValue( NumberUtil::round_incl_currency( $package['shipping'], $currency ) ) )
+					->setTaxTotal( ( new Money() )
+						->setCurrencyCode( $currency )
+						->setValue( NumberUtil::round_incl_currency( $package['taxes'], $currency ) ) )
+					->setDiscount( ( new Money() )
+						->setCurrencyCode( $currency )
+						->setValue( NumberUtil::round_incl_currency( 0, $currency ) ) )
+					->setHandling( ( new Money() )
+						->setCurrencyCode( $currency )
+						->setValue( NumberUtil::round_incl_currency( 0, $currency ) ) ) ) )
+			->setItems( array_reduce( $package['products'], function ( $collection, $product ) use ( $currency ) {
+				return $collection->add( ( new Item() )
+					->setName( $product['data']->get_name() )
+					->setQuantity( $product['qty'] )
+					->setUnitAmount( ( new Money() )
+						->setCurrencyCode( $currency )
+						->setValue( NumberUtil::round_incl_currency( $product['price'], $currency ) ) ) );
+			}, new Collection() ) )
+			->setInvoiceId( sprintf( '%s-%s', $order->get_id(), $current_offer ? $current_offer : 'wfocu' ) )
+			->setCustomId( sprintf( '%1$s_%2$s', 'wfocu', $order->get_id() ) );
+
+		if ( \in_array( $paypal_order->getApplicationContext()->getShippingPreference(), [ OrderApplicationContext::GET_FROM_FILE, OrderApplicationContext::SET_PROVIDED_ADDRESS ] ) ) {
+			$purchase_unit->setShipping( ( new Shipping() )
+				->setName( $paypal_order->getPurchaseUnits()->get( 0 )->getShipping()->getName() )
+				->setAddress( $paypal_order->getPurchaseUnits()->get( 0 )->getShipping()->getAddress() ) );
 		}
 
-		return $paypal_order;
+		$purchase_units->add( $purchase_unit );
+
+		return ( new Order() )
+			->setIntent( $paypal_order->getIntent() )
+			->setPayer( $paypal_order->getPayer() )
+			->setApplicationContext( $paypal_order->getApplicationContext() )
+			->setPurchaseUnits( $purchase_units );
 	}
 
 	/**
@@ -101,20 +159,21 @@ class AbstractGateway extends \WFOCU_Gateway {
 		}
 		$client = $this->payment_handler->client->orderMode( $order );
 		$result = $client->captures->refund( $transaction_id, new Refund( [
-			'amount' => new Amount( [
-				'value'         => NumberUtil::round( $amount ),
+			'amount'     => new Amount( [
+				'value'         => NumberUtil::round_incl_currency( $amount, $order->get_currency() ),
 				'currency_code' => $order->get_currency()
-			] )
+			] ),
+			'invoice_id' => $transaction_id
 		] ) );
 
 		if ( is_wp_error( $result ) ) {
-			$this->logger->log( sprintf( 'Transaction %s refunded: Amount: %s', $order->get_id(), $amount ) );
-
-			return true;
-		} else {
 			$this->logger->log( sprintf( 'Error processing refund for order %s. Reason: %s', $order->get_id(), $result->get_error_message() ) );
 
 			return false;
+		} else {
+			$this->logger->log( sprintf( 'Transaction %s refunded: Amount: %s', $order->get_id(), $amount ) );
+
+			return true;
 		}
 	}
 

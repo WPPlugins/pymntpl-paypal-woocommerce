@@ -235,7 +235,7 @@ class PaymentHandler {
 
 		return $this->client->orderMode( $order )->captures->refund( $id, [
 			'amount'        => [
-				'value'         => NumberUtil::round( $amount ),
+				'value'         => NumberUtil::round_incl_currency( $amount, $order->get_currency() ),
 				'currency_code' => $order->get_currency()
 			],
 			'invoice_id'    => trim( $settings->get_option( 'order_prefix' ) . $refunds[0]->get_id() ),
@@ -250,10 +250,10 @@ class PaymentHandler {
 			$authorization = $this->client->orderMode( $order )->authorizations->retrieve( $auth_id );
 			if ( ! is_wp_error( $authorization ) && ! $authorization->isCaptured() ) {
 				OrderLock::set_order_lock( $order );
-				$amount = $amount ? NumberUtil::round( $amount ) : NumberUtil::round( $order->get_total() );
+				$amount = $amount ? $amount : $order->get_total();
 				$result = $this->client->orderMode( $order )->authorizations->capture( $auth_id, [
 					'amount' => [
-						'value'         => $amount,
+						'value'         => NumberUtil::round_incl_currency( $amount, $order->get_currency() ),
 						'currency_code' => $order->get_currency()
 					]
 				] );
@@ -262,13 +262,6 @@ class PaymentHandler {
 					$order->add_order_note( sprintf( __( 'Error capturing payment. Reason: %s', 'pymntpl-paypal-woocommerce' ),
 						$result->get_error_message() ) );
 				} else {
-					/*if ( $amount < $order->get_total() ) {
-						wc_create_refund( [
-							'amount'   => $order->get_total() - $amount,
-							'reason'   => __( 'Capture amount less than order total.', 'pymntpl-paypal-woocommerce' ),
-							'order_id' => $order->get_id()
-						] );
-					}*/
 					PayPalFee::add_fee_to_order( $order, $result->seller_receivable_breakdown );
 					$order->add_order_note( sprintf( __( 'Payment captured in PayPal. Capture ID: %s Amount: %s', 'pymntpl-paypal-woocommerce' ),
 						$result->id,

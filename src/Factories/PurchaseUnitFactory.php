@@ -22,7 +22,7 @@ class PurchaseUnitFactory extends AbstractFactory {
 	public function from_cart() {
 		$purchase_unit = ( new PurchaseUnit() )
 			->setAmount( ( new Amount() )
-				->setValue( NumberUtil::round( $this->cart->total, 2 ) )
+				->setValue( $this->round( $this->cart->total, 2 ) )
 				->setCurrencyCode( $this->currency )
 				->setBreakdown( $this->factories->breakdown->from_cart() ) )
 			->setItems( $this->factories->items->from_cart() );
@@ -37,7 +37,7 @@ class PurchaseUnitFactory extends AbstractFactory {
 	public function from_order() {
 		$purchase_unit = ( new PurchaseUnit() )
 			->setAmount( ( new Amount() )
-				->setValue( NumberUtil::round( $this->order->get_total(), 2 ) )
+				->setValue( $this->round( $this->order->get_total(), 2 ) )
 				->setCurrencyCode( $this->currency )
 				->setBreakdown( $this->factories->breakdown->from_order() ) )
 			->setInvoiceId( $this->generate_invoice_id( $this->order->get_order_number() ) )
@@ -65,25 +65,25 @@ class PurchaseUnitFactory extends AbstractFactory {
 			/**
 			 * @var \PaymentPlugins\PayPalSDK\Item $item
 			 */
-			return $totals + NumberUtil::round( $item->getUnitAmount()->getValue() * $item->getQuantity(), 2 );
+			return $totals + $this->round( $item->getUnitAmount()->getValue() * $item->getQuantity(), 2 );
 		}, 0 );
-		$diff                 = NumberUtil::round( $breakdown_item_total - $items_total );
-		$diff2                = NumberUtil::round( $total - $breakdown_total );
+		$diff                 = $this->round( $breakdown_item_total - $items_total );
+		$diff2                = $this->round( $total - $breakdown_total );
 		if ( abs( $diff ) >= 0.01 ) {
 			if ( $diff > 0 ) {
 				// add an item to the collection to ensure it matches
 				$pu->getItems()->add( $this->factories->items->get_cart_item( $diff, __( 'Reconciliation', 'pymntpl-paypal-woocommerce' ), 1, null ) );
 			} else {
 				// update the amount breakdown to ensure it matches the item's total.
-				$pu->getAmount()->getBreakdown()->getItemTotal()->setValue( NumberUtil::round( $breakdown_item_total - abs( $diff ) ) );
+				$pu->getAmount()->getBreakdown()->getItemTotal()->setValue( $this->round( $breakdown_item_total - abs( $diff ) ) );
 			}
 		} elseif ( abs( $diff2 ) >= 0.01 ) {
 			if ( $diff2 > 0 ) {
 				$handling = $pu->getAmount()->getBreakdown()->getHandling();
-				$handling->setValue( NumberUtil::round( $handling->getValue() + $diff2 ) );
+				$handling->setValue( $this->round( $handling->getValue() + $diff2 ) );
 			} else {
 				$discount = $pu->getAmount()->getBreakdown()->getDiscount();
-				$discount->setValue( NumberUtil::round( $discount->getValue() + abs( $diff2 ) ) );
+				$discount->setValue( $this->round( $discount->getValue() + abs( $diff2 ) ) );
 			}
 		}
 	}

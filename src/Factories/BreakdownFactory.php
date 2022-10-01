@@ -52,7 +52,7 @@ class BreakdownFactory extends AbstractFactory {
 		}
 
 		return ( new Money() )->setCurrencyCode( $this->currency )
-		                      ->setValue( NumberUtil::round( $item_total ) );
+		                      ->setValue( $this->round( $item_total ) );
 	}
 
 	/**
@@ -67,7 +67,7 @@ class BreakdownFactory extends AbstractFactory {
 			if ( $incl_tax ) {
 				$total += $this->cart->get_shipping_tax();
 			}
-			$shipping_total->setValue( NumberUtil::round( $total, 2 ) );
+			$shipping_total->setValue( $this->round( $total, 2 ) );
 		} else {
 			$shipping_total->setValue( 0 );
 		}
@@ -84,7 +84,7 @@ class BreakdownFactory extends AbstractFactory {
 		$total = $this->display_prices_including_tax() ? 0 : $this->cart->get_total_tax();
 
 		return ( new Money() )
-			->setValue( NumberUtil::round( $total ) )
+			->setValue( $this->round( $total ) )
 			->setCurrencyCode( $this->currency );
 	}
 
@@ -108,30 +108,30 @@ class BreakdownFactory extends AbstractFactory {
 		}
 
 		return ( new Money() )
-			->setValue( NumberUtil::round( $total, 2 ) )
+			->setValue( $this->round( $total, 2 ) )
 			->setCurrencyCode( $this->currency );
 	}
 
 	protected function get_order_items_total() {
 		$total = $this->order->get_subtotal() + $this->get_order_total_fees();
 
-		return ( new Money() )->setCurrencyCode( $this->currency )->setValue( NumberUtil::round( $total ) );
+		return ( new Money() )->setCurrencyCode( $this->currency )->setValue( $this->round( $total ) );
 	}
 
 	public function get_order_shipping_total() {
-		return ( new Money() )->setCurrencyCode( $this->currency )->setValue( NumberUtil::round( $this->order->get_shipping_total() ) );
+		return ( new Money() )->setCurrencyCode( $this->currency )->setValue( $this->round( $this->order->get_shipping_total() ) );
 	}
 
 	public function get_order_tax_total() {
-		return ( new Money() )->setCurrencyCode( $this->currency )->setValue( NumberUtil::round( $this->order->get_total_tax() ) );
+		return ( new Money() )->setCurrencyCode( $this->currency )->setValue( $this->round( $this->order->get_total_tax() ) );
 	}
 
 	public function get_order_discount_total() {
-		return ( new Money() )->setCurrencyCode( $this->currency )->setValue( NumberUtil::round( $this->order->get_discount_total() ) );
+		return ( new Money() )->setCurrencyCode( $this->currency )->setValue( $this->round( $this->order->get_discount_total() ) );
 	}
 
 	public function get_handling() {
-		return ( new Money() )->setCurrencyCode( $this->currency )->setValue( '0.00' );
+		return ( new Money() )->setCurrencyCode( $this->currency )->setValue( $this->round( 0 ) );
 	}
 
 }

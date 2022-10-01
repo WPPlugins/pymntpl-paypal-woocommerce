@@ -2,6 +2,9 @@
 
 namespace PaymentPlugins\WooCommerce\PPCP\Factories;
 
+use PaymentPlugins\WooCommerce\PPCP\Utilities\Currency;
+use PaymentPlugins\WooCommerce\PPCP\Utilities\NumberUtil;
+
 abstract class AbstractFactory {
 
 	/**
@@ -116,5 +119,8 @@ abstract class AbstractFactory {
 		);
 	}
 
+	protected function round( $total, $decimals = 2 ) {
+		return NumberUtil::round_incl_currency( $total, $this->currency, $decimals );
+	}
 
 }

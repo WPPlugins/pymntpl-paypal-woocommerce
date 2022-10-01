@@ -31,7 +31,7 @@ class Order {
 
 	public function add_action_buttons( \WC_Order $order ) {
 		$payment_methods = WC()->payment_gateways()->payment_gateways();
-		if ( get_post_type( $order->get_id() ) === 'shop_order' && ! $order->has_status( [ 'pending', 'cancelled', 'draft', 'failed' ] )
+		if ( $order->get_type() === 'shop_order' && ! $order->has_status( [ 'pending', 'cancelled', 'draft', 'failed' ] )
 		     && isset( $payment_methods[ $order->get_payment_method() ] )
 		) {
 			$payment_method = $payment_methods[ $order->get_payment_method() ];
