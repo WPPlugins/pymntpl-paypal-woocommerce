@@ -71,11 +71,11 @@ class AbstractGateway extends \WFOCU_Gateway {
 
 				return $this->handle_result( true );
 			} else {
-				throw new \WFOCU_Payment_Gateway_Exception( $result->get_error_message(), 400 );
+				throw new \Exception( $result->get_error_message() );
 			}
 		} catch ( \Exception $e ) {
 			$this->logger->log( sprintf( 'WC-PPCP - could not complete upsell payment. Order: %1$s. Error: %2$s', $order->get_id(), $e->getMessage() ) );
-			throw new \WFOCU_Payment_Gateway_Exception( $e->getMessage() );
+			throw new \WFOCU_Payment_Gateway_Exception( $e->getMessage(), 400 );
 		}
 	}
 

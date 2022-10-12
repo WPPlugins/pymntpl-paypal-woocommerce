@@ -11,6 +11,7 @@ namespace PaymentPlugins\PayPalSDK;
  * @property string $id
  * @property Amount $amount
  * @property string $invoice_id
+ * @property string $custom_id
  * @property SellerProtection $seller_protection
  * @property bool $final_capture
  * @property SellerReceivableBreakdown $seller_receivable_breakdown

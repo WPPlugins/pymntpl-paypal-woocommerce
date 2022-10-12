@@ -1,12 +1,13 @@
 <?php
 /**
  * @var WC_Payment_Gateway_Stripe[] $payment_methods
- * @version 3.0.0
+ * @var array                       $available_gateways
+ * @version 1.0.12
  *
  */
 
 ?>
-<div class="wc-ppcp-express-checkout">
+<div class="wc-ppcp-express-checkout" <?php if ( count( $available_gateways ) == 0 ){ ?>style="display: none"<?php } ?>>
     <fieldset>
         <legend class="express-title"><?php esc_html_e( 'Express Checkout', 'pymntpl-paypal-woocommerce' ) ?></legend>
         <div class="wc_ppcp_express_checkout_gateways">

@@ -15,7 +15,7 @@ class ShippingFactory extends AbstractFactory {
 
 	public function from_order( $prefix = 'billing', $include_shipping = false ) {
 		return ( new Shipping() )
-			->setName( $this->factories->name->from_order() )
+			->setName( $this->factories->name->from_order( $prefix ) )
 			->setAddress( $this->factories->address->from_order( $prefix ) );
 	}
 

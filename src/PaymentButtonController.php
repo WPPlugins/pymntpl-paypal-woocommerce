@@ -80,7 +80,9 @@ class PaymentButtonController {
 	public function render_product_buttons() {
 		global $product;
 		$payment_methods = $this->payment_gateways->get_product_payment_gateways();
-		$this->assets_data->add( 'product', Utils::get_product_data( $product ) );
+		if ( $product ) {
+			$this->assets_data->add( 'product', Utils::get_product_data( $product ) );
+		}
 		if ( $this->render_product_buttons && count( $payment_methods ) > 0 ) {
 			$this->template_loader->load_template( 'product/payment-methods.php', [
 				'payment_methods' => $payment_methods
@@ -96,16 +98,32 @@ class PaymentButtonController {
 			$data                                       = ob_get_clean();
 			$fragments['.woocommerce-checkout-payment'] .= $data;
 		}
+		$express = $this->render_express_buttons( true );
+		if ( $express ) {
+			$fragments['.wc-ppcp-express-checkout'] = $express;
+		}
 
 		return $fragments;
 	}
 
-	public function render_express_buttons() {
-		$payment_methods = $this->payment_gateways->get_express_payment_gateways();
+	public function render_express_buttons( $get_template = false ) {
+		$payment_methods    = $this->payment_gateways->get_express_payment_gateways();
+		$available_gateways = \array_keys( WC()->payment_gateways()->get_available_payment_gateways() );
+		$available_gateways = array_filter( $payment_methods, function ( $payment_method ) use ( $available_gateways ) {
+			return \in_array( $payment_method->id, $available_gateways, true );
+		} );
 		if ( $this->render_express_buttons && ! empty( $payment_methods ) ) {
-			$this->template_loader->load_template( 'checkout/express-checkout.php', [
-				'payment_methods' => $payment_methods
-			] );
+			if ( $get_template ) {
+				return $this->template_loader->load_template_html( 'checkout/express-checkout.php', [
+					'payment_methods'    => $payment_methods,
+					'available_gateways' => $available_gateways
+				] );
+			} else {
+				$this->template_loader->load_template( 'checkout/express-checkout.php', [
+					'payment_methods'    => $payment_methods,
+					'available_gateways' => $available_gateways
+				] );
+			}
 		}
 	}
 

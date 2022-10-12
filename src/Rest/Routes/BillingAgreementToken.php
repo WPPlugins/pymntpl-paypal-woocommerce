@@ -4,6 +4,7 @@
 namespace PaymentPlugins\WooCommerce\PPCP\Rest\Routes;
 
 
+use PaymentPlugins\WooCommerce\PPCP\Logger;
 use PaymentPlugins\WooCommerce\PPCP\Payments\Gateways\AbstractGateway;
 use PaymentPlugins\WooCommerce\PPCP\WPPayPalClient;
 
@@ -11,8 +12,11 @@ class BillingAgreementToken extends AbstractRoute {
 
 	private $client;
 
-	public function __construct( WPPayPalClient $client ) {
+	private $logger;
+
+	public function __construct( WPPayPalClient $client, Logger $logger ) {
 		$this->client = $client;
+		$this->logger = $logger;
 	}
 
 	public function get_path() {
@@ -122,10 +126,21 @@ class BillingAgreementToken extends AbstractRoute {
 				}
 			}
 		}
+
 		$token = $this->client->billingAgreementTokens->create( $params );
+
 		if ( ! is_wp_error( $token ) ) {
 			return $token->token_id;
 		} else {
+			/**
+			 * @var \WP_Error $token
+			 */
+			$data = $token->get_error_data();
+			if ( isset( $data['error']['details'][0]['name'] ) && $data['error']['details'][0]['name'] === 'REFUSED_MARK_REF_TXN_NOT_ENABLED' ) {
+				$msg   = __( 'This merchant account is not permitted to create Merchant Initiated Billing Agreements. Please contact PayPal support and request reference transaction access.', 'pymntpl-paypal-woocommerce' );
+				$token = new \WP_Error( $token->get_error_code(), $msg, $token->get_error_data() );
+			}
+
 			return $token;
 		}
 	}
@@ -135,4 +150,5 @@ class BillingAgreementToken extends AbstractRoute {
 
 		return $this->client->billingAgreementTokens->retrieve( $id );
 	}
+
 }

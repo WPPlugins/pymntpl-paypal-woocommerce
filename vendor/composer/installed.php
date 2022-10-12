@@ -3,7 +3,7 @@
         'name' => '__root__',
         'pretty_version' => 'dev-master',
         'version' => 'dev-master',
-        'reference' => '6b98cae11e6c97d8a634bb000c757d3f63aac814',
+        'reference' => '65486288d42d57783a1061652568574e63ac2568',
         'type' => 'library',
         'install_path' => __DIR__ . '/../../',
         'aliases' => array(),
@@ -13,7 +13,7 @@
         '__root__' => array(
             'pretty_version' => 'dev-master',
             'version' => 'dev-master',
-            'reference' => '6b98cae11e6c97d8a634bb000c757d3f63aac814',
+            'reference' => '65486288d42d57783a1061652568574e63ac2568',
             'type' => 'library',
             'install_path' => __DIR__ . '/../../',
             'aliases' => array(),
@@ -49,7 +49,7 @@
         'paymentplugins/paypal-php-sdk' => array(
             'pretty_version' => 'dev-release',
             'version' => 'dev-release',
-            'reference' => '51197a122fd7c51b3867d0cd6f12ef77e8736675',
+            'reference' => '6c6a468e232d637d95a866e79e4ce67231f63ad7',
             'type' => 'library',
             'install_path' => __DIR__ . '/../paymentplugins/paypal-php-sdk',
             'aliases' => array(),

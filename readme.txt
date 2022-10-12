@@ -4,7 +4,7 @@ Tags: paypal, paylater, venmo, credit cards
 Requires at least: 4.7
 Tested up to: 6.0
 Requires PHP: 7.1
-Stable tag: 1.0.11
+Stable tag: 1.0.12
 Copyright: Payment Plugins
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
@@ -45,6 +45,12 @@ Our documentation has a step-by-step guide on how to connect the plugin to your 
 Payment Plugins is the team behind several of the highest reviewed and installed Payment integrations for WooCommerce.
 
 == Changelog ==
+= 1.0.12 - 10.12.22 =
+* Updated - Improved messaging when reference transactions aren't enabled on the Merchant PayPal business account
+* Updated - Improved Express Checkout buttons compatibility with currency plugins
+* Added - Support for the new WooCommerce custom order tables (HPOS)
+* Added - Capture On Status option which allows merchants to capture an authorized order on either the processing or completed status. Setting can be set to manual as well
+* Fixed - Don't override shipping label first and last name with billing name
 = 1.0.11 - 10.1.22 =
 * Fixed - WooFunnels Upsell refund not processing
 * Fixed - WooFunnels Upsell amount not always accurate

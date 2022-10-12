@@ -42,6 +42,8 @@ class Main {
 
 	private $plugin_name;
 
+	private $file;
+
 	public static function container() {
 		static $container;
 		if ( ! $container ) {
@@ -55,17 +57,17 @@ class Main {
 	 * Main constructor.
 	 *
 	 * @param string $version
-	 * @param string $path
-	 * @param string $plugin_name
+	 * @param string $file
 	 */
-	public function __construct( $version, $path, $plugin_name ) {
-		$this->path        = $path;
-		$this->plugin_name = $plugin_name;
+	public function __construct( $version, $file ) {
+		$this->file        = $file;
+		$this->path        = plugin_dir_path( $file );
+		$this->plugin_name = plugin_basename( $file );
 		$this->version     = $version;
 		$this->container   = self::container();
 		add_action( 'woocommerce_init', [ $this, 'register_woocommerce_dependencies' ], 10 );
 		add_action( 'woocommerce_init', [ $this, 'initialize' ], 15 );
-		add_action( 'plugins_loaded', [ $this, 'load_text_domain' ] );
+		add_action( 'plugins_loaded', [ $this, 'do_plugins_loaded' ] );
 		$this->register();
 		$this->container->get( Install::class );
 		$this->container->get( Update::class );
@@ -301,8 +303,28 @@ class Main {
 		} );
 	}
 
+	public function do_plugins_loaded() {
+		$this->load_text_domain();
+		$this->declare_features();
+	}
+
 	public function load_text_domain() {
 		load_plugin_textdomain( 'pymntpl-paypal-woocommerce', false, $this->path . 'i18n/languages' );
+	}
+
+	private function declare_features() {
+		if ( class_exists( '\Automattic\WooCommerce\Utilities\FeaturesUtil' ) ) {
+			add_action( 'before_woocommerce_init', function () {
+				try {
+					\Automattic\WooCommerce\Utilities\FeaturesUtil::declare_compatibility( 'custom_order_tables', $this->file, true );
+				} catch ( \Exception $e ) {
+				}
+			} );
+		}
+	}
+
+	public function version() {
+		return $this->version;
 	}
 
 }

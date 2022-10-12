@@ -19,7 +19,7 @@ class Update {
 	private $update_path;
 
 	private $updates = [
-		'1.0.1'
+		'1.0.12'
 	];
 
 	public function __construct( $version, $update_path ) {

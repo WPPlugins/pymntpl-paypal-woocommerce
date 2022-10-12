@@ -4,6 +4,7 @@ namespace PaymentPlugins\WooCommerce\PPCP;
 
 use PaymentPlugins\WooCommerce\PPCP\Utilities\OrderLock;
 use PaymentPlugins\WooCommerce\PPCP\Utilities\PayPalFee;
+use PaymentPlugins\WooCommerce\PPCP\Utilities\QueryUtil;
 
 
 class WebhookEventReceiver {
@@ -57,25 +58,17 @@ class WebhookEventReceiver {
 	 * @throws \Exception
 	 */
 	public function do_refund_processed( $refund, $event ) {
-		global $wpdb;
-		$this->logger->info( print_r( $event, true ) );
-		if ( isset( $refund->invoice_id ) ) {
-			$order = wc_get_order( $refund->invoice_id );
+		if ( isset( $refund->custom_id ) ) {
+			$order = wc_get_order( $refund->custom_id );
 			if ( $order && ! OrderLock::has_order_lock( $order ) ) {
-				// check if the refund exists already
-				$refund_id = $wpdb->get_var( $wpdb->prepare( "SELECT ID FROM {$wpdb->posts} AS posts LEFT JOIN {$wpdb->postmeta} AS meta ON posts.ID = meta.post_id WHERE posts.post_type = %s AND meta.meta_key = %s AND meta.meta_value = %s LIMIT 1",
-					'shop_order_refund', Constants::PAYPAL_REFUND, $refund->id ) );
+				$refund_id = QueryUtil::get_wc_refund_from_paypal_refund( $refund );
 				// refund doesn't exist so create it
 				if ( ! $refund_id ) {
-					wc_create_refund( [
+					$wc_refund = wc_create_refund( [
 						'amount'   => $refund->amount->value,
 						'reason'   => isset( $refund->note_to_payer ) ? $refund->note_to_payer : __( 'Refund created within PayPal.', 'pymntpl-paypal-woocommerce' ),
 						'order_id' => $order->get_id()
 					] );
-					/**
-					 * @var \WC_Order_Refund $wc_refund
-					 */
-					$wc_refund = Main::container()->get( RefundsManager::class )->refund;
 					if ( $wc_refund ) {
 						// update the net amount since the refund affects that
 						PayPalFee::update_net( $refund, $order );
@@ -87,17 +80,6 @@ class WebhookEventReceiver {
 				}
 			}
 		}
-	}
-
-	private function query_order_id( $id ) {
-		global $wpdb;
-		$order_id = $wpdb->get_var( $wpdb->prepare( "SELECT ID FROM {$wpdb->posts} AS posts LEFT JOIN {$wpdb->postmeta} AS meta ON posts.ID = meta.post_id WHERE posts.post_type = %s AND meta.meta_key = %s AND meta.meta_value = %s LIMIT 1",
-			'shop_order', Constants::ORDER_ID, $id ) );
-		if ( $order_id ) {
-			return wc_get_order( $order_id );
-		}
-
-		return null;
 	}
 
 }

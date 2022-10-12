@@ -229,7 +229,12 @@ class BaseGateway {
                 this.orderId = data.orderID;
             },
             onError: (error) => {
-                this.submitError(error);
+                if (this.currentError) {
+                    this.submitError(this.currentError);
+                    this.currentError = null;
+                } else {
+                    this.submitError(error);
+                }
             },
             onDestroy: () => {
             }
@@ -366,7 +371,7 @@ class BaseGateway {
         }).then(token => {
             return token;
         }).catch(error => {
-            return this.submitError(error?.message);
+            this.currentError = error;
         })
     }
 
