@@ -12,6 +12,7 @@ use PaymentPlugins\WooCommerce\PPCP\Assets\AssetDataApi;
  * @property array  $components
  * @property string $currency
  * @property string $enableFunding;
+ * @protected string $locale
  */
 class PayPalQueryParams {
 

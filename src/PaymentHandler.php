@@ -226,11 +226,16 @@ class PaymentHandler {
 			}
 		}
 		$refunds = $order->get_refunds();
-		usort( $refunds, function ( $a, $b ) {
-			return $a < $b ? 1 : - 1;
-		} );
+		/**
+		 * @var \WC_Order_Refund $a
+		 * @var \WC_Order_Refund $b
+		 */
+		if ( \is_array( $refunds ) ) {
+			usort( $refunds, function ( $a, $b ) {
+				return $a->get_id() < $b->get_id() ? 1 : - 1;
+			} );
+		}
 
-		// get latest refund
 		$settings = Main::container()->get( AdvancedSettings::class );
 
 		return $this->client->orderMode( $order )->captures->refund( $id, [

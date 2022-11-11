@@ -31,7 +31,7 @@ class PurchaseUnitFactory extends AbstractFactory {
 		}
 		$this->filter_purchase_unit( $purchase_unit, $this->cart->total );
 
-		return $purchase_unit;
+		return apply_filters( 'wc_ppcp_purchase_unit_factory_from_cart', $purchase_unit, $this );
 	}
 
 	public function from_order() {
@@ -50,7 +50,7 @@ class PurchaseUnitFactory extends AbstractFactory {
 		}
 		$this->filter_purchase_unit( $purchase_unit, $this->order->get_total() );
 
-		return $purchase_unit;
+		return apply_filters( 'wc_ppcp_purchase_unit_factory_from_order', $purchase_unit, $this );
 	}
 
 	public function get_description_from_order() {

@@ -34,4 +34,14 @@ class QueryUtil {
 		return $refund_id;
 	}
 
+	public static function get_wc_order_from_paypal_txn( $id ) {
+		$orders = wc_get_orders( [
+			'type'        => 'shop_order',
+			'limit'       => 1,
+			'transaction' => $id
+		] );
+
+		return ! empty( $orders ) ? $orders[0] : null;
+	}
+
 }

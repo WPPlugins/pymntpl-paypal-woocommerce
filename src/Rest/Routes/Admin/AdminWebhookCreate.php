@@ -49,13 +49,15 @@ class AdminWebhookCreate extends \PaymentPlugins\WooCommerce\PPCP\Rest\Routes\Ad
 				// delete the existing webhook first
 				$this->client->webhooks->delete( $id );
 			}
-			$webhook = $this->client->webhooks->create( apply_filters( 'wc_ppcp_creat_webhook_params', [
+			$webhook = $this->client->webhooks->create( apply_filters( 'wc_ppcp_create_webhook_params', [
 				'url'         => $url,
 				'event_types' => [
 					[ 'name' => 'PAYMENT.CAPTURE.COMPLETED' ],
+					[ 'name' => 'PAYMENT.CAPTURE.REFUNDED' ],
 					[ 'name' => 'CHECKOUT.ORDER.APPROVED' ],
 					[ 'name' => 'CHECKOUT.ORDER.PROCESSED' ],
-					[ 'name' => 'PAYMENT.CAPTURE.REFUNDED' ]
+					[ 'name' => 'CUSTOMER.DISPUTE.CREATED' ],
+					[ 'name' => 'CUSTOMER.DISPUTE.RESOLVED' ]
 				]
 			] ) );
 			if ( ! is_wp_error( $webhook ) ) {

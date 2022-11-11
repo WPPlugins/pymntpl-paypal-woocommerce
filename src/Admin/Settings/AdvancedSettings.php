@@ -2,6 +2,8 @@
 
 namespace PaymentPlugins\WooCommerce\PPCP\Admin\Settings;
 
+use PaymentPlugins\WooCommerce\PPCP\Utilities\LocaleUtil;
+
 class AdvancedSettings extends AbstractSettings {
 
 	public $id = 'ppcp_advanced';
@@ -11,6 +13,7 @@ class AdvancedSettings extends AbstractSettings {
 	public function __construct( ...$args ) {
 		$this->tab_label = __( 'Advanced Settings', 'pymntpl-paypal-woocommerce' );
 		parent::__construct( ...$args );
+		add_action( 'wc_ppcp_paypal_query_params', [ $this, 'add_query_params' ] );
 	}
 
 	public function init_form_fields() {
@@ -32,8 +35,19 @@ class AdvancedSettings extends AbstractSettings {
 				'default'     => '',
 				'desc_tip'    => true,
 				'description' => __( 'If you\'re using the same PayPal account on multiple sites we recommend adding an order prefix to prevent invoice duplicates in PayPal.', 'pymntpl-paypal-woocommerce' )
-			]
-			,
+			],
+			'locale'            => [
+				'title'       => __( 'Locale Setting', 'pymntpl-paypal-woocommerce' ),
+				'type'        => 'select',
+				'default'     => 'auto',
+				'options'     => [
+					'auto' => __( 'Auto', 'pymntpl-paypal-woocommerce' ),
+					'site' => __( 'Site language', 'pymntpl-paypal-woocommerce' ),
+				],
+				'desc_tip'    => true,
+				'description' => __( 'If set to auto, PayPal will determine the language to render the PayPal buttons in based on the customer\'s IP address and browser settings. If set to site, the plugin will use the 
+				WordPress site locale setting.', 'pymntpl-paypal-woocommerce' ),
+			],
 			'refund_cancel'     => array(
 				'title'       => __( 'Refund On Cancel', 'pymntpl-paypal-woocommerce' ),
 				'type'        => 'checkbox',
@@ -100,6 +114,24 @@ class AdvancedSettings extends AbstractSettings {
 		return [
 			'miniCartLocation' => $this->get_option( 'minicart_location' )
 		];
+	}
+
+	public function is_site_locale() {
+		return $this->get_option( 'locale' ) === 'site';
+	}
+
+	/**
+	 * @param \PaymentPlugins\WooCommerce\PPCP\PayPalQueryParams $params
+	 *
+	 * @return void
+	 */
+	public function add_query_params( $params ) {
+		if ( $this->is_site_locale() ) {
+			$locale = LocaleUtil::get_site_locale();
+			if ( LocaleUtil::is_locale_supported( $locale ) ) {
+				$params->locale = $locale;
+			}
+		}
 	}
 
 }

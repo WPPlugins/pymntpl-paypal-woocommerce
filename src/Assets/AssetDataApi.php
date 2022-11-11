@@ -84,7 +84,7 @@ class AssetDataApi {
 		if ( WC()->cart ) {
 			$data['cart'] = Utils::get_cart_data( WC()->cart );
 		}
-		if ( $product ) {
+		if ( $product && \is_object( $product ) ) {
 			$data['product'] = Utils::get_product_data( $product );
 		}
 		if ( isset( $wp->query_vars['order-pay'] ) ) {

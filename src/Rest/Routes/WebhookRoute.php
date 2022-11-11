@@ -17,6 +17,8 @@ class WebhookRoute extends AbstractRoute {
 
 	private $log;
 
+	private $stop_request = false;
+
 	public function __construct( PayPalClient $client, APISettings $api_settings, Logger $log ) {
 		$this->client       = $client;
 		$this->api_settings = $api_settings;
@@ -39,11 +41,11 @@ class WebhookRoute extends AbstractRoute {
 	public function handle_request( \WP_REST_Request $request ) {
 		// authenticate the request
 		$environment = $request->get_param( 'environment' );
+		$payload     = \json_decode( $request->get_body(), true );
 		try {
 			$this->validate_headers();
 			// get the webhook ID
 			$webhook_id = $this->api_settings->get_webhook_id( $environment );
-			$payload    = \json_decode( $request->get_body(), true );
 			$params     = [
 				'auth_algo'         => $_SERVER['HTTP_PAYPAL_AUTH_ALGO'],
 				'cert_url'          => $_SERVER['HTTP_PAYPAL_CERT_URL'],
@@ -54,31 +56,41 @@ class WebhookRoute extends AbstractRoute {
 				'webhook_event'     => $payload
 			];
 
-			$result = $this->client->webhooks->verifySignature( $params );
+			$this->log->info( sprintf( 'Webhook received. Event: %s', $payload['event_type'] ) );
 
-			if ( $result->verification_status === 'SUCCESS' ) {
-				return parent::handle_request( $request );
+			if ( has_action( $this->get_action_name( $payload['event_type'] ) ) ) {
+				$result = $this->client->environment( $environment )->webhooks->verifySignature( $params );
+
+				if ( $result->verification_status === 'SUCCESS' ) {
+					return parent::handle_request( $request );
+				}
+				throw new \Exception( __( 'Verification of Webhook signature failed.', 'pymntpl-paypal-woocommerce' ) );
+			} else {
+				$this->stop();
 			}
-			throw new \Exception( __( 'Verification of Webhook signature failed.', 'pymntpl-paypal-woocommerce' ) );
 		} catch ( \Exception $e ) {
-			$this->log->error( sprintf( 'Webhook failed. Reason: %s', $e->getMessage() ) );
+			$this->log->error( sprintf( 'Webhook failed. Event: %s. Reason: %s', $payload['event_type'], $e->getMessage() ) );
 
 			return new \WP_Error( 'INVALID_WEBHOOK', $e->getMessage(), [ 'status' => 400 ] );
 		}
 	}
 
 	public function handle_post_request( \WP_REST_Request $request ) {
-		$payload = \json_decode( $request->get_body(), true );
-		$event   = new WebhookEvent( $payload );
-		try {
-			do_action( 'wc_ppcp_webhook_event_' . strtolower( $event->event_type ), $event->resource, $event, $request );
+		if ( ! $this->stop_request ) {
+			$payload = \json_decode( $request->get_body(), true );
+			$event   = new WebhookEvent( $payload );
+			try {
+				do_action( $this->get_action_name( $event->event_type ), $event->resource, $event, $request );
 
+				return [];
+			} catch ( \Exception $e ) {
+				$status = $e->getCode() ? $e->getCode() : 200;
+				$this->log->error( sprintf( 'Error processing event %s. Reason: %s', $event->event_type, $e->getMessage() ) );
+
+				return new \WP_Error( 'WEBHOOK_ERROR', $e->getMessage(), [ 'status' => $status ] );
+			}
+		} else {
 			return [];
-		} catch ( \Exception $e ) {
-			$status = $e->getCode() ? $e->getCode() : 200;
-			$this->log->error( sprintf( 'Error processing event %s. Reason: %s', $event->event_type, $e->getMessage() ) );
-
-			return new \WP_Error( 'WEBHOOK_ERROR', $e->getMessage(), [ 'status' => $status ] );
 		}
 	}
 
@@ -86,7 +98,6 @@ class WebhookRoute extends AbstractRoute {
 	 * @throws \Exception
 	 */
 	private function validate_headers() {
-		//$this->log->info( print_r( $_SERVER, true ) );
 		$headers = [
 			'HTTP_PAYPAL_TRANSMISSION_SIG',
 			'HTTP_PAYPAL_AUTH_ALGO',
@@ -99,6 +110,14 @@ class WebhookRoute extends AbstractRoute {
 				throw new \Exception( sprintf( 'The %s header cannot be empty.', $header ) );
 			}
 		}
+	}
+
+	private function get_action_name( $event_type ) {
+		return 'wc_ppcp_webhook_event_' . strtolower( $event_type );
+	}
+
+	private function stop() {
+		$this->stop_request = true;
 	}
 
 }

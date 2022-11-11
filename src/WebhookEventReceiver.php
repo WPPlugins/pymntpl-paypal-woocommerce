@@ -25,6 +25,8 @@ class WebhookEventReceiver {
 	private function initialize() {
 		add_action( 'wc_ppcp_webhook_event_payment.capture.completed', [ $this, 'do_capture_completed' ], 10, 2 );
 		add_action( 'wc_ppcp_webhook_event_payment.capture.refunded', [ $this, 'do_refund_processed' ], 10, 2 );
+		add_action( 'wc_ppcp_webhook_event_customer.dispute.created', [ $this, 'do_dispute_created' ], 10, 2 );
+		add_action( 'wc_ppcp_webhook_event_customer.dispute.resolved', [ $this, 'do_dispute_resolved' ], 10, 2 );
 	}
 
 	/**
@@ -78,6 +80,29 @@ class WebhookEventReceiver {
 							wc_price( $refund->amount->value, [ 'currency' => $refund->amount->currency ] ), $refund->id ) );
 					}
 				}
+			}
+		}
+	}
+
+	public function do_dispute_created( $dispute, $event ) {
+		foreach ( $dispute->disputed_transactions as $txn ) {
+			$txn_id = $txn->seller_transaction_id;
+			$order  = QueryUtil::get_wc_order_from_paypal_txn( $txn_id );
+			if ( $order ) {
+				$order->update_meta_data( Constants::DISPUTE_STATUS, $order->get_status() );
+				$order->update_status( 'on-hold', sprintf( __( 'Dispute %1$s created. Dispute reason: %2$s.', 'pymntpl-paypal-woocommerce' ), $dispute->dispute_id, $dispute->reason ) );
+			}
+		}
+	}
+
+	public function do_dispute_resolved( $dispute, $event ) {
+		foreach ( $dispute->disputed_transactions as $txn ) {
+			$txn_id = $txn->seller_transaction_id;
+			$order  = QueryUtil::get_wc_order_from_paypal_txn( $txn_id );
+			if ( $order ) {
+				$status = $order->get_meta( Constants::DISPUTE_STATUS );
+				$order->delete_meta_data( Constants::DISPUTE_STATUS );
+				$order->update_status( $status, sprintf( __( 'Dispute %1$s resolved.', 'pymntpl-paypal-woocommerce' ), $dispute->dispute_id ) );
 			}
 		}
 	}

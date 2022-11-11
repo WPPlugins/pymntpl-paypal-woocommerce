@@ -99,9 +99,12 @@ class ConnectAccount extends AbstractRoute {
 				$webhook = $this->client->webhooks->create( [
 					'url'         => $url,
 					'event_types' => [
-						[ 'name' => 'CHECKOUT.ORDER.COMPLETED' ],
+						[ 'name' => 'PAYMENT.CAPTURE.COMPLETED' ],
+						[ 'name' => 'PAYMENT.CAPTURE.REFUNDED' ],
 						[ 'name' => 'CHECKOUT.ORDER.APPROVED' ],
-						[ 'name' => 'CHECKOUT.ORDER.PROCESSED' ]
+						[ 'name' => 'CHECKOUT.ORDER.PROCESSED' ],
+						[ 'name' => 'CUSTOMER.DISPUTE.CREATED' ],
+						[ 'name' => 'CUSTOMER.DISPUTE.RESOLVED' ]
 					]
 				] );
 				if ( is_wp_error( $webhook ) ) {

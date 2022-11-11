@@ -59,12 +59,17 @@ export const loadPayPalSdk = (params = null) => {
                 defaultHooks.doAction('paypalInstanceCreated', paypal, urlParams);
             }).catch(error => {
                 console.log(error);
+                if (error?.message?.includes('locale')) {
+                    const {locale, ...newParams} = params;
+                    return loadPayPalSdk(newParams).then(paypal => {
+                        resolve(paypal);
+                    });
+                }
                 reject();
-                defaultHooks.doAction('paypalInstanceCreated', paypal, urlParams);
+                defaultHooks.doAction('paypalLoadError');
             }).finally(() => {
                 isLoading = false;
             })
-            defaultHooks.doAction('paypalLoadError');
         } else {
             if (window.paypal && !isLoading) {
                 resolve(window.paypal);

@@ -2,14 +2,14 @@
 # This file is distributed under the same license as the Payment Plugins for PayPal WooCommerce plugin.
 msgid ""
 msgstr ""
-"Project-Id-Version: Payment Plugins for PayPal WooCommerce 1.0.12\n"
+"Project-Id-Version: Payment Plugins for PayPal WooCommerce 1.0.13\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/pymntpl-paypal-woocommerce\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2022-10-12T17:09:46+00:00\n"
+"POT-Creation-Date: 2022-11-11T18:16:16+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.6.0\n"
 "X-Domain: pymntpl-paypal-woocommerce\n"
@@ -100,79 +100,97 @@ msgstr ""
 msgid "The location of the payment buttons in relation to the Add to Cart button."
 msgstr ""
 
-#: src/Admin/Settings/AdvancedSettings.php:12
-#: src/Admin/Settings/AdvancedSettings.php:20
+#: src/Admin/Settings/AdvancedSettings.php:14
+#: src/Admin/Settings/AdvancedSettings.php:23
 msgid "Advanced Settings"
 msgstr ""
 
-#: src/Admin/Settings/AdvancedSettings.php:23
+#: src/Admin/Settings/AdvancedSettings.php:26
 msgid "Display Name"
 msgstr ""
 
-#: src/Admin/Settings/AdvancedSettings.php:27
+#: src/Admin/Settings/AdvancedSettings.php:30
 msgid "This is the business name that is displayed in the PayPal popup."
 msgstr ""
 
-#: src/Admin/Settings/AdvancedSettings.php:30
+#: src/Admin/Settings/AdvancedSettings.php:33
 msgid "Order Prefix"
 msgstr ""
 
-#: src/Admin/Settings/AdvancedSettings.php:34
+#: src/Admin/Settings/AdvancedSettings.php:37
 msgid "If you're using the same PayPal account on multiple sites we recommend adding an order prefix to prevent invoice duplicates in PayPal."
 msgstr ""
 
-#: src/Admin/Settings/AdvancedSettings.php:38
-msgid "Refund On Cancel"
+#: src/Admin/Settings/AdvancedSettings.php:40
+msgid "Locale Setting"
 msgstr ""
 
-#: src/Admin/Settings/AdvancedSettings.php:43
-msgid "If enabled, the plugin will process a payment cancellation or refund within PayPal when the order's status is set to cancelled."
+#: src/Admin/Settings/AdvancedSettings.php:44
+msgid "Auto"
 msgstr ""
 
-#: src/Admin/Settings/AdvancedSettings.php:47
-msgid "Capture Status"
+#: src/Admin/Settings/AdvancedSettings.php:45
+msgid "Site language"
 msgstr ""
 
-#: src/Admin/Settings/AdvancedSettings.php:51
-msgid "Completed"
+#: src/Admin/Settings/AdvancedSettings.php:48
+msgid ""
+"If set to auto, PayPal will determine the language to render the PayPal buttons in based on the customer's IP address and browser settings. If set to site, the plugin will use the \n"
+"\t\t\t\tWordPress site locale setting."
 msgstr ""
 
 #: src/Admin/Settings/AdvancedSettings.php:52
+msgid "Refund On Cancel"
+msgstr ""
+
+#: src/Admin/Settings/AdvancedSettings.php:57
+msgid "If enabled, the plugin will process a payment cancellation or refund within PayPal when the order's status is set to cancelled."
+msgstr ""
+
+#: src/Admin/Settings/AdvancedSettings.php:61
+msgid "Capture Status"
+msgstr ""
+
+#: src/Admin/Settings/AdvancedSettings.php:65
+msgid "Completed"
+msgstr ""
+
+#: src/Admin/Settings/AdvancedSettings.php:66
 msgid "Processing"
 msgstr ""
 
-#: src/Admin/Settings/AdvancedSettings.php:53
+#: src/Admin/Settings/AdvancedSettings.php:67
 msgid "Manual"
 msgstr ""
 
-#: src/Admin/Settings/AdvancedSettings.php:56
+#: src/Admin/Settings/AdvancedSettings.php:70
 msgid "For orders that are authorized, when the order is set to this status, it will trigger a capture. When set to manual, the payment must be manually captured."
 msgstr ""
 
-#: src/Admin/Settings/AdvancedSettings.php:59
+#: src/Admin/Settings/AdvancedSettings.php:73
 msgid "Cart Button Location"
 msgstr ""
 
-#: src/Admin/Settings/AdvancedSettings.php:63
-#: src/Admin/Settings/AdvancedSettings.php:74
+#: src/Admin/Settings/AdvancedSettings.php:77
+#: src/Admin/Settings/AdvancedSettings.php:88
 #: src/Admin/Settings/PayLaterMessageSettings.php:434
 msgid "Below checkout button"
 msgstr ""
 
-#: src/Admin/Settings/AdvancedSettings.php:64
-#: src/Admin/Settings/AdvancedSettings.php:75
+#: src/Admin/Settings/AdvancedSettings.php:78
+#: src/Admin/Settings/AdvancedSettings.php:89
 msgid "Above checkout button"
 msgstr ""
 
-#: src/Admin/Settings/AdvancedSettings.php:67
+#: src/Admin/Settings/AdvancedSettings.php:81
 msgid "The location of the payment buttons in relation to the Proceed to checkout button."
 msgstr ""
 
-#: src/Admin/Settings/AdvancedSettings.php:70
+#: src/Admin/Settings/AdvancedSettings.php:84
 msgid "Mini-Cart Button Location"
 msgstr ""
 
-#: src/Admin/Settings/AdvancedSettings.php:78
+#: src/Admin/Settings/AdvancedSettings.php:92
 msgid "The location of the payment buttons in relation to the mini-cart checkout button."
 msgstr ""
 
@@ -742,19 +760,19 @@ msgstr ""
 msgid "This payment has a status of Authorize. Only captured payments can be refunded."
 msgstr ""
 
-#: src/PaymentHandler.php:262
+#: src/PaymentHandler.php:267
 msgid "Error capturing payment. Reason: %s"
 msgstr ""
 
-#: src/PaymentHandler.php:266
+#: src/PaymentHandler.php:271
 msgid "Payment captured in PayPal. Capture ID: %s Amount: %s"
 msgstr ""
 
-#: src/PaymentHandler.php:298
+#: src/PaymentHandler.php:303
 msgid "A valid authorization ID is required to perform a void."
 msgstr ""
 
-#: src/PaymentHandler.php:312
+#: src/PaymentHandler.php:317
 msgid "Order cancelled via a void."
 msgstr ""
 
@@ -768,7 +786,7 @@ msgid "Error processing refund. Reason: %s"
 msgstr ""
 
 #: src/Payments/Gateways/AbstractGateway.php:235
-#: src/WebhookEventReceiver.php:77
+#: src/WebhookEventReceiver.php:79
 msgid "Order refunded in PayPal. Amount: %1$s. Refund ID: %2$s"
 msgstr ""
 
@@ -1073,15 +1091,15 @@ msgstr ""
 msgid "You must connect %s before your webhook can be created."
 msgstr ""
 
-#: src/Rest/Routes/Admin/AdminWebhookCreate.php:67
+#: src/Rest/Routes/Admin/AdminWebhookCreate.php:69
 msgid "Your webhook as been created in PayPal."
 msgstr ""
 
-#: src/Rest/Routes/Admin/AdminWebhookCreate.php:73
+#: src/Rest/Routes/Admin/AdminWebhookCreate.php:75
 msgid "Webhooks cannot be configured on localhost."
 msgstr ""
 
-#: src/Rest/Routes/Admin/ConnectAccount.php:123
+#: src/Rest/Routes/Admin/ConnectAccount.php:126
 msgid "Your API credentials have been saved and your PayPal account is connected."
 msgstr ""
 
@@ -1113,7 +1131,7 @@ msgstr ""
 msgid "Invalid order key provided."
 msgstr ""
 
-#: src/Rest/Routes/WebhookRoute.php:62
+#: src/Rest/Routes/WebhookRoute.php:67
 msgid "Verification of Webhook signature failed."
 msgstr ""
 
@@ -1133,8 +1151,16 @@ msgstr ""
 msgid "Click to copy"
 msgstr ""
 
-#: src/WebhookEventReceiver.php:69
+#: src/WebhookEventReceiver.php:71
 msgid "Refund created within PayPal."
+msgstr ""
+
+#: src/WebhookEventReceiver.php:93
+msgid "Dispute %1$s created. Dispute reason: %2$s."
+msgstr ""
+
+#: src/WebhookEventReceiver.php:105
+msgid "Dispute %1$s resolved."
 msgstr ""
 
 #: templates/cart/payment-methods.php:13

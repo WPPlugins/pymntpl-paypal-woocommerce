@@ -22,7 +22,10 @@ class OrderFactory extends AbstractFactory {
 			->setApplicationContext( $this->factories->applicationContext->get( $needs_shipping ) )
 			->setPurchaseUnits( ( new Collection() )->add( $this->factories->purchaseUnit->from_cart() ) );
 
-		return $order;
+		/**
+		 * @since 1.0.13
+		 */
+		return apply_filters( 'wc_ppcp_order_factory_from_cart', $order, $this );
 	}
 
 	/**
@@ -33,11 +36,16 @@ class OrderFactory extends AbstractFactory {
 	public function from_order( $intent ) {
 		$needs_shipping = $this->order->needs_shipping_address();
 
-		return ( new Order() )
+		$order = ( new Order() )
 			->setIntent( $intent )
 			->setPayer( $this->factories->payer->from_order() )
 			->setPurchaseUnits( new Collection( [ $this->factories->purchaseUnit->from_order() ] ) )
 			->setApplicationContext( $this->factories->applicationContext->get( $needs_shipping, true ) );
+
+		/**
+		 * @since 1.0.13
+		 */
+		return apply_filters( 'wc_ppcp_order_factory_from_order', $order, $this );
 	}
 
 }

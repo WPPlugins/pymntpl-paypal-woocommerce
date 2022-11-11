@@ -243,7 +243,9 @@ class CheckoutGateway extends BaseGateway {
             }
         }
         if (response?.payer?.name) {
-            this.populateNameFields(response.payer.name, 'billing');
+            if (!isValidFieldValue(getFieldValue('billing_first_name'))) {
+                this.populateNameFields(response.payer.name, 'billing');
+            }
         }
         // only overwrite billing email if the field is blank
         if (response?.payer?.email_address && !isValidFieldValue(getFieldValue('billing_email'))) {

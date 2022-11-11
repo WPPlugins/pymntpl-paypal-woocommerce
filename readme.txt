@@ -2,9 +2,9 @@
 Contributors: mr.clayton
 Tags: paypal, paylater, venmo, credit cards
 Requires at least: 4.7
-Tested up to: 6.0
+Tested up to: 6.1
 Requires PHP: 7.1
-Stable tag: 1.0.12
+Stable tag: 1.0.13
 Copyright: Payment Plugins
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
@@ -45,6 +45,10 @@ Our documentation has a step-by-step guide on how to connect the plugin to your 
 Payment Plugins is the team behind several of the highest reviewed and installed Payment integrations for WooCommerce.
 
 == Changelog ==
+= 1.0.13 - 11/11/22 =
+* Added - Dispute created and resolved webhooks.
+* Added - Site locale option in the Advanced Settings tab. The plugin can use the site's locale or default to PayPal's auto detection.
+* Added - Factory filters so PayPal order and purchase units can be modified
 = 1.0.12 - 10.12.22 =
 * Updated - Improved messaging when reference transactions aren't enabled on the Merchant PayPal business account
 * Updated - Improved Express Checkout buttons compatibility with currency plugins

@@ -29,6 +29,10 @@ class WebhookService extends BaseService {
 		return $this->request( 'delete', $this->buildPath( '/webhooks/%s', $id ), null, null, $options );
 	}
 
+    public function update($id, $params, $options = [] ){
+        return $this->patch($this->buildPath('/webhooks/%s', $id ), Webhook::class, $params, $options );
+    }
+
 	/**
 	 * Verify the webhook signature
 	 *

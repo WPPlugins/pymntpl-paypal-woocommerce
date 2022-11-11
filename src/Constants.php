@@ -53,4 +53,6 @@ class Constants {
 
 	const CAN_UPDATE_ORDER_DATA = 'can_update_order_data';
 
+	const DISPUTE_STATUS = '_ppcp_dispute_status';
+
 }
