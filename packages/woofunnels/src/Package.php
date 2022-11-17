@@ -5,6 +5,7 @@ namespace PaymentPlugins\PPCP\WooFunnels;
 use PaymentPlugins\PayPalSDK\PayPalClient;
 use PaymentPlugins\PPCP\WooFunnels\Checkout\FieldMappings;
 use PaymentPlugins\PPCP\WooFunnels\Upsell\PaymentGatewaysController;
+use PaymentPlugins\WooCommerce\PPCP\Admin\Settings\APISettings;
 use PaymentPlugins\WooCommerce\PPCP\Assets\AssetsApi;
 use PaymentPlugins\WooCommerce\PPCP\Cache\CacheHandler;
 use PaymentPlugins\WooCommerce\PPCP\Config;
@@ -43,7 +44,11 @@ class Package extends AbstractPackage {
 
 	private function register_upsell() {
 		$this->container->register( Upsell\WooFunnelsIntegration::class, function ( $container ) {
-			return new Upsell\WooFunnelsIntegration( true, $container->get( PayPalClient::class ) );
+			return new Upsell\WooFunnelsIntegration(
+				true,
+				$container->get( PayPalClient::class ),
+				$container->get( self::ASSETS )
+			);
 		} );
 		$this->container->register( Upsell\PaymentGatewaysRegistry::class, function ( $container ) {
 			return new Upsell\PaymentGatewaysRegistry( $container );

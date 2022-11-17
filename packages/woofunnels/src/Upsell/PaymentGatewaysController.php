@@ -3,6 +3,10 @@
 namespace PaymentPlugins\PPCP\WooFunnels\Upsell;
 
 use PaymentPlugins\PPCP\WooFunnels\Upsell\PaymentGateways\PayPal;
+use PaymentPlugins\WooCommerce\PPCP\Admin\Settings\APISettings;
+use PaymentPlugins\WooCommerce\PPCP\Constants;
+use PaymentPlugins\WooCommerce\PPCP\Main;
+use PaymentPlugins\WooCommerce\PPCP\Rest\RestController;
 
 class PaymentGatewaysController {
 
@@ -14,7 +18,9 @@ class PaymentGatewaysController {
 		add_filter( 'woocommerce_ppcp_woofunnels_gateways_registration', [ $this, 'register_gateways' ], 10, 2 );
 		add_filter( 'wfocu_wc_get_supported_gateways', [ $this, 'get_supported_gateways' ] );
 		add_filter( 'wfocu_subscriptions_get_supported_gateways', [ $this, 'get_subscription_gateways' ] );
+		add_filter( 'wfocu_gateways_paypal_support_non_reference_trans', [ $this, 'add_no_reference_txn_support' ] );
 		add_action( 'wfocu_footer_before_print_scripts', [ $this, 'enqueue_scripts' ] );
+		add_filter( 'wfocu_localized_data', [ $this, 'add_script_data' ] );
 	}
 
 	public function get_supported_gateways( $gateways ) {
@@ -48,6 +54,15 @@ class PaymentGatewaysController {
 		return $handles;
 	}
 
+	public function add_script_data( $data ) {
+		$settings               = [
+			'generalData' => Main::container()->get( RestController::class )->add_asset_data( [] )
+		];
+		$data['wcPPCPSettings'] = $settings;
+
+		return $data;
+	}
+
 	public function enqueue_scripts() {
 		if ( ! \WFOCU_Core()->public->if_is_offer() || WFOCU_Core()->public->if_is_preview() ) {
 			return true;
@@ -56,15 +71,19 @@ class PaymentGatewaysController {
 		if ( ! $order instanceof \WC_Order ) {
 			return;
 		}
-		$payment_method = $order->get_payment_method();
-		if ( $this->is_supported_gateway( $payment_method ) ) {
+		$payment_method    = $order->get_payment_method();
+		$billing_agreement = $order->get_meta( Constants::BILLING_AGREEMENT_ID );
+		if ( ! $billing_agreement && $this->is_supported_gateway( $payment_method ) ) {
 			global $wp_scripts;
 			$handles = $this->get_payment_method_script_handles();
-			/*foreach ( $handles as $handle ) {
-				wp_enqueue_script( $handle );
-			}*/
 			$wp_scripts->do_items( $handles );
 		}
+	}
+
+	public function add_no_reference_txn_support( $ids ) {
+		$ids[] = 'ppcp';
+
+		return $ids;
 	}
 
 }

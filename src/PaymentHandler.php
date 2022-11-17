@@ -161,7 +161,10 @@ class PaymentHandler {
 	protected function get_update_order_params( \WC_Order $order, Order $paypal_order ) {
 		$this->factories->initialize( $order );
 		$patches = [];
-		$pu      = $this->factories->purchaseUnit->from_order();
+		/**
+		 * @var PurchaseUnit $pu
+		 */
+		$pu = $this->factories->purchaseUnit->from_order();
 		/**
 		 * @var PurchaseUnit $purchase_unit
 		 */
@@ -170,7 +173,8 @@ class PaymentHandler {
 			// update the purchase unit using the values from the factory created purchase unit
 			$purchase_unit->setInvoiceId( $pu->getInvoiceId() )
 			              ->setCustomId( $pu->getCustomId() )
-			              ->setDescription( $pu->getDescription() );
+			              ->setDescription( $pu->getDescription() )
+			              ->setAmount( $pu->getAmount() );
 
 
 			if ( isset( $purchase_unit->shipping, $pu->shipping ) ) {
@@ -183,7 +187,8 @@ class PaymentHandler {
 			}
 			$purchase_unit->addPatchRequest( 'invoice_id' )
 			              ->addPatchRequest( 'custom_id' )
-			              ->addPatchRequest( 'description' );
+			              ->addPatchRequest( 'description' )
+			              ->addPatchRequest( 'amount' );
 
 			$patches = array_merge( $patches, $purchase_unit->getPatchRequests() );
 		}

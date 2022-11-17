@@ -22,7 +22,7 @@ class PayPal extends AbstractGateway {
 	}
 
 	public function get_paypal_flow( $flow, $context ) {
-		if ( $flow === 'checkout' && $this->should_tokenize() ) {
+		if ( $flow === 'checkout' && $this->should_tokenize() && $this->is_reference_txn_enabled() ) {
 			$flow = 'vault';
 		}
 
@@ -33,6 +33,20 @@ class PayPal extends AbstractGateway {
 		$this->assets->register_script( 'wc-ppcp-woofunnels', 'build/wc-ppcp-woofunnels-upsell.js' );
 
 		return [ 'wc-ppcp-woofunnels' ];
+	}
+
+	public function is_run_without_token() {
+		return true;
+	}
+
+	protected function is_reference_txn_enabled() {
+		if ( WFOCU_Core()->data ) {
+			$option = WFOCU_Core()->data->get_option( 'paypal_ref_trans' );
+
+			return wc_string_to_bool( $option );
+		}
+
+		return false;
 	}
 
 }

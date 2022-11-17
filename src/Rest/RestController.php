@@ -86,7 +86,9 @@ class RestController {
 	}
 
 	private function get_routes() {
-		return apply_filters( 'wc_ppcp_get_rest_routes', $this->routes, $this->container );
+		$this->routes = apply_filters( 'wc_ppcp_get_rest_routes', $this->routes, $this->container );
+
+		return $this->routes;
 	}
 
 	public function register_rest_routes() {
@@ -132,7 +134,7 @@ class RestController {
 	}
 
 	public function add_asset_data( $data ) {
-		foreach ( $this->routes as $key => $route ) {
+		foreach ( $this->get_routes() as $key => $route ) {
 			$data['restRoutes'][ $key ] = [
 				'namespace' => $route->get_namespace(),
 				'url'       => $this->get_endpoint( $route->get_full_path() )

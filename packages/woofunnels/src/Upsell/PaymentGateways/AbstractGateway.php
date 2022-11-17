@@ -13,6 +13,7 @@ use PaymentPlugins\PayPalSDK\PurchaseUnit;
 use PaymentPlugins\PayPalSDK\Refund;
 use PaymentPlugins\PayPalSDK\Shipping;
 use PaymentPlugins\WooCommerce\PPCP\Assets\AssetsApi;
+use PaymentPlugins\WooCommerce\PPCP\Constants;
 use PaymentPlugins\WooCommerce\PPCP\Main;
 use PaymentPlugins\WooCommerce\PPCP\PaymentHandler;
 use PaymentPlugins\WooCommerce\PPCP\PaymentResult;
@@ -34,6 +35,8 @@ class AbstractGateway extends \WFOCU_Gateway {
 	 */
 	protected $logger;
 
+	protected $paypal_order = null;
+
 	public function __construct( AssetsApi $assets, PaymentHandler $payment_handler, $logger ) {
 		$this->assets          = $assets;
 		$this->payment_handler = $payment_handler;
@@ -54,10 +57,14 @@ class AbstractGateway extends \WFOCU_Gateway {
 		$this->payment_handler->set_payment_method( $payment_method );
 		$client = $this->payment_handler->client;
 		try {
-			$this->payment_handler->set_use_billing_agreement( true );
-			$paypal_order = $client->orders->create( $this->get_create_order_params( $order ) );
-			if ( is_wp_error( $paypal_order ) ) {
-				throw new \Exception( $paypal_order->get_error_message() );
+			if ( $this->is_processing_redirect() ) {
+				$paypal_order = $this->paypal_order;
+			} else {
+				$this->payment_handler->set_use_billing_agreement( true );
+				$paypal_order = $client->orders->create( $this->get_create_order_params( $order ) );
+				if ( is_wp_error( $paypal_order ) ) {
+					throw new \Exception( $paypal_order->get_error_message() );
+				}
 			}
 			if ( Order::CAPTURE == $paypal_order->intent ) {
 				OrderLock::set_order_lock( $order );
@@ -91,7 +98,7 @@ class AbstractGateway extends \WFOCU_Gateway {
 	 *
 	 * @return \PaymentPlugins\PayPalSDK\Order
 	 */
-	private function get_create_order_params( $order ) {
+	public function get_create_order_params( $order ) {
 		$currency       = $order->get_currency();
 		$package        = WFOCU_Core()->data->get( '_upsell_package' );
 		$paypal_order   = $this->payment_handler->get_create_order_params( $order );
@@ -179,8 +186,20 @@ class AbstractGateway extends \WFOCU_Gateway {
 
 	public function get_transaction_link( $transaction_id, $order_id ) {
 		$order = wc_get_order( $order_id );
+		$url   = 'https://www.paypal.com/activity/payment/%s';
+		if ( $order->get_meta( Constants::PPCP_ENVIRONMENT ) === 'sandbox' ) {
+			$url = 'https://www.sandbox.paypal.com/activity/payment/%s';
+		}
 
-		return $this->get_wc_gateway()->get_transaction_url( $order );
+		return sprintf( $url, $transaction_id );
+	}
+
+	public function set_paypal_order( $order ) {
+		$this->paypal_order = $order;
+	}
+
+	protected function is_processing_redirect() {
+		return $this->paypal_order;
 	}
 
 }

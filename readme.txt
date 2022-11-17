@@ -4,7 +4,7 @@ Tags: paypal, paylater, venmo, credit cards
 Requires at least: 4.7
 Tested up to: 6.1
 Requires PHP: 7.1
-Stable tag: 1.0.13
+Stable tag: 1.0.14
 Copyright: Payment Plugins
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
@@ -45,6 +45,9 @@ Our documentation has a step-by-step guide on how to connect the plugin to your 
 Payment Plugins is the team behind several of the highest reviewed and installed Payment integrations for WooCommerce.
 
 == Changelog ==
+= 1.0.14 - 11/17/22 -
+* Updated - Include Purchase Unit amount in patch request made during checkout.
+* Added - Reference transactions are now optional with FunnelKit/WooFunnels Upsells.
 = 1.0.13 - 11/11/22 =
 * Added - Dispute created and resolved webhooks.
 * Added - Site locale option in the Advanced Settings tab. The plugin can use the site's locale or default to PayPal's auto detection.
