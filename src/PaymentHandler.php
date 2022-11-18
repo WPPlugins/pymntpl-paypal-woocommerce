@@ -5,6 +5,7 @@ namespace PaymentPlugins\WooCommerce\PPCP;
 
 
 use PaymentPlugins\PayPalSDK\Order;
+use PaymentPlugins\PayPalSDK\PatchRequest;
 use PaymentPlugins\PayPalSDK\PurchaseUnit;
 use PaymentPlugins\PayPalSDK\ShippingAddress;
 use PaymentPlugins\WooCommerce\PPCP\Admin\Settings\AdvancedSettings;
@@ -169,28 +170,15 @@ class PaymentHandler {
 		 * @var PurchaseUnit $purchase_unit
 		 */
 		foreach ( $paypal_order->purchase_units as $purchase_unit ) {
-			$purchase_unit->patch();
-			// update the purchase unit using the values from the factory created purchase unit
-			$purchase_unit->setInvoiceId( $pu->getInvoiceId() )
-			              ->setCustomId( $pu->getCustomId() )
-			              ->setDescription( $pu->getDescription() )
-			              ->setAmount( $pu->getAmount() );
-
-
-			if ( isset( $purchase_unit->shipping, $pu->shipping ) ) {
-				$purchase_unit->getShipping()
-				              ->setAddress( $pu->getShipping()->getAddress() )
-				              ->setName( $pu->getShipping()->getName() );
-
-				$purchase_unit->addPatchRequest( 'shipping/address' )
-				              ->addPatchRequest( 'shipping/name' );
+			if ( $purchase_unit->getReferenceId() ) {
+				$pu->setReferenceId( $purchase_unit->getReferenceId() );
+			} else {
+				$pu->setReferenceId( 'default' );
 			}
-			$purchase_unit->addPatchRequest( 'invoice_id' )
-			              ->addPatchRequest( 'custom_id' )
-			              ->addPatchRequest( 'description' )
-			              ->addPatchRequest( 'amount' );
+			$pu->patch();
+			$pu->addPatchRequest( '', PatchRequest::REPLACE );
 
-			$patches = array_merge( $patches, $purchase_unit->getPatchRequests() );
+			$patches = array_merge( $patches, $pu->getPatchRequests() );
 		}
 
 		/**

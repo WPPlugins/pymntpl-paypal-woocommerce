@@ -58,7 +58,7 @@ class UpsellOrderRoute extends AbstractRoute {
 		if ( \in_array( $application_context->getShippingPreference(), [ OrderApplicationContext::GET_FROM_FILE ] ) ) {
 			$application_context->setShippingPreference( OrderApplicationContext::SET_PROVIDED_ADDRESS );
 		}
-
+		$application_context->setUserAction( OrderApplicationContext::PAY_NOW );
 		//set redirect urls
 		$application_context->setReturnUrl( add_query_arg( [ 'wfocu-si' => WFOCU_Core()->data->get_transient_key(), 'order_id' => $order->get_id(), 'order_key' => $order->get_order_key() ], WC()->api_request_url( 'wc_ppcp_funnelkit_return' ) ) );
 		$application_context->setCancelUrl( add_query_arg( [ 'wfocu-si' => WFOCU_Core()->data->get_transient_key() ], WFOCU_Core()->public->get_the_upsell_url( WFOCU_Core()->data->get_current_offer() ) ) );
