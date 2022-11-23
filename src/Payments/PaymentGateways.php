@@ -94,6 +94,20 @@ class PaymentGateways {
 		return $this->payment_method_registry->get_minicart_payment_gateways();
 	}
 
+	/**
+	 * @param $payment_methods
+	 *
+	 * @since 1.0.16
+	 * @return array
+	 */
+	public function filter_by_available( $payment_methods ) {
+		$available_gateways = WC()->payment_gateways()->get_available_payment_gateways();
+
+		return array_filter( $payment_methods, function ( $payment_method ) use ( $available_gateways ) {
+			return isset( $available_gateways[ $payment_method->id ] );
+		} );
+	}
+
 	public function add_admin_script_dependencies( $handles, $section ) {
 		return array_merge( $handles, $this->payment_method_registry->add_admin_script_dependencies( $section ) );
 	}

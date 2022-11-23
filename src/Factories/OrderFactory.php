@@ -19,8 +19,8 @@ class OrderFactory extends AbstractFactory {
 		$order          = ( new Order() )
 			->setIntent( $intent )
 			->setPayer( $this->factories->payer->from_customer() )
-			->setApplicationContext( $this->factories->applicationContext->get( $needs_shipping ) )
-			->setPurchaseUnits( ( new Collection() )->add( $this->factories->purchaseUnit->from_cart() ) );
+			->setPurchaseUnits( ( new Collection() )->add( $this->factories->purchaseUnit->from_cart() ) )
+			->setApplicationContext( $this->factories->applicationContext->get( $needs_shipping ) );
 
 		/**
 		 * @since 1.0.13

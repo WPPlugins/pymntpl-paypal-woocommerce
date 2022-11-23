@@ -64,7 +64,7 @@ class PaymentButtonController {
 	}
 
 	public function render_cart_buttons() {
-		$payment_methods = $this->payment_gateways->get_cart_payment_gateways();
+		$payment_methods = $this->payment_gateways->filter_by_available( $this->payment_gateways->get_cart_payment_gateways() );
 		if ( is_ajax() ) {
 			$data = apply_filters( 'wc_ppcp_cart_data', Utils::get_cart_data( WC()->cart ) );
 			$this->assets_data->print_data( 'wcPPCPCartData', $data );
@@ -79,7 +79,7 @@ class PaymentButtonController {
 
 	public function render_product_buttons() {
 		global $product;
-		$payment_methods = $this->payment_gateways->get_product_payment_gateways();
+		$payment_methods = $this->payment_gateways->filter_by_available( $this->payment_gateways->get_product_payment_gateways() );
 		if ( $product ) {
 			$this->assets_data->add( 'product', Utils::get_product_data( $product ) );
 		}
@@ -108,10 +108,7 @@ class PaymentButtonController {
 
 	public function render_express_buttons( $get_template = false ) {
 		$payment_methods    = $this->payment_gateways->get_express_payment_gateways();
-		$available_gateways = \array_keys( WC()->payment_gateways()->get_available_payment_gateways() );
-		$available_gateways = array_filter( $payment_methods, function ( $payment_method ) use ( $available_gateways ) {
-			return \in_array( $payment_method->id, $available_gateways, true );
-		} );
+		$available_gateways = $this->payment_gateways->filter_by_available( $payment_methods );
 		if ( $this->render_express_buttons && ! empty( $payment_methods ) ) {
 			if ( $get_template ) {
 				return $this->template_loader->load_template_html( 'checkout/express-checkout.php', [

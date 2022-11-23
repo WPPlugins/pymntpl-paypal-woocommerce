@@ -74,8 +74,11 @@ class PurchaseUnitFactory extends AbstractFactory {
 				// add an item to the collection to ensure it matches
 				$pu->getItems()->add( $this->factories->items->get_cart_item( $diff, __( 'Reconciliation', 'pymntpl-paypal-woocommerce' ), 1, null ) );
 			} else {
-				// update the amount breakdown to ensure it matches the item's total.
-				$pu->getAmount()->getBreakdown()->getItemTotal()->setValue( $this->round( $breakdown_item_total - abs( $diff ) ) );
+				// The item total is greater, so you can't add a reconciliation item. Add to discount instead
+				// Example: $item_total = 60.89, $breakdown_item_total = 60.88.
+				$discount_value = $pu->getAmount()->getBreakdown()->getDiscount()->getValue();
+				$pu->getAmount()->getBreakdown()->getDiscount()->setValue( $this->round( $discount_value + abs( $diff ) ) );
+				$pu->getAmount()->getBreakdown()->getItemTotal()->setValue( $this->round( $items_total ) );
 			}
 		} elseif ( abs( $diff2 ) >= 0.01 ) {
 			if ( $diff2 > 0 ) {

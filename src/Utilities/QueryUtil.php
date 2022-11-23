@@ -36,9 +36,9 @@ class QueryUtil {
 
 	public static function get_wc_order_from_paypal_txn( $id ) {
 		$orders = wc_get_orders( [
-			'type'        => 'shop_order',
-			'limit'       => 1,
-			'transaction' => $id
+			'type'           => 'shop_order',
+			'limit'          => 1,
+			'transaction_id' => $id
 		] );
 
 		return ! empty( $orders ) ? $orders[0] : null;

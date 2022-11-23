@@ -4,7 +4,7 @@ Tags: paypal, paylater, venmo, credit cards
 Requires at least: 4.7
 Tested up to: 6.1
 Requires PHP: 7.1
-Stable tag: 1.0.15
+Stable tag: 1.0.16
 Copyright: Payment Plugins
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
@@ -45,6 +45,10 @@ Our documentation has a step-by-step guide on how to connect the plugin to your 
 Payment Plugins is the team behind several of the highest reviewed and installed Payment integrations for WooCommerce.
 
 == Changelog ==
+= 1.0.16 - 11/23/22 =
+* Fixed - Inaccurate coupon calculation if option "Display prices in the shop" set to including tax.
+* Fixed - Update queries that include transaction property to be compatible across all WooCommerce versions
+* Fixed - Prevent item total mismatch error if items total exceeds breakdown item total due to PayPal decimal limitation
 = 1.0.15 - 11/18/22 =
 * Fixed - Patch entire purchase unit rather than individual properties. This ensures certain tax calculations and shipping configurations are always accurate.
 = 1.0.14 - 11/17/22 =
