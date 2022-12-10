@@ -13,7 +13,9 @@ import {
     extractFullName,
     getSetting,
     setFieldValue,
-    isValidFieldValue, getPayPalQueryParams
+    isValidFieldValue,
+    getPayPalQueryParams,
+    getErrorMessage
 } from "@ppcp/utils";
 import {isEmpty} from "lodash";
 
@@ -58,6 +60,9 @@ class BaseGateway {
                 resolve();
             }).catch(error => {
                 console.log(error);
+                if (error?.code === 'invalid_client_id') {
+                    this.submitError(getErrorMessage(error));
+                }
                 reject();
             })
         })

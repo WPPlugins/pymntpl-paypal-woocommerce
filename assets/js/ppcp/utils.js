@@ -59,14 +59,18 @@ export const loadPayPalSdk = (params = null) => {
                 defaultHooks.doAction('paypalInstanceCreated', paypal, urlParams);
             }).catch(error => {
                 console.log(error);
+                let response;
                 if (error?.message?.includes('locale')) {
                     const {locale, ...newParams} = params;
                     return loadPayPalSdk(newParams).then(paypal => {
                         resolve(paypal);
                     });
                 }
-                reject();
+                if (error?.message?.includes('client-id not recognized')) {
+                    response = {code: 'invalid_client_id'};
+                }
                 defaultHooks.doAction('paypalLoadError');
+                reject(response);
             }).finally(() => {
                 isLoading = false;
             })

@@ -287,6 +287,9 @@ class Main {
 		$this->container->register( \PaymentPlugins\PPCP\WooFunnels\Package::class, function ( $container ) {
 			return new \PaymentPlugins\PPCP\WooFunnels\Package( $container, $this->version );
 		} );
+		$this->container->register( \PaymentPlugins\PPCP\MondialRelay\Package::class, function ( $container ) {
+			return new \PaymentPlugins\PPCP\MondialRelay\Package( $container, $this->version );
+		} );
 		$this->container->register( PackageRegistry::class, function ( $container ) {
 			return new PackageRegistry( $container );
 		} );
@@ -296,7 +299,8 @@ class Main {
 				\PaymentPlugins\PPCP\Blocks\Package::class,
 				\PaymentPlugins\PPCP\CheckoutWC\Package::class,
 				\PaymentPlugins\PPCP\Stripe\Package::class,
-				\PaymentPlugins\PPCP\WooFunnels\Package::class
+				\PaymentPlugins\PPCP\WooFunnels\Package::class,
+				\PaymentPlugins\PPCP\MondialRelay\Package::class
 			] );
 
 			return $package_controller;

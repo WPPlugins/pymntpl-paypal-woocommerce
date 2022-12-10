@@ -201,10 +201,10 @@ class CheckoutGateway extends BaseGateway {
 
     handleOnApproveResponse(data, response) {
         this.populateCheckoutFields(response);
-        this.processCheckout(data);
+        this.processCheckout(data, response);
     }
 
-    processCheckout(data) {
+    processCheckout(data, response) {
         this.hidePaymentButton();
         this.setVariable('readyToCheckout', true);
         if (this.update_required) {
@@ -213,7 +213,7 @@ class CheckoutGateway extends BaseGateway {
                     // show message that they can click place order
                     this.displayPaymentReadyMessage();
                 } else {
-                    this.getForm().submit();
+                    this.submitCheckoutForm(response);
                 }
             });
             $('[name="billing_country"],[name="billing_state"]').trigger('change');
@@ -222,7 +222,7 @@ class CheckoutGateway extends BaseGateway {
             }
             $(document.body).trigger('update_checkout', {update_shipping_method: false});
         } else {
-            this.getForm().submit();
+            this.submitCheckoutForm(response);
         }
     }
 
@@ -304,10 +304,8 @@ class CheckoutGateway extends BaseGateway {
     }
 
     validateTerms() {
-        if ($('[name="terms"]').length && $('[name="terms"]').is(':visible')) {
-            if (!$('[name="terms"]').is(':checked')) {
-                return false;
-            }
+        if ($('[name="terms"]').length) {
+            return $('[name="terms"]').is(':checked');
         }
         return true;
     }
@@ -345,8 +343,9 @@ class CheckoutGateway extends BaseGateway {
     }
 
     onShippingChange(data, actions) {
+        let shippingMethod;
         if (data?.selected_shipping_option?.id) {
-            const shippingMethod = extractShippingMethod(data.selected_shipping_option.id);
+            shippingMethod = extractShippingMethod(data.selected_shipping_option.id);
             for (let index of Object.keys(shippingMethod)) {
                 const method = shippingMethod[index];
                 const el = $(`[name="shipping_method[${index}]"][value="${method}"]`);
@@ -355,6 +354,7 @@ class CheckoutGateway extends BaseGateway {
                 }
             }
         }
+        this.cart.trigger('checkout_on_shipping_change', data, shippingMethod, this);
         return super.onShippingChange(data, actions, this.convertFormToData());
     }
 
@@ -409,6 +409,12 @@ class CheckoutGateway extends BaseGateway {
 
     convertFormToData() {
         return $('form.checkout').serializeArray().reduce((prev, current) => ({...prev, [current.name]: current.value}), {});
+    }
+
+    submitCheckoutForm(order) {
+        if (this.cart.applyFilters('checkout_submit_form', true, order, this)) {
+            this.getForm().submit();
+        }
     }
 }
 

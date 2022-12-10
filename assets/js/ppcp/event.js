@@ -14,6 +14,14 @@ class Event {
         this.hooks.doAction(event, ...args);
     }
 
+    addFilter(event, callback, priority = 10) {
+        this.hooks.addFilter(event, 'wcPPCP', callback, priority);
+    }
+
+    applyFilters(event, ...args) {
+        return this.hooks.applyFilters(event, ...args);
+    }
+
 }
 
 export default Event;

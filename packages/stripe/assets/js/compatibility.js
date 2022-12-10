@@ -11,4 +11,5 @@ cart.on('cartButtonOnInit', () => {
 
 cart.on('expressCheckoutButtonOnInit', () => {
     $('.banner_payment_method_ppcp').addClass('active');
+    $('.banner_payment_method_ppcp').closest('.wc-stripe-banner-checkout').addClass('active');
 })

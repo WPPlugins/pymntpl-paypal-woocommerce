@@ -12,11 +12,9 @@ use PaymentPlugins\WooCommerce\PPCP\Container\Container;
 use PaymentPlugins\WooCommerce\PPCP\ContextHandler;
 use PaymentPlugins\WooCommerce\PPCP\Factories\CoreFactories;
 use PaymentPlugins\WooCommerce\PPCP\Logger;
-use PaymentPlugins\WooCommerce\PPCP\Payments\PaymentGateways;
 use PaymentPlugins\WooCommerce\PPCP\Rest\Routes\AbstractRoute;
 use PaymentPlugins\WooCommerce\PPCP\Rest\Routes\Admin\AdminOrder;
 use PaymentPlugins\WooCommerce\PPCP\Rest\Routes\Admin\AdminWebhookCreate;
-use PaymentPlugins\WooCommerce\PPCP\Rest\Routes\Admin\DeactivationRoute;
 use PaymentPlugins\WooCommerce\PPCP\Rest\Routes\BillingAgreementRoute;
 use PaymentPlugins\WooCommerce\PPCP\Rest\Routes\BillingAgreementToken;
 use PaymentPlugins\WooCommerce\PPCP\Rest\Routes\CartCheckout;
@@ -80,8 +78,7 @@ class RestController {
 			'admin/webhook'           => new AdminWebhookCreate(
 				$this->container->get( PayPalClient::class ),
 				$this->container->get( APISettings::class )
-			),
-			'admin/deactivate'        => new DeactivationRoute()
+			)
 		];
 	}
 

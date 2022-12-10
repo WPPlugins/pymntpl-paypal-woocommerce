@@ -22,7 +22,6 @@ class PageController {
 		add_action( 'admin_enqueue_scripts', [ $this, 'add_assets' ] );
 		add_action( 'wc_ppcp_admin_section_main', [ $this, 'render_main_page' ] );
 		add_action( 'wc_ppcp_admin_section_support', [ $this, 'render_support_page' ] );
-		//add_action( 'admin_enqueue_scripts', [ $this, 'maybe_add_deactivation_scripts' ] );
 	}
 
 	public function add_assets() {
@@ -71,33 +70,6 @@ class PageController {
 		}
 
 		return $report;
-	}
-
-	public function maybe_add_deactivation_scripts() {
-		global $pagenow;
-		if ( $pagenow === 'plugins.php' ) {
-			$this->assets->enqueue_script( 'wc-ppcp-deactivate', 'build/js/admin-deactivate.js' );
-			$this->assets->enqueue_style( 'wc-ppcp-deactivate', 'build/css/admin-deactivate.css', [ 'wp-components' ] );
-			$this->data_api->print_data( 'wcPPCPModal', [
-				'title'       => esc_html__( 'Feedback', 'pymntp-paypal-woocommerce' ),
-				'description' => esc_html__( 'With your feedback we can make the plugin better.', 'pymntp-paypal-woocommerce' ),
-				'placeholders'    => array(
-					'found_better' => __( 'What is the plugin\'s name and why was it better?', 'pymntp-paypal-woocommerce' ),
-					'error'        => __( 'What error did you encounter?', 'pymntp-paypal-woocommerce' )
-				),
-				'buttons'     => [
-					'primary'   => __( 'Submit & Deactivate', 'pymntp-paypal-woocommerce' ),
-					'secondary' => __( 'Skip & Deactivate', 'pymntp-paypal-woocommerce' )
-				],
-				'options'     => [
-					'found_better' => esc_html__( 'I found a better PayPal plugin', 'pymntp-paypal-woocommerce' ),
-					'error'        => esc_html__( 'The plugin caused errors', 'pymntp-paypal-woocommerce' ),
-					'temporary'    => esc_html__( 'This is a temporary deactivation', 'pymntp-paypal-woocommerce' ),
-					'other'        => esc_html__( 'Other', 'pymntp-paypal-woocommerce' )
-				],
-				'route'       => RestApi::get_admin_endpoint( 'wc-ppcp/v1/admin/deactivate' )
-			] );
-		}
 	}
 
 }

@@ -91,12 +91,12 @@ class Order {
 			$net = PayPalFee::display_net( $order );
 			if ( $fee && $net ) {
 				?>
-                <tr>
+                <tr class="wc-ppcp-fee-row">
                     <td class="label wc-ppcp-fee"><?php esc_html_e( 'PayPal Fee', 'pymntpl-paypal-woocommerce' ) ?>:</td>
                     <td width="1%"></td>
                     <td><?php echo $fee ?></td>
                 </tr>
-                <tr>
+                <tr class="wc-ppcp-net-row">
                     <td class="label wc-ppcp-net"><?php esc_html_e( 'Net payout', 'pymntpl-paypal-woocommerce' ) ?></td>
                     <td width="1%"></td>
                     <td class="total"><?php echo $net ?></td>

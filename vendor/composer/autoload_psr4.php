@@ -12,6 +12,7 @@ return array(
     'PaymentPlugins\\PayPalSDK\\' => array($vendorDir . '/paymentplugins/paypal-php-sdk/src'),
     'PaymentPlugins\\PPCP\\WooFunnels\\' => array($baseDir . '/packages/woofunnels/src'),
     'PaymentPlugins\\PPCP\\Stripe\\' => array($baseDir . '/packages/stripe/src'),
+    'PaymentPlugins\\PPCP\\MondialRelay\\' => array($baseDir . '/packages/mondial-relay/src'),
     'PaymentPlugins\\PPCP\\CheckoutWC\\' => array($baseDir . '/packages/checkoutwc/src'),
     'PaymentPlugins\\PPCP\\Blocks\\' => array($baseDir . '/packages/blocks/src'),
     'GuzzleHttp\\Psr7\\' => array($vendorDir . '/guzzlehttp/psr7/src'),

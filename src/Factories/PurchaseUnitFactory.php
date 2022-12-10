@@ -59,7 +59,6 @@ class PurchaseUnitFactory extends AbstractFactory {
 
 	public function filter_purchase_unit( PurchaseUnit $pu, $total ) {
 		// compare the breakdown amount to the items total.
-		$breakdown_total      = $pu->getAmount()->getBreakdown()->getTotal();
 		$breakdown_item_total = (float) $pu->getAmount()->getBreakdown()->getItemTotal()->getValue();
 		$items_total          = array_reduce( $pu->getItems()->getValues(), function ( $totals, $item ) {
 			/**
@@ -68,7 +67,7 @@ class PurchaseUnitFactory extends AbstractFactory {
 			return $totals + $this->round( $item->getUnitAmount()->getValue() * $item->getQuantity(), 2 );
 		}, 0 );
 		$diff                 = $this->round( $breakdown_item_total - $items_total );
-		$diff2                = $this->round( $total - $breakdown_total );
+
 		if ( abs( $diff ) >= 0.01 ) {
 			if ( $diff > 0 ) {
 				// add an item to the collection to ensure it matches
@@ -80,7 +79,10 @@ class PurchaseUnitFactory extends AbstractFactory {
 				$pu->getAmount()->getBreakdown()->getDiscount()->setValue( $this->round( $discount_value + abs( $diff ) ) );
 				$pu->getAmount()->getBreakdown()->getItemTotal()->setValue( $this->round( $items_total ) );
 			}
-		} elseif ( abs( $diff2 ) >= 0.01 ) {
+		}
+		$breakdown_total = $pu->getAmount()->getBreakdown()->getTotal();
+		$diff2           = $this->round( $total - $breakdown_total );
+		if ( abs( $diff2 ) >= 0.01 ) {
 			if ( $diff2 > 0 ) {
 				$handling = $pu->getAmount()->getBreakdown()->getHandling();
 				$handling->setValue( $this->round( $handling->getValue() + $diff2 ) );
