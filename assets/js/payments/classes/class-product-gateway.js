@@ -75,15 +75,19 @@ class ProductGateway extends BaseGateway {
             variation_id: this.product.getVariationId(),
             qty: this.product.getQuantity(),
             variation: this.product.getVariationData()
-        }).then(response => response).catch(err => {
+        }).then(response => {
+            if (response.code) {
+                this.currentError = response;
+            }
+            return response;
+        }).catch(err => {
+            this.currentError = err;
             return this.submitError(err);
         })
     }
 
     createOrder(data, actions) {
-        return this.addToCart().then((orderId) => {
-            return orderId;
-        });
+        return this.addToCart();
     }
 
     createBillingAgreement(data, actions) {

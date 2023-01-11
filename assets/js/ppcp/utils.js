@@ -72,7 +72,7 @@ export const loadPayPalSdk = (params = null) => {
                     } else if (msg.includes('invalid query value for client-id')) {
                         response = {code: 'invalid_client_id'};
                     } else if (msg.includes('invalid query value for currency')) {
-                        response = {code: 'unsupported_currency', message: getErrorMessage({code: 'invalid_currency'}).replace('%', urlParams.currency)};
+                        //response = {code: 'unsupported_currency', message: getErrorMessage({code: 'invalid_currency'}).replace('%', urlParams.currency)};
                     }
                 }
                 defaultHooks.doAction('paypalLoadError');

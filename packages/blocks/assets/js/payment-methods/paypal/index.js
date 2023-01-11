@@ -3,7 +3,7 @@ import {registerPaymentMethod, registerExpressPaymentMethod} from '@woocommerce/
 import {getSetting} from '@woocommerce/settings';
 import {__, sprintf} from '@wordpress/i18n';
 import {useBreakpointWidth, useLoadPayPalScript} from "../../hooks";
-import {usePayPalOptions, usePayPalFundingSources, useProcessPayment} from "./hooks";
+import {usePayPalOptions, usePayPalFundingSources, useProcessPayment, useValidateCheckout} from "./hooks";
 import './styles.scss';
 import {useProcessPaymentFailure} from "../../hooks";
 import {isAddressValid, isUserAdmin} from "../../utils";
@@ -59,7 +59,11 @@ const PayPalPaymentMethod = (
     const queryParams = getSetting('paypalQueryParams');
     const vault = queryParams.vault === 'true';
     const {billingData} = billing;
-    const {onPaymentProcessing, onCheckoutAfterProcessingWithError} = eventRegistration;
+    const {
+        onPaymentProcessing,
+        onCheckoutAfterProcessingWithError,
+        onCheckoutValidationBeforeProcessing
+    } = eventRegistration;
     const {responseTypes, noticeContexts} = emitResponse;
     const [buttonsContainer, setButtonsContainer] = useState();
 
@@ -92,6 +96,12 @@ const PayPalPaymentMethod = (
         setPaymentData
     });
 
+    useValidateCheckout({
+        isExpress,
+        onCheckoutValidationBeforeProcessing,
+        paymentData
+    })
+
     const paypal = useLoadPayPalScript(queryParams);
 
     const {getOptions} = usePayPalOptions({
@@ -123,10 +133,10 @@ const PayPalPaymentMethod = (
         return (
             <div>
                 {!validAddress &&
-                <p className='wc-ppcp-payment__notice'>{__('Please fill out all required fields and click Place Order.', 'pymntpl-paypal-woocommerce')}</p>}
+                    <p className='wc-ppcp-payment__notice'>{__('Please fill out all required fields and click Place Order.', 'pymntpl-paypal-woocommerce')}</p>}
                 {isUserAdmin() && !validAddress &&
-                <p className='wc-ppcp-payment__notice'>{__('Admin notice: In order for customer billing address details to be auto-populated you ' +
-                    'must contact PayPal Support and request this feature.', 'pymntpl-paypal-woocommerce')}</p>}
+                    <p className='wc-ppcp-payment__notice'>{__('Admin notice: In order for customer billing address details to be auto-populated you ' +
+                        'must contact PayPal Support and request this feature.', 'pymntpl-paypal-woocommerce')}</p>}
             </div>
         )
     }

@@ -1,1 +1,1 @@
-<?php return array('dependencies' => array('jquery', 'wc-ppcp-cart', 'wc-ppcp-utils', 'wp-hooks', 'wp-polyfill'), 'version' => 'ef7a1b3cd33d376868ec');
+<?php return array('dependencies' => array('jquery', 'wc-ppcp-cart', 'wc-ppcp-utils', 'wp-hooks', 'wp-polyfill'), 'version' => 'd10d31a5964526bb958d');

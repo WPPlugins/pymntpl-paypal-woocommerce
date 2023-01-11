@@ -6,6 +6,8 @@ namespace PaymentPlugins\WooCommerce\PPCP\Admin\Settings;
 
 use PaymentPlugins\WooCommerce\PPCP\Assets\AssetDataApi;
 use PaymentPlugins\WooCommerce\PPCP\Assets\AssetsApi;
+use PaymentPlugins\WooCommerce\PPCP\ContextHandler;
+use PaymentPlugins\WooCommerce\PPCP\Main;
 use PaymentPlugins\WooCommerce\PPCP\ProductSettings;
 
 class PayLaterMessageSettings extends AbstractSettings {
@@ -16,6 +18,8 @@ class PayLaterMessageSettings extends AbstractSettings {
 
 	private $supported_currencies = [ 'USD', 'GBP', 'EUR', 'AUD' ];
 
+	private $asset_data = [];
+
 	public function __construct( ...$args ) {
 		$this->tab_label = __( 'Pay Later Messaging', 'pymntpl-paypal-woocommerce' );
 		parent::__construct( ...$args );
@@ -25,6 +29,9 @@ class PayLaterMessageSettings extends AbstractSettings {
 		add_action( 'woocommerce_before_add_to_cart_form', [ $this, 'handle_add_to_cart' ] );
 		add_filter( 'wc_ppcp_script_dependencies', [ $this, 'add_script_handles' ], 10, 3 );
 		add_filter( 'wc_ppcp_product_form_fields', [ $this, 'get_product_form_fields' ] );
+		add_action( 'woocommerce_shop_loop', [ $this, 'add_shop_loop_data' ] );
+		add_action( 'woocommerce_after_shop_loop_item_title', [ $this, 'render_shop_message_container' ], 20 );
+		add_action( 'woocommerce_after_shop_loop_item', [ $this, 'render_shop_message_container' ], 20 );
 	}
 
 	public function init_form_fields() {
@@ -542,6 +549,135 @@ class PayLaterMessageSettings extends AbstractSettings {
 				'desc_tip'          => true,
 				'description'       => __( 'The width x height ratio of the flex layout.', 'pymntpl-paypal-woocommerce' )
 			],
+			'shop_page'              => [
+				'type'  => 'title',
+				'title' => __( 'Shop Page Settings', 'pymntpl-paypal-woocommerce' )
+			],
+			'shop_enabled'           => [
+				'title'       => __( 'Enabled', 'pymntpl-paypal-woocommerce' ),
+				'type'        => 'checkbox',
+				'default'     => 'no',
+				'value'       => 'yes',
+				'desc_tip'    => true,
+				'description' => __( 'Enable this option to display the Pay Later messaging on your shop/category page.', 'pymntpl-paypal-woocommerce' )
+			],
+			'shop_location'          => [
+				'title'       => __( 'Location', 'pymntpl-paypal-woocommerce' ),
+				'type'        => 'select',
+				'default'     => 'below_price',
+				'options'     => [
+					'below_price'       => __( 'Below product price', 'pymntpl-paypal-woocommerce' ),
+					'below_add_to_cart' => __( 'Below Add to cart button', 'pymntpl-paypal-woocommerce' ),
+				],
+				'description' => __( 'Location where the Pay Later message appears on the shop/category page', 'pymntpl-paypal-woocommerce' ),
+			],
+			'shop_layout'            => [
+				'title'   => __( 'Layout', 'pymntpl-paypal-woocommerce' ),
+				'type'    => 'select',
+				'default' => 'text',
+				'options' => [
+					'text' => __( 'Text', 'pymntpl-paypal-woocommerce' ),
+					'flex' => __( 'Flex', 'pymntpl-paypal-woocommerce' )
+				]
+			],
+			'shop_text_color'        => [
+				'title'             => __( 'Text Color', 'pymntpl-paypal-woocommerce' ),
+				'type'              => 'select',
+				'default'           => 'black',
+				'options'           => [
+					'black'      => __( 'Black', 'pymntpl-paypal-woocommerce' ),
+					'white'      => __( 'White', 'pymntpl-paypal-woocommerce' ),
+					'monochrome' => __( 'Monochrome', 'pymntpl-paypal-woocommerce' ),
+					'grayscale'  => __( 'Grayscale', 'pymntpl-paypal-woocommerce' ),
+				],
+				'custom_attributes' => [
+					'data-show-if' => 'shop_layout=text'
+				]
+			],
+			'shop_text_size'         => [
+				'title'             => __( 'Text Size', 'pymntpl-paypal-woocommerce' ),
+				'type'              => 'select',
+				'default'           => '12',
+				'options'           => [
+					'10' => '10',
+					'11' => '11',
+					'12' => '12',
+					'13' => '13',
+					'14' => '14',
+					'15' => '15',
+					'16' => '16'
+				],
+				'custom_attributes' => [
+					'data-show-if' => 'shop_layout=text'
+				]
+			],
+			'shop_logo'              => [
+				'title'             => __( 'Logo Type', 'pymntpl-paypal-woocommerce' ),
+				'type'              => 'select',
+				'options'           => [
+					'primary'     => __( 'Primary', 'pymntpl-paypal-woocommerce' ),
+					'alternative' => __( 'Alternative', 'pymntpl-paypal-woocommerce' ),
+					'inline'      => __( 'Inline', 'pymntpl-paypal-woocommerce' ),
+					'none'        => __( 'None', 'pymntpl-paypal-woocommerce' ),
+				],
+				'custom_attributes' => [
+					'data-show-if' => 'shop_layout=text'
+				],
+				'desc_tip'          => true,
+				'description'       => __( 'This is the PayPal logo that appears in the Pay Later messaging.', 'pymntpl-paypal-woocommerce' )
+			],
+			'shop_logo_position'     => [
+				'title'             => __( 'Logo Position', 'pymntpl-paypal-woocommerce' ),
+				'type'              => 'select',
+				'default'           => 'left',
+				'options'           => [
+					'left'  => __( 'Left', 'pymntpl-paypal-woocommerce' ),
+					'right' => __( 'Right', 'pymntpl-paypal-woocommerce' ),
+					'top'   => __( 'Top', 'pymntpl-paypal-woocommerce' )
+				],
+				'desc_tip'          => __( '', 'pymntpl-paypal-woocommerce' ),
+				'description'       => __( '', 'pymntpl-paypal-woocommerce' ),
+				'custom_attributes' => [
+					'data-show-if' => 'shop_layout=text'
+				]
+			],
+			'shop_flex_color'        => [
+				'title'             => __( 'Background Color', 'pymntpl-paypal-woocommerce' ),
+				'type'              => 'select',
+				'default'           => 'blue',
+				'options'           => [
+					'blue'            => __( 'Blue', 'pymntpl-paypal-woocommerce' ),
+					'black'           => __( 'Black', 'pymntpl-paypal-woocommerce' ),
+					'white'           => __( 'White', 'pymntpl-paypal-woocommerce' ),
+					'white-no-border' => __( 'White no border', 'pymntpl-paypal-woocommerce' ),
+					'gray'            => __( 'Gray', 'pymntpl-paypal-woocommerce' ),
+					'monochrome'      => __( 'Monochrome', 'pymntpl-paypal-woocommerce' ),
+					'monochrome'      => __( 'Monochrome', 'pymntpl-paypal-woocommerce' ),
+					'grayscale'       => __( 'Grayscale', 'pymntpl-paypal-woocommerce' )
+				],
+				'desc_tip'          => true,
+				'description'       => __( 'Sets the color of the message background for flex layout messages.',
+					'pymntpl-paypal-woocommerce' ),
+				'custom_attributes' => [
+					'data-show-if' => 'shop_layout=flex'
+				]
+			],
+			'shop_flex_ratio'        => [
+				'title'             => __( 'Flex Ratio', 'pymntpl-paypal-woocommerce' ),
+				'type'              => 'select',
+				'default'           => '8x1',
+				'options'           => [
+					'1x1'  => '1x1',
+					'1x4'  => '1x4',
+					'8x1'  => '8x1',
+					'20x1' => '20x1'
+				],
+				'custom_attributes' => [
+					'data-show-if' => 'shop_layout=flex'
+				],
+				'desc_tip'          => true,
+				'description'       => __( 'The width x height ratio of the flex layout.', 'pymntpl-paypal-woocommerce' )
+			],
 		];
 	}
 
@@ -571,6 +707,7 @@ class PayLaterMessageSettings extends AbstractSettings {
 				'checkout'         => $this->get_context_options( 'checkout' ),
 				'cart'             => $this->get_context_options( 'cart' ),
 				'product'          => $this->get_context_options( 'product' ),
+				'shop'             => $this->get_context_options( 'shop' ),
 				'checkoutLocation' => $this->get_option( 'checkout_location' ),
 				'cartLocation'     => $this->get_option( 'cart_location' )
 			];
@@ -578,6 +715,11 @@ class PayLaterMessageSettings extends AbstractSettings {
 		if ( wc_string_to_bool( $this->get_option( 'minicart_enabled' ) ) ) {
 			$data['minicart']         = $this->get_context_options( 'minicart' );
 			$data['miniCartLocation'] = $this->get_option( 'minicart_location' );
+		}
+		if ( $context_handler->is_shop() && $this->is_shop_section_enabled() ) {
+			$data['shop']['msgLocation']   = $this->get_option( 'shop_location' );
+			$data['shop']['product_types'] = [ 'simple', 'grouped', 'variable' ];
+			$data['shop']['products']      = isset( $this->asset_data['products'] ) ? $this->asset_data['products'] : [];
 		}
 		if ( $data ) {
 			$data_api->add( 'payLaterMessage', $data );
@@ -666,6 +808,9 @@ class PayLaterMessageSettings extends AbstractSettings {
 		} elseif ( $context->is_checkout() ) {
 			$assets_api->register_script( 'wc-ppcp-paylater-msg-checkout', 'build/js/paylater-message-checkout.js' );
 			$handles[] = 'wc-ppcp-paylater-msg-checkout';
+		} elseif ( $context->is_shop() && $this->is_shop_section_enabled() ) {
+			$assets_api->register_script( 'wc-ppcp-paylater-msg-shop', 'build/js/paylater-message-shop.js' );
+			$handles[] = 'wc-ppcp-paylater-msg-shop';
 		}
 
 		if ( ! $context->is_cart() && ! $context->is_checkout() && ! $context->is_order_received() ) {
@@ -695,6 +840,36 @@ class PayLaterMessageSettings extends AbstractSettings {
 		$settings = new ProductSettings( $product );
 
 		return wc_string_to_bool( $settings->get_option( 'paylater_message_enabled' ) );
+	}
+
+	protected function is_shop_section_enabled() {
+		return wc_string_to_bool( $this->get_option( 'shop_enabled' ) );
+	}
+
+	public function add_shop_loop_data() {
+		if ( Main::container()->get( ContextHandler::class )->is_shop() ) {
+			global $product;
+			if ( $product && \is_object( $product ) ) {
+				$this->asset_data['products'][] = [
+					'id'           => $product->get_id(),
+					'total'        => wc_get_price_to_display( $product ),
+					'product_type' => $product->get_type()
+				];
+			}
+		}
+	}
+
+	public function render_shop_message_container() {
+		global $product;
+		if ( $product ) {
+			$location = $this->get_option( 'shop_location' );
+			$content  = '<div class="wc-ppcp-paylater-msg-shop-container" id="wc-ppcp-paylater-msg-' . $product->get_id() . '"></div>';
+			if ( doing_action( 'woocommerce_after_shop_loop_item_title' ) && $location === 'below_price' ) {
+				echo $content;
+			} elseif ( doing_action( 'woocommerce_after_shop_loop_item' ) && $location === 'below_add_to_cart' ) {
+				echo $content;
+			}
+		}
 	}
 
 }

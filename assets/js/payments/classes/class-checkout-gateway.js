@@ -112,13 +112,9 @@ class CheckoutGateway extends BaseGateway {
     createOrder(data, actions) {
         if (this.isPage('checkout')) {
             const formData = this.convertFormToData();
-            return this.cart.createOrder(formData).then(orderId => {
-                return orderId;
-            })
+            return this.cart.createOrder(formData);
         } else {
-            return this.cart.doOrderPay(this.id).then(orderId => {
-                return orderId;
-            })
+            return this.cart.doOrderPay(this.id);
         }
     }
 

@@ -1,15 +1,15 @@
-# Copyright (C) 2022 Payment Plugins, support@paymentplugins.com
+# Copyright (C) 2023 Payment Plugins, support@paymentplugins.com
 # This file is distributed under the same license as the Payment Plugins for PayPal WooCommerce plugin.
 msgid ""
 msgstr ""
-"Project-Id-Version: Payment Plugins for PayPal WooCommerce 1.0.18\n"
+"Project-Id-Version: Payment Plugins for PayPal WooCommerce 1.0.19\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/pymntpl-paypal-woocommerce\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2022-12-24T17:27:33+00:00\n"
+"POT-Creation-Date: 2023-01-11T00:07:35+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.6.0\n"
 "X-Domain: pymntpl-paypal-woocommerce\n"
@@ -62,7 +62,7 @@ msgstr ""
 
 #: src/Admin/MetaBoxes/Order.php:64
 #: src/Payments/Gateways/PayPalGateway.php:71
-#: src/Payments/Gateways/PayPalGateway.php:465
+#: src/Payments/Gateways/PayPalGateway.php:476
 msgid "Capture"
 msgstr ""
 
@@ -177,7 +177,7 @@ msgstr ""
 
 #: src/Admin/Settings/AdvancedSettings.php:77
 #: src/Admin/Settings/AdvancedSettings.php:88
-#: src/Admin/Settings/PayLaterMessageSettings.php:434
+#: src/Admin/Settings/PayLaterMessageSettings.php:441
 msgid "Below checkout button"
 msgstr ""
 
@@ -322,294 +322,347 @@ msgstr ""
 msgid "Your PayPal account has been connected."
 msgstr ""
 
-#: src/Admin/Settings/PayLaterMessageSettings.php:20
+#: src/Admin/Settings/PayLaterMessageSettings.php:24
 msgid "Pay Later Messaging"
 msgstr ""
 
-#: src/Admin/Settings/PayLaterMessageSettings.php:34
+#: src/Admin/Settings/PayLaterMessageSettings.php:41
 msgid "Pay Later messaging allows you to show your customers how much their financed payment will be using Pay Later."
 msgstr ""
 
-#: src/Admin/Settings/PayLaterMessageSettings.php:39
+#: src/Admin/Settings/PayLaterMessageSettings.php:46
 msgid "Checkout Page Settings"
 msgstr ""
 
-#: src/Admin/Settings/PayLaterMessageSettings.php:42
-#: src/Admin/Settings/PayLaterMessageSettings.php:172
-#: src/Admin/Settings/PayLaterMessageSettings.php:301
-#: src/Admin/Settings/PayLaterMessageSettings.php:421
+#: src/Admin/Settings/PayLaterMessageSettings.php:49
+#: src/Admin/Settings/PayLaterMessageSettings.php:179
+#: src/Admin/Settings/PayLaterMessageSettings.php:308
+#: src/Admin/Settings/PayLaterMessageSettings.php:428
+#: src/Admin/Settings/PayLaterMessageSettings.php:557
 #: src/Payments/Gateways/PayPalGateway.php:44
 msgid "Enabled"
 msgstr ""
 
-#: src/Admin/Settings/PayLaterMessageSettings.php:47
+#: src/Admin/Settings/PayLaterMessageSettings.php:54
 msgid "Enable this option to display the Pay Later messaging on your checkout page."
 msgstr ""
 
-#: src/Admin/Settings/PayLaterMessageSettings.php:51
-#: src/Admin/Settings/PayLaterMessageSettings.php:180
-#: src/Admin/Settings/PayLaterMessageSettings.php:429
+#: src/Admin/Settings/PayLaterMessageSettings.php:58
+#: src/Admin/Settings/PayLaterMessageSettings.php:187
+#: src/Admin/Settings/PayLaterMessageSettings.php:436
+#: src/Admin/Settings/PayLaterMessageSettings.php:565
 msgid "Location"
 msgstr ""
 
-#: src/Admin/Settings/PayLaterMessageSettings.php:55
+#: src/Admin/Settings/PayLaterMessageSettings.php:62
 msgid "Below order total"
 msgstr ""
 
-#: src/Admin/Settings/PayLaterMessageSettings.php:56
-#: src/Admin/Settings/PayLaterMessageSettings.php:185
+#: src/Admin/Settings/PayLaterMessageSettings.php:63
+#: src/Admin/Settings/PayLaterMessageSettings.php:192
 msgid "Above PayPal button"
 msgstr ""
 
-#: src/Admin/Settings/PayLaterMessageSettings.php:58
+#: src/Admin/Settings/PayLaterMessageSettings.php:65
 msgid "Location where the Pay Later message appears on the checkout page"
 msgstr ""
 
-#: src/Admin/Settings/PayLaterMessageSettings.php:61
-#: src/Admin/Settings/PayLaterMessageSettings.php:190
-#: src/Admin/Settings/PayLaterMessageSettings.php:310
-#: src/Admin/Settings/PayLaterMessageSettings.php:439
+#: src/Admin/Settings/PayLaterMessageSettings.php:68
+#: src/Admin/Settings/PayLaterMessageSettings.php:197
+#: src/Admin/Settings/PayLaterMessageSettings.php:317
+#: src/Admin/Settings/PayLaterMessageSettings.php:446
+#: src/Admin/Settings/PayLaterMessageSettings.php:575
 msgid "Layout"
 msgstr ""
 
-#: src/Admin/Settings/PayLaterMessageSettings.php:65
-#: src/Admin/Settings/PayLaterMessageSettings.php:194
-#: src/Admin/Settings/PayLaterMessageSettings.php:314
-#: src/Admin/Settings/PayLaterMessageSettings.php:443
+#: src/Admin/Settings/PayLaterMessageSettings.php:72
+#: src/Admin/Settings/PayLaterMessageSettings.php:201
+#: src/Admin/Settings/PayLaterMessageSettings.php:321
+#: src/Admin/Settings/PayLaterMessageSettings.php:450
+#: src/Admin/Settings/PayLaterMessageSettings.php:579
 msgid "Text"
 msgstr ""
 
-#: src/Admin/Settings/PayLaterMessageSettings.php:66
-#: src/Admin/Settings/PayLaterMessageSettings.php:195
-#: src/Admin/Settings/PayLaterMessageSettings.php:315
-#: src/Admin/Settings/PayLaterMessageSettings.php:444
+#: src/Admin/Settings/PayLaterMessageSettings.php:73
+#: src/Admin/Settings/PayLaterMessageSettings.php:202
+#: src/Admin/Settings/PayLaterMessageSettings.php:322
+#: src/Admin/Settings/PayLaterMessageSettings.php:451
+#: src/Admin/Settings/PayLaterMessageSettings.php:580
 msgid "Flex"
 msgstr ""
 
-#: src/Admin/Settings/PayLaterMessageSettings.php:70
-#: src/Admin/Settings/PayLaterMessageSettings.php:199
-#: src/Admin/Settings/PayLaterMessageSettings.php:319
-#: src/Admin/Settings/PayLaterMessageSettings.php:448
+#: src/Admin/Settings/PayLaterMessageSettings.php:77
+#: src/Admin/Settings/PayLaterMessageSettings.php:206
+#: src/Admin/Settings/PayLaterMessageSettings.php:326
+#: src/Admin/Settings/PayLaterMessageSettings.php:455
+#: src/Admin/Settings/PayLaterMessageSettings.php:584
 msgid "Text Color"
 msgstr ""
 
-#: src/Admin/Settings/PayLaterMessageSettings.php:74
-#: src/Admin/Settings/PayLaterMessageSettings.php:136
-#: src/Admin/Settings/PayLaterMessageSettings.php:203
-#: src/Admin/Settings/PayLaterMessageSettings.php:265
-#: src/Admin/Settings/PayLaterMessageSettings.php:323
-#: src/Admin/Settings/PayLaterMessageSettings.php:385
-#: src/Admin/Settings/PayLaterMessageSettings.php:452
-#: src/Admin/Settings/PayLaterMessageSettings.php:514
-#: src/Payments/Gateways/PayPalGateway.php:143
-#: src/Payments/Gateways/PayPalGateway.php:254
-#: src/Payments/Gateways/PayPalGateway.php:295
+#: src/Admin/Settings/PayLaterMessageSettings.php:81
+#: src/Admin/Settings/PayLaterMessageSettings.php:143
+#: src/Admin/Settings/PayLaterMessageSettings.php:210
+#: src/Admin/Settings/PayLaterMessageSettings.php:272
+#: src/Admin/Settings/PayLaterMessageSettings.php:330
+#: src/Admin/Settings/PayLaterMessageSettings.php:392
+#: src/Admin/Settings/PayLaterMessageSettings.php:459
+#: src/Admin/Settings/PayLaterMessageSettings.php:521
+#: src/Admin/Settings/PayLaterMessageSettings.php:588
+#: src/Admin/Settings/PayLaterMessageSettings.php:650
+#: src/Payments/Gateways/PayPalGateway.php:165
+#: src/Payments/Gateways/PayPalGateway.php:265
+#: src/Payments/Gateways/PayPalGateway.php:306
 msgid "Black"
 msgstr ""
 
-#: src/Admin/Settings/PayLaterMessageSettings.php:75
-#: src/Admin/Settings/PayLaterMessageSettings.php:137
-#: src/Admin/Settings/PayLaterMessageSettings.php:204
-#: src/Admin/Settings/PayLaterMessageSettings.php:266
-#: src/Admin/Settings/PayLaterMessageSettings.php:324
-#: src/Admin/Settings/PayLaterMessageSettings.php:386
-#: src/Admin/Settings/PayLaterMessageSettings.php:453
-#: src/Admin/Settings/PayLaterMessageSettings.php:515
-#: src/Payments/Gateways/PayPalGateway.php:144
-#: src/Payments/Gateways/PayPalGateway.php:255
-#: src/Payments/Gateways/PayPalGateway.php:296
+#: src/Admin/Settings/PayLaterMessageSettings.php:82
+#: src/Admin/Settings/PayLaterMessageSettings.php:144
+#: src/Admin/Settings/PayLaterMessageSettings.php:211
+#: src/Admin/Settings/PayLaterMessageSettings.php:273
+#: src/Admin/Settings/PayLaterMessageSettings.php:331
+#: src/Admin/Settings/PayLaterMessageSettings.php:393
+#: src/Admin/Settings/PayLaterMessageSettings.php:460
+#: src/Admin/Settings/PayLaterMessageSettings.php:522
+#: src/Admin/Settings/PayLaterMessageSettings.php:589
+#: src/Admin/Settings/PayLaterMessageSettings.php:651
+#: src/Payments/Gateways/PayPalGateway.php:166
+#: src/Payments/Gateways/PayPalGateway.php:266
+#: src/Payments/Gateways/PayPalGateway.php:307
 msgid "White"
 msgstr ""
 
-#: src/Admin/Settings/PayLaterMessageSettings.php:76
-#: src/Admin/Settings/PayLaterMessageSettings.php:140
-#: src/Admin/Settings/PayLaterMessageSettings.php:141
-#: src/Admin/Settings/PayLaterMessageSettings.php:205
-#: src/Admin/Settings/PayLaterMessageSettings.php:269
-#: src/Admin/Settings/PayLaterMessageSettings.php:270
-#: src/Admin/Settings/PayLaterMessageSettings.php:325
-#: src/Admin/Settings/PayLaterMessageSettings.php:389
-#: src/Admin/Settings/PayLaterMessageSettings.php:390
-#: src/Admin/Settings/PayLaterMessageSettings.php:454
-#: src/Admin/Settings/PayLaterMessageSettings.php:518
-#: src/Admin/Settings/PayLaterMessageSettings.php:519
+#: src/Admin/Settings/PayLaterMessageSettings.php:83
+#: src/Admin/Settings/PayLaterMessageSettings.php:147
+#: src/Admin/Settings/PayLaterMessageSettings.php:148
+#: src/Admin/Settings/PayLaterMessageSettings.php:212
+#: src/Admin/Settings/PayLaterMessageSettings.php:276
+#: src/Admin/Settings/PayLaterMessageSettings.php:277
+#: src/Admin/Settings/PayLaterMessageSettings.php:332
+#: src/Admin/Settings/PayLaterMessageSettings.php:396
+#: src/Admin/Settings/PayLaterMessageSettings.php:397
+#: src/Admin/Settings/PayLaterMessageSettings.php:461
+#: src/Admin/Settings/PayLaterMessageSettings.php:525
+#: src/Admin/Settings/PayLaterMessageSettings.php:526
+#: src/Admin/Settings/PayLaterMessageSettings.php:590
+#: src/Admin/Settings/PayLaterMessageSettings.php:654
+#: src/Admin/Settings/PayLaterMessageSettings.php:655
 msgid "Monochrome"
 msgstr ""
 
-#: src/Admin/Settings/PayLaterMessageSettings.php:77
-#: src/Admin/Settings/PayLaterMessageSettings.php:142
-#: src/Admin/Settings/PayLaterMessageSettings.php:206
-#: src/Admin/Settings/PayLaterMessageSettings.php:271
-#: src/Admin/Settings/PayLaterMessageSettings.php:326
-#: src/Admin/Settings/PayLaterMessageSettings.php:391
-#: src/Admin/Settings/PayLaterMessageSettings.php:455
-#: src/Admin/Settings/PayLaterMessageSettings.php:520
+#: src/Admin/Settings/PayLaterMessageSettings.php:84
+#: src/Admin/Settings/PayLaterMessageSettings.php:149
+#: src/Admin/Settings/PayLaterMessageSettings.php:213
+#: src/Admin/Settings/PayLaterMessageSettings.php:278
+#: src/Admin/Settings/PayLaterMessageSettings.php:333
+#: src/Admin/Settings/PayLaterMessageSettings.php:398
+#: src/Admin/Settings/PayLaterMessageSettings.php:462
+#: src/Admin/Settings/PayLaterMessageSettings.php:527
+#: src/Admin/Settings/PayLaterMessageSettings.php:591
+#: src/Admin/Settings/PayLaterMessageSettings.php:656
 msgid "Grayscale"
 msgstr ""
 
-#: src/Admin/Settings/PayLaterMessageSettings.php:84
-#: src/Admin/Settings/PayLaterMessageSettings.php:213
-#: src/Admin/Settings/PayLaterMessageSettings.php:333
-#: src/Admin/Settings/PayLaterMessageSettings.php:462
+#: src/Admin/Settings/PayLaterMessageSettings.php:91
+#: src/Admin/Settings/PayLaterMessageSettings.php:220
+#: src/Admin/Settings/PayLaterMessageSettings.php:340
+#: src/Admin/Settings/PayLaterMessageSettings.php:469
+#: src/Admin/Settings/PayLaterMessageSettings.php:598
 msgid "Text Size"
 msgstr ""
 
-#: src/Admin/Settings/PayLaterMessageSettings.php:101
-#: src/Admin/Settings/PayLaterMessageSettings.php:230
-#: src/Admin/Settings/PayLaterMessageSettings.php:350
-#: src/Admin/Settings/PayLaterMessageSettings.php:479
+#: src/Admin/Settings/PayLaterMessageSettings.php:108
+#: src/Admin/Settings/PayLaterMessageSettings.php:237
+#: src/Admin/Settings/PayLaterMessageSettings.php:357
+#: src/Admin/Settings/PayLaterMessageSettings.php:486
+#: src/Admin/Settings/PayLaterMessageSettings.php:615
 msgid "Logo Type"
 msgstr ""
 
-#: src/Admin/Settings/PayLaterMessageSettings.php:104
-#: src/Admin/Settings/PayLaterMessageSettings.php:233
-#: src/Admin/Settings/PayLaterMessageSettings.php:353
-#: src/Admin/Settings/PayLaterMessageSettings.php:482
+#: src/Admin/Settings/PayLaterMessageSettings.php:111
+#: src/Admin/Settings/PayLaterMessageSettings.php:240
+#: src/Admin/Settings/PayLaterMessageSettings.php:360
+#: src/Admin/Settings/PayLaterMessageSettings.php:489
+#: src/Admin/Settings/PayLaterMessageSettings.php:618
 msgid "Primary"
 msgstr ""
 
-#: src/Admin/Settings/PayLaterMessageSettings.php:105
-#: src/Admin/Settings/PayLaterMessageSettings.php:234
-#: src/Admin/Settings/PayLaterMessageSettings.php:354
-#: src/Admin/Settings/PayLaterMessageSettings.php:483
+#: src/Admin/Settings/PayLaterMessageSettings.php:112
+#: src/Admin/Settings/PayLaterMessageSettings.php:241
+#: src/Admin/Settings/PayLaterMessageSettings.php:361
+#: src/Admin/Settings/PayLaterMessageSettings.php:490
+#: src/Admin/Settings/PayLaterMessageSettings.php:619
 msgid "Alternative"
-msgstr ""
-
-#: src/Admin/Settings/PayLaterMessageSettings.php:106
-#: src/Admin/Settings/PayLaterMessageSettings.php:235
-#: src/Admin/Settings/PayLaterMessageSettings.php:355
-#: src/Admin/Settings/PayLaterMessageSettings.php:484
-msgid "Inline"
-msgstr ""
-
-#: src/Admin/Settings/PayLaterMessageSettings.php:107
-#: src/Admin/Settings/PayLaterMessageSettings.php:236
-#: src/Admin/Settings/PayLaterMessageSettings.php:356
-#: src/Admin/Settings/PayLaterMessageSettings.php:485
-msgid "None"
 msgstr ""
 
 #: src/Admin/Settings/PayLaterMessageSettings.php:113
 #: src/Admin/Settings/PayLaterMessageSettings.php:242
 #: src/Admin/Settings/PayLaterMessageSettings.php:362
 #: src/Admin/Settings/PayLaterMessageSettings.php:491
-msgid "This is the PayPal logo that appears in the Pay Later messaging."
+#: src/Admin/Settings/PayLaterMessageSettings.php:620
+msgid "Inline"
 msgstr ""
 
-#: src/Admin/Settings/PayLaterMessageSettings.php:116
-#: src/Admin/Settings/PayLaterMessageSettings.php:245
-#: src/Admin/Settings/PayLaterMessageSettings.php:365
-#: src/Admin/Settings/PayLaterMessageSettings.php:494
-msgid "Logo Position"
+#: src/Admin/Settings/PayLaterMessageSettings.php:114
+#: src/Admin/Settings/PayLaterMessageSettings.php:243
+#: src/Admin/Settings/PayLaterMessageSettings.php:363
+#: src/Admin/Settings/PayLaterMessageSettings.php:492
+#: src/Admin/Settings/PayLaterMessageSettings.php:621
+msgid "None"
 msgstr ""
 
 #: src/Admin/Settings/PayLaterMessageSettings.php:120
 #: src/Admin/Settings/PayLaterMessageSettings.php:249
 #: src/Admin/Settings/PayLaterMessageSettings.php:369
 #: src/Admin/Settings/PayLaterMessageSettings.php:498
+#: src/Admin/Settings/PayLaterMessageSettings.php:627
+msgid "This is the PayPal logo that appears in the Pay Later messaging."
+msgstr ""
+
+#: src/Admin/Settings/PayLaterMessageSettings.php:123
+#: src/Admin/Settings/PayLaterMessageSettings.php:252
+#: src/Admin/Settings/PayLaterMessageSettings.php:372
+#: src/Admin/Settings/PayLaterMessageSettings.php:501
+#: src/Admin/Settings/PayLaterMessageSettings.php:630
+msgid "Logo Position"
+msgstr ""
+
+#: src/Admin/Settings/PayLaterMessageSettings.php:127
+#: src/Admin/Settings/PayLaterMessageSettings.php:256
+#: src/Admin/Settings/PayLaterMessageSettings.php:376
+#: src/Admin/Settings/PayLaterMessageSettings.php:505
+#: src/Admin/Settings/PayLaterMessageSettings.php:634
 msgid "Left"
 msgstr ""
 
-#: src/Admin/Settings/PayLaterMessageSettings.php:121
-#: src/Admin/Settings/PayLaterMessageSettings.php:250
-#: src/Admin/Settings/PayLaterMessageSettings.php:370
-#: src/Admin/Settings/PayLaterMessageSettings.php:499
+#: src/Admin/Settings/PayLaterMessageSettings.php:128
+#: src/Admin/Settings/PayLaterMessageSettings.php:257
+#: src/Admin/Settings/PayLaterMessageSettings.php:377
+#: src/Admin/Settings/PayLaterMessageSettings.php:506
+#: src/Admin/Settings/PayLaterMessageSettings.php:635
 msgid "Right"
 msgstr ""
 
-#: src/Admin/Settings/PayLaterMessageSettings.php:122
-#: src/Admin/Settings/PayLaterMessageSettings.php:251
-#: src/Admin/Settings/PayLaterMessageSettings.php:371
-#: src/Admin/Settings/PayLaterMessageSettings.php:500
+#: src/Admin/Settings/PayLaterMessageSettings.php:129
+#: src/Admin/Settings/PayLaterMessageSettings.php:258
+#: src/Admin/Settings/PayLaterMessageSettings.php:378
+#: src/Admin/Settings/PayLaterMessageSettings.php:507
+#: src/Admin/Settings/PayLaterMessageSettings.php:636
 msgid "Top"
-msgstr ""
-
-#: src/Admin/Settings/PayLaterMessageSettings.php:131
-#: src/Admin/Settings/PayLaterMessageSettings.php:260
-#: src/Admin/Settings/PayLaterMessageSettings.php:380
-#: src/Admin/Settings/PayLaterMessageSettings.php:509
-msgid "Background Color"
-msgstr ""
-
-#: src/Admin/Settings/PayLaterMessageSettings.php:135
-#: src/Admin/Settings/PayLaterMessageSettings.php:264
-#: src/Admin/Settings/PayLaterMessageSettings.php:384
-#: src/Admin/Settings/PayLaterMessageSettings.php:513
-#: src/Payments/Gateways/PayPalGateway.php:141
-#: src/Payments/Gateways/PayPalGateway.php:252
-msgid "Blue"
 msgstr ""
 
 #: src/Admin/Settings/PayLaterMessageSettings.php:138
 #: src/Admin/Settings/PayLaterMessageSettings.php:267
 #: src/Admin/Settings/PayLaterMessageSettings.php:387
 #: src/Admin/Settings/PayLaterMessageSettings.php:516
-msgid "White no border"
+#: src/Admin/Settings/PayLaterMessageSettings.php:645
+msgid "Background Color"
 msgstr ""
 
-#: src/Admin/Settings/PayLaterMessageSettings.php:139
-#: src/Admin/Settings/PayLaterMessageSettings.php:268
-#: src/Admin/Settings/PayLaterMessageSettings.php:388
-#: src/Admin/Settings/PayLaterMessageSettings.php:517
-msgid "Gray"
+#: src/Admin/Settings/PayLaterMessageSettings.php:142
+#: src/Admin/Settings/PayLaterMessageSettings.php:271
+#: src/Admin/Settings/PayLaterMessageSettings.php:391
+#: src/Admin/Settings/PayLaterMessageSettings.php:520
+#: src/Admin/Settings/PayLaterMessageSettings.php:649
+#: src/Payments/Gateways/PayPalGateway.php:163
+#: src/Payments/Gateways/PayPalGateway.php:263
+msgid "Blue"
 msgstr ""
 
 #: src/Admin/Settings/PayLaterMessageSettings.php:145
 #: src/Admin/Settings/PayLaterMessageSettings.php:274
 #: src/Admin/Settings/PayLaterMessageSettings.php:394
 #: src/Admin/Settings/PayLaterMessageSettings.php:523
-msgid "Sets the color of the message background for flex layout messages."
+#: src/Admin/Settings/PayLaterMessageSettings.php:652
+msgid "White no border"
+msgstr ""
+
+#: src/Admin/Settings/PayLaterMessageSettings.php:146
+#: src/Admin/Settings/PayLaterMessageSettings.php:275
+#: src/Admin/Settings/PayLaterMessageSettings.php:395
+#: src/Admin/Settings/PayLaterMessageSettings.php:524
+#: src/Admin/Settings/PayLaterMessageSettings.php:653
+msgid "Gray"
 msgstr ""
 
 #: src/Admin/Settings/PayLaterMessageSettings.php:152
 #: src/Admin/Settings/PayLaterMessageSettings.php:281
 #: src/Admin/Settings/PayLaterMessageSettings.php:401
 #: src/Admin/Settings/PayLaterMessageSettings.php:530
+#: src/Admin/Settings/PayLaterMessageSettings.php:659
+msgid "Sets the color of the message background for flex layout messages."
+msgstr ""
+
+#: src/Admin/Settings/PayLaterMessageSettings.php:159
+#: src/Admin/Settings/PayLaterMessageSettings.php:288
+#: src/Admin/Settings/PayLaterMessageSettings.php:408
+#: src/Admin/Settings/PayLaterMessageSettings.php:537
+#: src/Admin/Settings/PayLaterMessageSettings.php:666
 msgid "Flex Ratio"
 msgstr ""
 
-#: src/Admin/Settings/PayLaterMessageSettings.php:165
-#: src/Admin/Settings/PayLaterMessageSettings.php:294
-#: src/Admin/Settings/PayLaterMessageSettings.php:414
-#: src/Admin/Settings/PayLaterMessageSettings.php:543
+#: src/Admin/Settings/PayLaterMessageSettings.php:172
+#: src/Admin/Settings/PayLaterMessageSettings.php:301
+#: src/Admin/Settings/PayLaterMessageSettings.php:421
+#: src/Admin/Settings/PayLaterMessageSettings.php:550
+#: src/Admin/Settings/PayLaterMessageSettings.php:679
 msgid "The width x height ratio of the flex layout."
 msgstr ""
 
-#: src/Admin/Settings/PayLaterMessageSettings.php:169
+#: src/Admin/Settings/PayLaterMessageSettings.php:176
 msgid "Cart Page Settings"
-msgstr ""
-
-#: src/Admin/Settings/PayLaterMessageSettings.php:177
-#: src/Admin/Settings/PayLaterMessageSettings.php:426
-msgid "Enable this option to display the Pay Later messaging on your cart page."
 msgstr ""
 
 #: src/Admin/Settings/PayLaterMessageSettings.php:184
 #: src/Admin/Settings/PayLaterMessageSettings.php:433
+msgid "Enable this option to display the Pay Later messaging on your cart page."
+msgstr ""
+
+#: src/Admin/Settings/PayLaterMessageSettings.php:191
+#: src/Admin/Settings/PayLaterMessageSettings.php:440
 msgid "Below cart total"
 msgstr ""
 
-#: src/Admin/Settings/PayLaterMessageSettings.php:187
+#: src/Admin/Settings/PayLaterMessageSettings.php:194
 msgid "Location where the Pay Later message appears on the cart page"
 msgstr ""
 
-#: src/Admin/Settings/PayLaterMessageSettings.php:298
+#: src/Admin/Settings/PayLaterMessageSettings.php:305
 msgid "Product Page Settings"
 msgstr ""
 
-#: src/Admin/Settings/PayLaterMessageSettings.php:306
+#: src/Admin/Settings/PayLaterMessageSettings.php:313
 msgid "Enable this option to display the Pay Later messaging on your product pages."
 msgstr ""
 
-#: src/Admin/Settings/PayLaterMessageSettings.php:418
+#: src/Admin/Settings/PayLaterMessageSettings.php:425
 msgid "Mini Cart Settings"
 msgstr ""
 
-#: src/Admin/Settings/PayLaterMessageSettings.php:436
+#: src/Admin/Settings/PayLaterMessageSettings.php:443
 msgid "Location where the Pay Later message appears on the mini-cart."
 msgstr ""
 
-#: src/Admin/Settings/PayLaterMessageSettings.php:685
+#: src/Admin/Settings/PayLaterMessageSettings.php:554
+msgid "Shop Page Settings"
+msgstr ""
+
+#: src/Admin/Settings/PayLaterMessageSettings.php:562
+msgid "Enable this option to display the Pay Later messaging on your shop/category page."
+msgstr ""
+
+#: src/Admin/Settings/PayLaterMessageSettings.php:569
+msgid "Below product price"
+msgstr ""
+
+#: src/Admin/Settings/PayLaterMessageSettings.php:570
+msgid "Below Add to cart button"
+msgstr ""
+
+#: src/Admin/Settings/PayLaterMessageSettings.php:572
+msgid "Location where the Pay Later message appears on the shop/category page"
+msgstr ""
+
+#: src/Admin/Settings/PayLaterMessageSettings.php:830
 msgid "Pay Later Message Enabled"
 msgstr ""
 
@@ -789,7 +842,7 @@ msgid "Order cancelled via a void."
 msgstr ""
 
 #: src/Payments/Gateways/AbstractGateway.php:202
-#: src/Payments/Gateways/PayPalGateway.php:502
+#: src/Payments/Gateways/PayPalGateway.php:513
 msgid "There was an error processing your payment. Reason: %s"
 msgstr ""
 
@@ -839,17 +892,17 @@ msgid "This is the description that appears when the payment gateway is selected
 msgstr ""
 
 #: src/Payments/Gateways/PayPalGateway.php:68
-#: src/Payments/Gateways/PayPalGateway.php:461
+#: src/Payments/Gateways/PayPalGateway.php:472
 msgid "Transaction Type"
 msgstr ""
 
 #: src/Payments/Gateways/PayPalGateway.php:72
-#: src/Payments/Gateways/PayPalGateway.php:466
+#: src/Payments/Gateways/PayPalGateway.php:477
 msgid "Authorize"
 msgstr ""
 
 #: src/Payments/Gateways/PayPalGateway.php:75
-#: src/Payments/Gateways/PayPalGateway.php:469
+#: src/Payments/Gateways/PayPalGateway.php:480
 msgid ""
 "If set to capture, funds will be captured immediately during checkout. Authorized transactions put a hold on the customer's funds but\n"
 "\t\t\t\t\t\tno payment is taken until the charge is captured. Authorized charges can be captured on the Admin Order page."
@@ -891,203 +944,211 @@ msgstr ""
 msgid "This option controls how the PayPal payment method appears on the frontend."
 msgstr ""
 
-#: src/Payments/Gateways/PayPalGateway.php:132
-msgid "PayPal Button Design"
-msgstr ""
-
-#: src/Payments/Gateways/PayPalGateway.php:136
-msgid "Button Color"
-msgstr ""
-
-#: src/Payments/Gateways/PayPalGateway.php:140
-#: src/Payments/Gateways/PayPalGateway.php:251
-msgid "Gold"
-msgstr ""
-
-#: src/Payments/Gateways/PayPalGateway.php:142
-#: src/Payments/Gateways/PayPalGateway.php:253
-msgid "Silver"
-msgstr ""
-
-#: src/Payments/Gateways/PayPalGateway.php:149
-msgid "Button Shape"
-msgstr ""
-
-#: src/Payments/Gateways/PayPalGateway.php:153
-msgid "Pill"
-msgstr ""
-
-#: src/Payments/Gateways/PayPalGateway.php:154
-msgid "Rectangle"
-msgstr ""
-
-#: src/Payments/Gateways/PayPalGateway.php:159
-msgid "Button Label"
-msgstr ""
-
-#: src/Payments/Gateways/PayPalGateway.php:163
-msgid "Standard"
-msgstr ""
-
-#: src/Payments/Gateways/PayPalGateway.php:164
-msgid "Checkout"
-msgstr ""
-
-#: src/Payments/Gateways/PayPalGateway.php:165
-msgid "Buy Now"
-msgstr ""
-
-#: src/Payments/Gateways/PayPalGateway.php:166
-msgid "Pay"
-msgstr ""
-
-#: src/Payments/Gateways/PayPalGateway.php:171
-msgid "Button Height"
-msgstr ""
-
-#: src/Payments/Gateways/PayPalGateway.php:180
+#: src/Payments/Gateways/PayPalGateway.php:131
 msgid "Checkout page Button Placement"
 msgstr ""
 
-#: src/Payments/Gateways/PayPalGateway.php:183
+#: src/Payments/Gateways/PayPalGateway.php:134
 msgid "Place Order Button"
 msgstr ""
 
-#: src/Payments/Gateways/PayPalGateway.php:184
+#: src/Payments/Gateways/PayPalGateway.php:135
 msgid "In payment gateway section"
 msgstr ""
 
-#: src/Payments/Gateways/PayPalGateway.php:188
+#: src/Payments/Gateways/PayPalGateway.php:139
 msgid "You can choose to render the PayPal button in either the payment method section of the checkout page or where the Place Order button is rendered."
 msgstr ""
 
-#: src/Payments/Gateways/PayPalGateway.php:192
+#: src/Payments/Gateways/PayPalGateway.php:142
+msgid "Show Popup Icon and Text"
+msgstr ""
+
+#: src/Payments/Gateways/PayPalGateway.php:146
+msgid "If enabled, the PayPal payment gateway will render a popup icon indicating to the customer that they must click the PayPal button."
+msgstr ""
+
+#: src/Payments/Gateways/PayPalGateway.php:154
+msgid "PayPal Button Design"
+msgstr ""
+
+#: src/Payments/Gateways/PayPalGateway.php:158
+msgid "Button Color"
+msgstr ""
+
+#: src/Payments/Gateways/PayPalGateway.php:162
+#: src/Payments/Gateways/PayPalGateway.php:262
+msgid "Gold"
+msgstr ""
+
+#: src/Payments/Gateways/PayPalGateway.php:164
+#: src/Payments/Gateways/PayPalGateway.php:264
+msgid "Silver"
+msgstr ""
+
+#: src/Payments/Gateways/PayPalGateway.php:171
+msgid "Button Shape"
+msgstr ""
+
+#: src/Payments/Gateways/PayPalGateway.php:175
+msgid "Pill"
+msgstr ""
+
+#: src/Payments/Gateways/PayPalGateway.php:176
+msgid "Rectangle"
+msgstr ""
+
+#: src/Payments/Gateways/PayPalGateway.php:181
+msgid "Button Label"
+msgstr ""
+
+#: src/Payments/Gateways/PayPalGateway.php:185
+msgid "Standard"
+msgstr ""
+
+#: src/Payments/Gateways/PayPalGateway.php:186
+msgid "Checkout"
+msgstr ""
+
+#: src/Payments/Gateways/PayPalGateway.php:187
+msgid "Buy Now"
+msgstr ""
+
+#: src/Payments/Gateways/PayPalGateway.php:188
+msgid "Pay"
+msgstr ""
+
+#: src/Payments/Gateways/PayPalGateway.php:193
+msgid "Button Height"
+msgstr ""
+
+#: src/Payments/Gateways/PayPalGateway.php:203
 msgid "Demo"
 msgstr ""
 
-#: src/Payments/Gateways/PayPalGateway.php:195
+#: src/Payments/Gateways/PayPalGateway.php:206
 msgid "Enabled payment methods are listed below and can be sorted to control their display order on the frontend."
 msgstr ""
 
-#: src/Payments/Gateways/PayPalGateway.php:202
+#: src/Payments/Gateways/PayPalGateway.php:213
 msgid "Venmo Options"
 msgstr ""
 
-#: src/Payments/Gateways/PayPalGateway.php:206
+#: src/Payments/Gateways/PayPalGateway.php:217
 msgid "Venmo"
 msgstr ""
 
-#: src/Payments/Gateways/PayPalGateway.php:211
+#: src/Payments/Gateways/PayPalGateway.php:222
 msgid "If enabled, you will be able to offer Venmo. Venmo is a mobile payment method and the Venmo app must be installed on the customer's device in order to show."
 msgstr ""
 
-#: src/Payments/Gateways/PayPalGateway.php:215
+#: src/Payments/Gateways/PayPalGateway.php:226
 msgid "Venmo Payment Sections"
 msgstr ""
 
-#: src/Payments/Gateways/PayPalGateway.php:227
+#: src/Payments/Gateways/PayPalGateway.php:238
 msgid "These are the sections that the Venmo payment button will appear."
 msgstr ""
 
-#: src/Payments/Gateways/PayPalGateway.php:231
+#: src/Payments/Gateways/PayPalGateway.php:242
 msgid "Pay Later Options"
 msgstr ""
 
-#: src/Payments/Gateways/PayPalGateway.php:235
+#: src/Payments/Gateways/PayPalGateway.php:246
 msgid "Pay Later"
 msgstr ""
 
-#: src/Payments/Gateways/PayPalGateway.php:240
+#: src/Payments/Gateways/PayPalGateway.php:251
 msgid "If enabled, you will be able to offer PayPal\\s Pay Later option."
 msgstr ""
 
-#: src/Payments/Gateways/PayPalGateway.php:244
+#: src/Payments/Gateways/PayPalGateway.php:255
 msgid "Pay Later Button Color"
 msgstr ""
 
-#: src/Payments/Gateways/PayPalGateway.php:259
+#: src/Payments/Gateways/PayPalGateway.php:270
 msgid "Pay Later Payment Sections"
 msgstr ""
 
-#: src/Payments/Gateways/PayPalGateway.php:271
-#: src/Payments/Gateways/PayPalGateway.php:324
+#: src/Payments/Gateways/PayPalGateway.php:282
+#: src/Payments/Gateways/PayPalGateway.php:335
 msgid "These are the sections that the PayPal payment buttons will appear."
 msgstr ""
 
-#: src/Payments/Gateways/PayPalGateway.php:279
+#: src/Payments/Gateways/PayPalGateway.php:290
 msgid "Card Enabled"
 msgstr ""
 
-#: src/Payments/Gateways/PayPalGateway.php:284
+#: src/Payments/Gateways/PayPalGateway.php:295
 msgid "If enabled, the card button will be included."
 msgstr ""
 
-#: src/Payments/Gateways/PayPalGateway.php:288
+#: src/Payments/Gateways/PayPalGateway.php:299
 msgid "Card Button Color"
 msgstr ""
 
-#: src/Payments/Gateways/PayPalGateway.php:301
+#: src/Payments/Gateways/PayPalGateway.php:312
 msgid "Tagline enabled"
 msgstr ""
 
-#: src/Payments/Gateways/PayPalGateway.php:306
+#: src/Payments/Gateways/PayPalGateway.php:317
 msgid "If enabled, the card button tagline will be rendered beneath the button."
 msgstr ""
 
-#: src/Payments/Gateways/PayPalGateway.php:312
+#: src/Payments/Gateways/PayPalGateway.php:323
 msgid "Credit Card Payment Sections"
 msgstr ""
 
-#: src/Payments/Gateways/PayPalGateway.php:454
+#: src/Payments/Gateways/PayPalGateway.php:465
 msgid "PayPal Enabled"
 msgstr ""
 
-#: src/Payments/Gateways/PayPalGateway.php:475
+#: src/Payments/Gateways/PayPalGateway.php:486
 msgid "Pay Later Enabled"
 msgstr ""
 
-#: src/Payments/Gateways/PayPalGateway.php:481
+#: src/Payments/Gateways/PayPalGateway.php:492
 msgid "Credit Card Enabled"
 msgstr ""
 
-#: src/Payments/Gateways/PayPalGateway.php:487
+#: src/Payments/Gateways/PayPalGateway.php:498
 msgid "Button Width"
 msgstr ""
 
-#: src/Payments/Gateways/PayPalGateway.php:491
+#: src/Payments/Gateways/PayPalGateway.php:502
 msgid "Match add to cart button width"
 msgstr ""
 
-#: src/Payments/Gateways/PayPalGateway.php:492
+#: src/Payments/Gateways/PayPalGateway.php:503
 msgid "Match width of container"
 msgstr ""
 
-#: src/Payments/Gateways/PayPalGateway.php:494
+#: src/Payments/Gateways/PayPalGateway.php:505
 msgid "This option allows you to control the width of the payment buttons."
 msgstr ""
 
-#: src/Payments/Gateways/PayPalGateway.php:509
+#: src/Payments/Gateways/PayPalGateway.php:520
 msgid "Product Page"
 msgstr ""
 
-#: src/Payments/Gateways/PayPalGateway.php:510
+#: src/Payments/Gateways/PayPalGateway.php:521
 msgid "Cart Page"
 msgstr ""
 
-#: src/Payments/Gateways/PayPalGateway.php:511
+#: src/Payments/Gateways/PayPalGateway.php:522
 msgid "Checkout Page"
 msgstr ""
 
-#: src/Payments/Gateways/PayPalGateway.php:512
+#: src/Payments/Gateways/PayPalGateway.php:523
 #: templates/checkout/express-checkout.php:12
 msgid "Express Checkout"
 msgstr ""
 
-#: src/Payments/Gateways/PayPalGateway.php:513
+#: src/Payments/Gateways/PayPalGateway.php:524
 msgid "Order Pay"
 msgstr ""
 
-#: src/Payments/Gateways/PayPalGateway.php:514
+#: src/Payments/Gateways/PayPalGateway.php:525
 msgid "Minicart"
 msgstr ""
 
@@ -1193,9 +1254,9 @@ msgid "Your PayPal payment method is ready to be processed. Please review your o
 msgstr ""
 
 #: templates/checkout/paypal.php:25
-#: packages/blocks/assets/js/payment-methods/paypal/index.js:140
+#: packages/blocks/assets/js/payment-methods/paypal/index.js:150
 #: packages/blocks/build/blocks-commons.js:1
-#: packages/blocks/build/blocks-commons.js:618
+#: packages/blocks/build/blocks-commons.js:628
 msgid "Cancel"
 msgstr ""
 
@@ -1215,15 +1276,21 @@ msgstr ""
 msgid "Please fill out all billing fields before clicking PayPal."
 msgstr ""
 
-#: packages/blocks/assets/js/payment-methods/paypal/index.js:126
+#: packages/blocks/assets/js/payment-methods/paypal/hooks/use-validate-checkout.js:16
 #: packages/blocks/build/blocks-commons.js:1
-#: packages/blocks/build/blocks-commons.js:604
+#: packages/blocks/build/blocks-commons.js:741
+msgid "Please click the PayPal button before placing your order."
+msgstr ""
+
+#: packages/blocks/assets/js/payment-methods/paypal/index.js:136
+#: packages/blocks/build/blocks-commons.js:1
+#: packages/blocks/build/blocks-commons.js:614
 msgid "Please fill out all required fields and click Place Order."
 msgstr ""
 
-#: packages/blocks/assets/js/payment-methods/paypal/index.js:137
+#: packages/blocks/assets/js/payment-methods/paypal/index.js:147
 #: packages/blocks/build/blocks-commons.js:1
-#: packages/blocks/build/blocks-commons.js:615
+#: packages/blocks/build/blocks-commons.js:625
 msgid "Your PayPal payment method is ready to be processed. Please review your order details then click Place Order"
 msgstr ""
 

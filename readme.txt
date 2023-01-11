@@ -4,7 +4,7 @@ Tags: paypal, paylater, venmo, credit cards
 Requires at least: 4.7
 Tested up to: 6.1
 Requires PHP: 7.1
-Stable tag: 1.0.18
+Stable tag: 1.0.19
 Copyright: Payment Plugins
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
@@ -45,6 +45,11 @@ Our documentation has a step-by-step guide on how to connect the plugin to your 
 Payment Plugins is the team behind several of the highest reviewed and installed Payment integrations for WooCommerce.
 
 == Changelog ==
+= 1.0.19 - 1/10/23 =
+* Added - Option to show Pay Later messaging on the shop/product category page
+* Added - Option for hiding or displaying the popup icon that appears in the payment method section of the checkout page.
+* Added - WooCommerce Checkout Block validation notice if customer clicks Place Order button before clicking PayPal button.
+* Fixed - WooCommerce Blocks error when local pickup shipping selected
 = 1.0.18 - 12/24/22 =
 * Added - PayPal fee to FunnelKit Upsell orders
 * Added - Error message for invalid currency

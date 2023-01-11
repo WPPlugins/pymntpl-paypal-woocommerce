@@ -45,7 +45,7 @@ class PurchaseUnitFactory extends AbstractFactory {
 			->setItems( $this->factories->items->from_order() )
 			->setDescription( $this->get_description_from_order() );
 
-		if ( $this->order->needs_shipping_address() ) {
+		if ( $this->order->has_shipping_address() ) {
 			$purchase_unit->setShipping( $this->factories->shipping->from_order( 'shipping' ) );
 		}
 		$this->filter_purchase_unit( $purchase_unit, $this->order->get_total() );

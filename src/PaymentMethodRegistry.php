@@ -151,6 +151,10 @@ class PaymentMethodRegistry extends Registry\BaseRegistry {
 		return apply_filters( 'wc_ppcp_minicart_script_dependencies', $handles );
 	}
 
+	public function add_shop_script_dependencies() {
+		return apply_filters( 'wc_ppcp_shop_script_dependencies', [] );
+	}
+
 	public function add_payment_method_data( AssetDataApi $asset_data, $context ) {
 		foreach ( $this->get_active_integrations() as $payment_method ) {
 			$data = apply_filters( "wc_{$payment_method->id}_add_payment_method_data", $payment_method->get_payment_method_data( $context ), $context );

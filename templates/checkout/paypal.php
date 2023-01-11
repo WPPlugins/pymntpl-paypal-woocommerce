@@ -1,15 +1,15 @@
 <?php
 /**
- * @var \PaymentPlugins\WooCommerce\PPCP\Payments\Gateways\AbstractGateway $gateway
- * @var \PaymentPlugins\WooCommerce\PPCP\Assets\AssetsApi                  $assets
- * @var bool                                                               $connected
+ * @var \PaymentPlugins\WooCommerce\PPCP\Payments\Gateways\PayPalGateway $gateway
+ * @var \PaymentPlugins\WooCommerce\PPCP\Assets\AssetsApi                $assets
+ * @var bool                                                             $connected
  * @since 1.0.0
  */
 
 ?>
 <div class="wc-ppcp-payment-method__container">
 	<?php if ( $connected ): ?>
-		<?php if ( $gateway->get_option( 'checkout_placement' ) === 'place_order' ): ?>
+		<?php if ( $gateway->is_show_popup_icon_enabled() ): ?>
             <div class="wc-ppcp-popup__container">
                 <img src="<?php echo esc_url( $assets->assets_url( 'assets/img/popup.svg' ) ) ?>"/>
                 <p>

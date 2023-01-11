@@ -123,6 +123,8 @@ class PaymentGateways {
 		} elseif ( $this->context_handler->is_product() ) {
 			$this->payment_method_registry->initialize();
 			$handles = $this->payment_method_registry->add_product_script_dependencies();
+		} elseif ( $this->context_handler->is_shop() ) {
+			$handles = $this->payment_method_registry->add_shop_script_dependencies();
 		}
 		$this->add_scripts( $handles );
 	}

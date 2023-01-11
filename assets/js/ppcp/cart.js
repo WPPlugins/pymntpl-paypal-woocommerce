@@ -74,47 +74,48 @@ class Cart extends Event {
     }
 
     async addToCart(data) {
-        try {
-            return apiFetch({
-                method: 'POST',
-                url: getRestRoute('cart/item'),
-                data
-            })
-        } catch (error) {
+        return apiFetch({
+            method: 'POST',
+            url: getRestRoute('cart/item'),
+            data
+        }).then(response => {
+            return this.santiizeResponse(response);
+        }).catch(error => {
             throw error;
-        }
+        })
     }
 
     async createOrder(data) {
-        try {
-            return apiFetch({
-                method: 'POST',
-                url: getRestRoute('cart/order'),
-                data
-            })
-        } catch (error) {
-            throw error;
-        }
+        return apiFetch({
+            method: 'POST',
+            url: getRestRoute('cart/order'),
+            data
+        }).then(orderId => {
+            return this.santiizeResponse(orderId);
+        });
     }
 
     async doOrderPay(payment_method) {
         const order = getSetting('order');
-        try {
-            return apiFetch({
-                method: 'POST',
-                url: getRestRoute('order/pay'),
-                data: {
-                    payment_method,
-                    ...order
-                }
-            })
-        } catch (error) {
-            throw error;
-        }
+        return apiFetch({
+            method: 'POST',
+            url: getRestRoute('order/pay'),
+            data: {
+                payment_method,
+                ...order
+            }
+        }).then(response => this.santiizeResponse(response));
     }
 
     getTotal() {
         return this.data?.total;
+    }
+
+    santiizeResponse(response) {
+        if (typeof response === 'string') {
+            response = response.replaceAll(/<[^>]*>/g, '');
+        }
+        return response;
     }
 }
 

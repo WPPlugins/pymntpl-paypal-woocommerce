@@ -127,6 +127,28 @@ class PayPalGateway extends AbstractGateway {
 				'desc_tip'    => true,
 				'description' => __( 'This option controls how the PayPal payment method appears on the frontend.', 'pymntpl-paypal-woocommerce' )
 			],
+			'checkout_placement'            => [
+				'title'       => __( 'Checkout page Button Placement', 'pymntpl-paypal-woocommerce' ),
+				'type'        => 'select',
+				'options'     => [
+					'place_order'    => __( 'Place Order Button', 'pymntpl-paypal-woocommerce' ),
+					'payment_method' => __( 'In payment gateway section', 'pymntpl-paypal-woocommerce' )
+				],
+				'default'     => 'place_order',
+				'desc_tip'    => true,
+				'description' => __( 'You can choose to render the PayPal button in either the payment method section of the checkout page or where the Place Order button is rendered.', 'pymntpl-paypal-woocommerce' )
+			],
+			'show_popup_icon'               => [
+				'title'             => __( 'Show Popup Icon and Text', 'pymntpl-paypal-woocommerce' ),
+				'type'              => 'checkbox',
+				'value'             => 'yes',
+				'default'           => 'yes',
+				'description'       => __( 'If enabled, the PayPal payment gateway will render a popup icon indicating to the customer that they must click the PayPal button.', 'pymntpl-paypal-woocommerce' ),
+				'desc_tip'          => true,
+				'custom_attributes' => [
+					'data-show-if' => 'checkout_placement=place_order'
+				],
+			],
 			'button_options'                => [
 				'type'  => 'title',
 				'title' => __( 'PayPal Button Design', 'pymntpl-paypal-woocommerce' )
@@ -175,17 +197,6 @@ class PayPalGateway extends AbstractGateway {
 					'data-height-max'  => 55,
 					'data-height-step' => 1,
 				]
-			],
-			'checkout_placement'            => [
-				'title'       => __( 'Checkout page Button Placement', 'pymntpl-paypal-woocommerce' ),
-				'type'        => 'select',
-				'options'     => [
-					'place_order'    => __( 'Place Order Button', 'pymntpl-paypal-woocommerce' ),
-					'payment_method' => __( 'In payment gateway section', 'pymntpl-paypal-woocommerce' )
-				],
-				'default'     => 'place_order',
-				'desc_tip'    => true,
-				'description' => __( 'You can choose to render the PayPal button in either the payment method section of the checkout page or where the Place Order button is rendered.', 'pymntpl-paypal-woocommerce' )
 			],
 			'buttons_order'                 => [
 				'type'              => 'smartbutton_demo',
@@ -541,6 +552,15 @@ class PayPalGateway extends AbstractGateway {
 				}
 			}
 		}
+	}
+
+	/**
+	 * @since 1.0.19
+	 * @return bool
+	 */
+	public function is_show_popup_icon_enabled() {
+		return $this->get_option( 'checkout_placement', 'place_order' ) === 'place_order'
+		       && wc_string_to_bool( $this->get_option( 'show_popup_icon', 'yes' ) );
 	}
 
 }
