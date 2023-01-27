@@ -55,4 +55,6 @@ class Constants {
 
 	const DISPUTE_STATUS = '_ppcp_dispute_status';
 
+	const PAYPAL_ORDER_ID = '_ppcp_order_id';
+
 }

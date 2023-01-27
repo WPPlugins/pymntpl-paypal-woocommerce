@@ -146,7 +146,13 @@ class BaseGateway {
                 const button = this.paypal.Buttons(this.getButtonOptions(source));
                 this.buttons[source] = button;
                 if (button.isEligible()) {
-                    button.render(container);
+                    if (container instanceof NodeList) {
+                        for (const node of container) {
+                            button.render(node);
+                        }
+                    } else {
+                        button.render(container);
+                    }
                 }
             });
             this.$button = $(container);

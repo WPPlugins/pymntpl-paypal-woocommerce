@@ -41,6 +41,7 @@ class PaymentButtonController {
 		add_action( 'woocommerce_before_add_to_cart_form', [ $this, 'add_product_action' ] );
 		add_filter( 'woocommerce_update_order_review_fragments', [ $this, 'get_order_review_fragments' ] );
 		add_action( 'woocommerce_checkout_before_customer_details', [ $this, 'render_express_buttons' ] );
+		add_action( 'woocommerce_review_order_after_submit', [ $this, 'render_checkout_button' ] );
 		if ( $this->minicart_location === 'above' ) {
 			add_action( 'woocommerce_widget_shopping_cart_buttons', [ $this, 'render_minicart_buttons' ], 5 );
 		} else {
@@ -133,6 +134,17 @@ class PaymentButtonController {
 			$this->template_loader->load_template( 'minicart/payment-methods.php', [
 				'payment_methods' => $payment_methods
 			] );
+		}
+	}
+
+	public function render_checkout_button() {
+		$payment_method = $this->payment_gateways->get_gateway( 'ppcp' );
+		if ( $payment_method && $payment_method->is_available() ) {
+			if ( $payment_method->get_option( 'checkout_placement', 'place_order' ) === 'place_order' ) {
+				?>
+                <div class="wc-ppcp-checkout-container"></div>
+				<?php
+			}
 		}
 	}
 

@@ -4,6 +4,7 @@
 namespace PaymentPlugins\WooCommerce\PPCP\Rest\Routes;
 
 
+use PaymentPlugins\WooCommerce\PPCP\Constants;
 use PaymentPlugins\WooCommerce\PPCP\ProductSettings;
 
 /**
@@ -52,6 +53,8 @@ class CartItem extends AbstractCart {
 			if ( is_wp_error( $result ) ) {
 				throw new \Exception( $result->get_error_message() );
 			}
+
+			$this->cache->set( Constants::PAYPAL_ORDER_ID, $result->id );
 
 			return $result->id;
 		} catch ( \Exception $e ) {

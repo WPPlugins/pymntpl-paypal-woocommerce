@@ -16,6 +16,7 @@ use PaymentPlugins\WooCommerce\PPCP\Admin\Settings\SettingsApi;
 use PaymentPlugins\WooCommerce\PPCP\Admin\Update;
 use PaymentPlugins\WooCommerce\PPCP\Assets\AssetDataApi;
 use PaymentPlugins\WooCommerce\PPCP\Cache\CacheHandler;
+use PaymentPlugins\WooCommerce\PPCP\Cache\CacheInterface;
 use PaymentPlugins\WooCommerce\PPCP\Factories\CoreFactories;
 use PaymentPlugins\WooCommerce\PPCP\Integrations\PluginIntegrationsRegistry;
 use PaymentPlugins\WooCommerce\PPCP\Package\PackageController;
@@ -153,7 +154,11 @@ class Main {
 				$container->get( TemplateLoader::class ) );
 		} );
 		$this->container->register( PaymentHandler::class, function ( $container ) {
-			return new PaymentHandler( $container->get( PayPalClient::class ), $container->get( CoreFactories::class ) );
+			return new PaymentHandler(
+				$container->get( PayPalClient::class ),
+				$container->get( CoreFactories::class ),
+				$container->get( CacheHandler::class )
+			);
 		} );
 		$this->container->register( SettingsApi::class, function ( $container ) {
 			return new SettingsApi( $container->get( SettingsRegistry::class ), $container->get( 'adminAssets' ), $container->get( 'adminData' ) );

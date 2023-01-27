@@ -39,6 +39,7 @@ class CartOrder extends AbstractCart {
 				throw new \Exception( $result->get_error_message() );
 			}
 			$this->cache->set( Constants::CAN_UPDATE_ORDER_DATA, true );
+			$this->cache->set( Constants::PAYPAL_ORDER_ID, $result->id );
 
 			return $result->id;
 		} catch ( \Exception $e ) {

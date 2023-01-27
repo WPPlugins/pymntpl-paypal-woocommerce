@@ -2,14 +2,14 @@
 # This file is distributed under the same license as the Payment Plugins for PayPal WooCommerce plugin.
 msgid ""
 msgstr ""
-"Project-Id-Version: Payment Plugins for PayPal WooCommerce 1.0.19\n"
+"Project-Id-Version: Payment Plugins for PayPal WooCommerce 1.0.20\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/pymntpl-paypal-woocommerce\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2023-01-11T00:07:35+00:00\n"
+"POT-Creation-Date: 2023-01-27T18:47:33+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.6.0\n"
 "X-Domain: pymntpl-paypal-woocommerce\n"
@@ -801,48 +801,47 @@ msgstr ""
 msgid "PayPal does not support currency %. Please use a supported currency."
 msgstr ""
 
-#: src/PaymentHandler.php:80
+#: src/PaymentHandler.php:87
 msgid "Error processing payment. Reason: %s"
 msgstr ""
 
-#: src/PaymentHandler.php:120
+#: src/PaymentHandler.php:126
 msgid "PayPal order %s created. %s"
 msgstr ""
 
-#: src/PaymentHandler.php:121
+#: src/PaymentHandler.php:127
 msgid "Capture ID: %s"
 msgstr ""
 
-#: src/PaymentHandler.php:121
+#: src/PaymentHandler.php:127
 msgid "Authorization ID: %s"
 msgstr ""
 
-#: src/PaymentHandler.php:214
+#: src/PaymentHandler.php:220
 msgid "To process a refund, there must be a transaction id associated with the order."
 msgstr ""
 
-#: src/PaymentHandler.php:217
+#: src/PaymentHandler.php:223
 msgid "This payment has a status of Authorize. Only captured payments can be refunded."
 msgstr ""
 
-#: src/PaymentHandler.php:260
+#: src/PaymentHandler.php:266
 msgid "Error capturing payment. Reason: %s"
 msgstr ""
 
-#: src/PaymentHandler.php:264
+#: src/PaymentHandler.php:270
 msgid "Payment captured in PayPal. Capture ID: %s Amount: %s"
 msgstr ""
 
-#: src/PaymentHandler.php:296
+#: src/PaymentHandler.php:302
 msgid "A valid authorization ID is required to perform a void."
 msgstr ""
 
-#: src/PaymentHandler.php:310
+#: src/PaymentHandler.php:316
 msgid "Order cancelled via a void."
 msgstr ""
 
 #: src/Payments/Gateways/AbstractGateway.php:202
-#: src/Payments/Gateways/PayPalGateway.php:513
 msgid "There was an error processing your payment. Reason: %s"
 msgstr ""
 
@@ -1184,7 +1183,7 @@ msgstr ""
 msgid "Please fill out all required fields then click Place Order."
 msgstr ""
 
-#: src/Rest/Routes/CartItem.php:46
+#: src/Rest/Routes/CartItem.php:47
 msgid "Error adding product to cart."
 msgstr ""
 

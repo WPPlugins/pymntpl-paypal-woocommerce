@@ -142,7 +142,17 @@ class CheckoutGateway extends BaseGateway {
     }
 
     getPlaceOrderButton() {
-        return $('#place_order');
+        let $button = $('#place_order');
+        if (!$button.length) {
+            $button = $('[name="woocommerce_checkout_place_order"]');
+        }
+        if (!$button.length) {
+            $button = $('form.checkout button[type="submit"]');
+        }
+        if (!$button.length) {
+            $button = $('form[id="order_review"] button[type="submit"]');
+        }
+        return $button;
     }
 
     getPayPalSDKArgs() {
@@ -166,10 +176,9 @@ class CheckoutGateway extends BaseGateway {
         let $parent = null;
         switch (this.getButtonPlacement()) {
             case 'place_order':
-                $parent = $('#place_order');
-                let $container = $parent?.parent().find('.wc-ppcp-checkout-container');
-                if (!$container?.length) {
-                    $parent.after('<div class="wc-ppcp-checkout-container"></div>');
+                let $checkoutContainer = $('.wc-ppcp-checkout-container');
+                if (!$checkoutContainer.length) {
+                    this.getPlaceOrderButton().after('<div class="wc-ppcp-checkout-container"></div>');
                 }
                 break;
             case 'payment_method':

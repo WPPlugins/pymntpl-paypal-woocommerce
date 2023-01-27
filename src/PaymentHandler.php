@@ -9,6 +9,7 @@ use PaymentPlugins\PayPalSDK\PatchRequest;
 use PaymentPlugins\PayPalSDK\PurchaseUnit;
 use PaymentPlugins\PayPalSDK\ShippingAddress;
 use PaymentPlugins\WooCommerce\PPCP\Admin\Settings\AdvancedSettings;
+use PaymentPlugins\WooCommerce\PPCP\Cache\CacheInterface;
 use PaymentPlugins\WooCommerce\PPCP\Factories\CoreFactories;
 use PaymentPlugins\WooCommerce\PPCP\Payments\Gateways\AbstractGateway;
 use PaymentPlugins\WooCommerce\PPCP\Utilities\NumberUtil;
@@ -21,6 +22,8 @@ class PaymentHandler {
 
 	private $factories;
 
+	private $cache;
+
 	/**
 	 * @var AbstractGateway
 	 */
@@ -30,9 +33,10 @@ class PaymentHandler {
 
 	private $use_billing_agreement = false;
 
-	public function __construct( WPPayPalClient $client, CoreFactories $factories ) {
+	public function __construct( WPPayPalClient $client, CoreFactories $factories, CacheInterface $cache ) {
 		$this->client    = $client;
 		$this->factories = $factories;
+		$this->cache     = $cache;
 	}
 
 	public function set_payment_method( AbstractGateway $payment_method ) {
@@ -53,7 +57,10 @@ class PaymentHandler {
 				);
 			} else {
 				$paypal_order_id = $this->get_paypal_order_id_from_request();
-				$paypal_order    = $this->client->orderMode( $order )->orders->retrieve( $paypal_order_id );
+				if ( ! $paypal_order_id ) {
+					$paypal_order_id = $this->cache->get( Constants::PAYPAL_ORDER_ID );
+				}
+				$paypal_order = $this->client->orderMode( $order )->orders->retrieve( $paypal_order_id );
 			}
 			if ( is_wp_error( $paypal_order ) ) {
 				throw new \Exception( $paypal_order->get_error_message() );
@@ -103,7 +110,6 @@ class PaymentHandler {
 	 * @param PaymentResult $result
 	 */
 	public function payment_complete( \WC_Order $order, PaymentResult $result ) {
-		$paypal_order = $result->paypal_order;
 		if ( $result->is_captured() ) {
 			PayPalFee::add_fee_to_order( $order, $result->get_capture()->seller_receivable_breakdown, false );
 			$order->payment_complete( $result->get_capture_id() );
@@ -112,7 +118,7 @@ class PaymentHandler {
 			$order->set_status( apply_filters( 'wc_ppcp_authorized_order_status', $this->payment_method->get_option( 'authorize_status', 'on-hold' ), $order, $paypal_order, $this ) );
 		}
 		$this->add_payment_complete_message( $order, $result );
-		$this->save_order_meta_data( $order, $paypal_order );
+		$this->save_order_meta_data( $order, $result->paypal_order );
 		do_action( 'wc_ppcp_order_payment_complete', $order, $result, $this );
 	}
 

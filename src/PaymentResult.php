@@ -25,10 +25,10 @@ class PaymentResult {
 	/**
 	 * PaymentResult constructor.
 	 *
-	 * @param mixed           $object
-	 * @param \WC_Order       $order
-	 * @param AbstractGateway $payment_method
-	 * @param string          $error_message
+	 * @param \PaymentPlugins\PayPalSDK\Order $paypal_order
+	 * @param \WC_Order                       $order
+	 * @param AbstractGateway                 $payment_method
+	 * @param string                          $error_message
 	 */
 	public function __construct( $paypal_order, \WC_Order $order, AbstractGateway $payment_method = null, $error_message = '' ) {
 		if ( is_wp_error( $paypal_order ) ) {

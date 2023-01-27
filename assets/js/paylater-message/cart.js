@@ -34,7 +34,9 @@ class PayLaterMessageCart extends PayLaterBaseMessage {
             case 'above_button':
                 el = document.getElementById('wc-ppcp-cart-button-container');
                 if (el) {
-                    $(el).prepend('<div id="wc-ppcp-paylater-msg-cart"></div>');
+                    if (!$(el).find('#wc-ppcp-paylater-msg-cart')?.length) {
+                        $(el).prepend('<div id="wc-ppcp-paylater-msg-cart"></div>');
+                    }
                     el = document.getElementById('wc-ppcp-paylater-msg-cart');
                 }
         }

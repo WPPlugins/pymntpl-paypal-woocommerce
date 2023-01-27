@@ -1,9 +1,5 @@
 import $ from 'jquery';
 import BaseGateway from "./class-base-gateway";
-import {
-    submitErrorMessage,
-    getSetting
-} from "@ppcp/utils";
 
 class MiniCartGateway extends BaseGateway {
 
@@ -23,11 +19,11 @@ class MiniCartGateway extends BaseGateway {
     }
 
     getButtonContainer() {
-        const el = document.getElementById(`wc-ppcp-minicart-${this.id}`);
-        if (!el) {
-            const location = getSetting('ppcp_advanced')?.miniCartLocation;
-            $('.woocommerce-mini-cart__buttons').append(`<a id="wc-ppcp-minicart-${this.id}"></a>`);
+        const el = document.querySelectorAll(`.wc-ppcp-minicart-${this.id}`);
+        if (el && el.length > 0) {
+            return el;
         }
+        $('.woocommerce-mini-cart__buttons').append(`<a id="wc-ppcp-minicart-${this.id}"></a>`);
         return document.getElementById(`wc-ppcp-minicart-${this.id}`);
     }
 

@@ -34,6 +34,10 @@ class ProductGateway extends BaseGateway {
     }
 
     getButtonContainer() {
+        const container = document.querySelectorAll('.wc-ppcp-product-button-container');
+        if (container && container.length > 0) {
+            return container;
+        }
         return document.getElementById('wc-ppcp-product-button-container');
     }
 

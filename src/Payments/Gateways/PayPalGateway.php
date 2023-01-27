@@ -437,9 +437,9 @@ class PayPalGateway extends AbstractGateway {
 		if ( $context->is_product() ) {
 			global $product;
 			$settings                        = new ProductSettings( $product, $this );
-			$data['funding']                 = array_filter( [ 'paypal', 'paylater', 'card' ], function ( $type ) use ( $settings ) {
+			$data['funding']                 = array_values( array_filter( [ 'paypal', 'paylater', 'card' ], function ( $type ) use ( $settings ) {
 				return wc_string_to_bool( $settings->get_option( "{$type}_enabled" ) );
-			} );
+			} ) );
 			$data['product']['button_width'] = $settings->get_option( 'width' );
 		} elseif ( $context->is_order_pay() ) {
 			$data['paypal_sections'] = array_merge( $data['paypal_sections'], [ 'order_pay' ] );
@@ -508,11 +508,11 @@ class PayPalGateway extends AbstractGateway {
 	}
 
 	public function validate_fields() {
-		if ( ! isset( $_POST[ $this->id . '_paypal_order_id' ] ) ) {
+		/*if ( ! isset( $_POST[ $this->id . '_paypal_order_id' ] ) ) {
 			if ( function_exists( 'wc_add_notice' ) ) {
 				wc_add_notice( sprintf( __( 'There was an error processing your payment. Reason: %s', 'pymntpl-paypal-woocommerce' ), 'A PayPal order ID was not provided.' ), 'error' );
 			}
-		}
+		}*/
 	}
 
 	protected function get_payment_section_options( $type = 'paypal' ) {
