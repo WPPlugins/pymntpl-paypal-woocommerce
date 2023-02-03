@@ -4,7 +4,7 @@ Tags: paypal, paylater, venmo, credit cards
 Requires at least: 4.7
 Tested up to: 6.1
 Requires PHP: 7.1
-Stable tag: 1.0.20
+Stable tag: 1.0.21
 Copyright: Payment Plugins
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
@@ -45,6 +45,10 @@ Our documentation has a step-by-step guide on how to connect the plugin to your 
 Payment Plugins is the team behind several of the highest reviewed and installed Payment integrations for WooCommerce.
 
 == Changelog ==
+= 1.0.21 - 2/3/23 =
+* Fixed - Payment method format always using the default option
+* Fixed - Don't render Pay Later html container on shop page if disabled
+* Fixed - Only enqueue paylater-message-checkout.js if enabled
 = 1.0.20 - 1/27/23 =
 * Added - Optimized classmap which improves plugin performance
 * Added - Improved logic for rendering PayPal buttons with non-standard themes

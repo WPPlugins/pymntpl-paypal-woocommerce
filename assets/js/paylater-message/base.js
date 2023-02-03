@@ -37,9 +37,7 @@ class PayLaterBaseMessage {
                     placement: this.getPlacement(),
                     style: this.getStyleOptions(this.context),
                     onRender: () => {
-                        // ensure the iframe is visible. PayPal has a bug that causes messaging to not render sometimes.
-                        container?.querySelector('iframe')?.style.setProperty('width', '100%');
-                        container?.querySelector('iframe')?.style.setProperty('opacity', '1 !important');
+                        this.onRender(container);
                     }
                 };
                 this.paypal.Messages(params).render(container);
@@ -83,6 +81,18 @@ class PayLaterBaseMessage {
 
     isActive() {
         return getSetting('payLaterMessage').enabled;
+    }
+
+    onRender(container) {
+        const show = () => {
+            const iframe = container.querySelector('[name^="__zoid__paypal_message"]');
+            if (iframe) {
+                iframe.style.width = '100%';
+                iframe.style.opacity = '1';
+            }
+        }
+        show();
+        setTimeout(show, 1000);
     }
 }
 

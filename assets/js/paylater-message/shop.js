@@ -56,6 +56,14 @@ class PayLaterMessageShop extends PayLaterBaseMessage {
         return this.data.shop.msgLocation === 'below_price';
     }
 
+    showContainer(container) {
+        $(container).show();
+    }
+
+    hideMessage(container) {
+        $(container).hide();
+    }
+
 }
 
 new PayLaterMessageShop();

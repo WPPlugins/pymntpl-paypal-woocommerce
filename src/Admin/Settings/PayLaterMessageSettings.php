@@ -754,7 +754,7 @@ class PayLaterMessageSettings extends AbstractSettings {
 	}
 
 	public function handle_after_order_total() {
-		if ( wc_string_to_bool( $this->get_option( 'checkout_enabled' ) ) && 'shop_table' === $this->get_option( 'checkout_location' ) ) {
+		if ( $this->is_checkout_section_enabled() && 'shop_table' === $this->get_option( 'checkout_location' ) ) {
 			?>
             <tr class="wc-ppcp-paylater-msg__container" style="display: none">
                 <td colspan="2">
@@ -766,7 +766,7 @@ class PayLaterMessageSettings extends AbstractSettings {
 	}
 
 	public function handle_cart_totals() {
-		if ( wc_string_to_bool( $this->get_option( 'cart_enabled' ) ) && 'shop_table' === $this->get_option( 'cart_location' ) ) {
+		if ( $this->is_cart_section_enabled() && 'shop_table' === $this->get_option( 'cart_location' ) ) {
 			?>
             <tr class="wc-ppcp-paylater-msg__container" style="display: none">
                 <td colspan="2">
@@ -802,10 +802,10 @@ class PayLaterMessageSettings extends AbstractSettings {
 		if ( $context->is_product() && $this->is_product_section_enabled() ) {
 			$assets_api->register_script( 'wc-ppcp-paylater-msg-product', 'build/js/paylater-message-product.js' );
 			$handles[] = 'wc-ppcp-paylater-msg-product';
-		} elseif ( $context->is_cart() && ( wc_string_to_bool( $this->get_option( 'cart_enabled' ) ) ) ) {
+		} elseif ( $context->is_cart() && $this->is_cart_section_enabled() ) {
 			$assets_api->register_script( 'wc-ppcp-paylater-msg-cart', 'build/js/paylater-message-cart.js' );
 			$handles[] = 'wc-ppcp-paylater-msg-cart';
-		} elseif ( $context->is_checkout() ) {
+		} elseif ( $context->is_checkout() && $this->is_checkout_section_enabled() ) {
 			$assets_api->register_script( 'wc-ppcp-paylater-msg-checkout', 'build/js/paylater-message-checkout.js' );
 			$handles[] = 'wc-ppcp-paylater-msg-checkout';
 		} elseif ( $context->is_shop() && $this->is_shop_section_enabled() ) {
@@ -835,6 +835,14 @@ class PayLaterMessageSettings extends AbstractSettings {
 			];
 	}
 
+	protected function is_checkout_section_enabled() {
+		return wc_string_to_bool( $this->get_option( 'checkout_enabled' ) );
+	}
+
+	protected function is_cart_section_enabled() {
+		return wc_string_to_bool( $this->get_option( 'cart_enabled' ) );
+	}
+
 	protected function is_product_section_enabled() {
 		global $product;
 		$settings = new ProductSettings( $product );
@@ -848,22 +856,24 @@ class PayLaterMessageSettings extends AbstractSettings {
 
 	public function add_shop_loop_data() {
 		if ( Main::container()->get( ContextHandler::class )->is_shop() ) {
-			global $product;
-			if ( $product && \is_object( $product ) ) {
-				$this->asset_data['products'][] = [
-					'id'           => $product->get_id(),
-					'total'        => wc_get_price_to_display( $product ),
-					'product_type' => $product->get_type()
-				];
+			if ( $this->is_shop_section_enabled() ) {
+				global $product;
+				if ( $product && \is_object( $product ) ) {
+					$this->asset_data['products'][] = [
+						'id'           => $product->get_id(),
+						'total'        => wc_get_price_to_display( $product ),
+						'product_type' => $product->get_type()
+					];
+				}
 			}
 		}
 	}
 
 	public function render_shop_message_container() {
 		global $product;
-		if ( $product ) {
+		if ( $product && $this->is_shop_section_enabled() ) {
 			$location = $this->get_option( 'shop_location' );
-			$content  = '<div class="wc-ppcp-paylater-msg-shop-container" id="wc-ppcp-paylater-msg-' . $product->get_id() . '"></div>';
+			$content  = '<div class="wc-ppcp-paylater-msg-shop-container" id="wc-ppcp-paylater-msg-' . $product->get_id() . '" style="display: none"></div>';
 			if ( doing_action( 'woocommerce_after_shop_loop_item_title' ) && $location === 'below_price' ) {
 				echo $content;
 			} elseif ( doing_action( 'woocommerce_after_shop_loop_item' ) && $location === 'below_add_to_cart' ) {

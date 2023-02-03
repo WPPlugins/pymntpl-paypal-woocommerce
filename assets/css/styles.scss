@@ -278,3 +278,7 @@ li {
 .wc-ppcp-paylater-msg-shop-container {
   margin-top: 10px;
 }
+
+[name^="__zoid__paypal_message"] {
+  opacity: 1 !important;
+}

@@ -10,6 +10,8 @@ use PaymentPlugins\PayPalSDK\PayerInfo;
  */
 abstract class AbstractToken extends \WC_Payment_Token {
 
+	protected $format;
+
 	protected $extra_data = [
 		'email'      => '',
 		'first_name' => '',
@@ -44,6 +46,10 @@ abstract class AbstractToken extends \WC_Payment_Token {
 		$this->set_prop( 'payer_id', $value );
 	}
 
+	public function set_format( $format ) {
+		$this->format = $format;
+	}
+
 	public function get_email() {
 		return $this->get_prop( 'email' );
 	}
@@ -61,6 +67,9 @@ abstract class AbstractToken extends \WC_Payment_Token {
 	}
 
 	public function get_payment_method_title( $format = '' ) {
+		if ( ! $format && $this->format ) {
+			$format = $this->format;
+		}
 		$format = ! $format ? $this->get_default_format() : $format;
 		$format = $this->get_payment_method_formats()[ $format ]['format'];
 		$data   = [];
@@ -77,4 +86,5 @@ abstract class AbstractToken extends \WC_Payment_Token {
 	 * @return mixed
 	 */
 	public abstract function initialize_from_payer( $payer );
+
 }

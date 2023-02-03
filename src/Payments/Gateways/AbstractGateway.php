@@ -260,7 +260,10 @@ abstract class AbstractGateway extends \WC_Payment_Gateway {
 	 * @return AbstractToken
 	 */
 	public function get_payment_method_token_instance() {
-		return new $this->token_class();
+		$token = new $this->token_class();
+		$token->set_format( $this->get_option( 'payment_format' ) );
+
+		return $token;
 	}
 
 	public function get_product_form_fields( $fields ) {
