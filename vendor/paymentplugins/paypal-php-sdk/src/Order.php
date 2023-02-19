@@ -24,6 +24,8 @@ class Order extends AbstractObject {
 
 	const AUTHORIZE = 'AUTHORIZE';
 
+	const COMPLETED = 'COMPLETED';
+
 	/**
 	 * @return \PaymentPlugins\PayPalSDK\OrderApplicationContext
 	 */
@@ -184,5 +186,8 @@ class Order extends AbstractObject {
 		return $this;
 	}
 
+	public function isComplete() {
+		return $this->status === self::COMPLETED;
+	}
 
 }

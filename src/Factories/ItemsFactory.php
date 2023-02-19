@@ -80,18 +80,41 @@ class ItemsFactory extends AbstractFactory {
 	 * @return Item
 	 */
 	public function get_cart_item( $total, $name, $qty, $cart_item ) {
-		return apply_filters( 'wc_ppcp_get_cart_item',
-			( new Item() )->setName( substr( $name, 0, 127 ) )
-			              ->setQuantity( $qty )
-			              ->setUnitAmount( ( new Money() )->setCurrencyCode( $this->currency )
-			                                              ->setValue( (string) $this->round( $total ) ) ), $cart_item );
+		$item = ( new Item() )->setName( substr( $name, 0, 127 ) )
+		                      ->setQuantity( $qty )
+		                      ->setUnitAmount( ( new Money() )->setCurrencyCode( $this->currency )
+		                                                      ->setValue( (string) $this->round( $total ) ) );
+		/**
+		 * @var \WC_Product $product
+		 */
+		$product = $cart_item['data'];
+		$sku     = method_exists( $product, 'get_sku' ) ? $product->get_sku() : null;
+		if ( ! $sku ) {
+			$sku = $product->get_id();
+		}
+		$item->setSku( $sku );
+
+		return apply_filters( 'wc_ppcp_get_cart_item', $item, $cart_item );
 	}
 
-	public function get_order_item( $item ) {
-		return ( new Item() )->setName( substr( $item->get_name(), 0, 127 ) )
-		                     ->setQuantity( $item->get_quantity() )
-		                     ->setUnitAmount( ( new Money() )->setCurrencyCode( $this->currency )
-		                                                     ->setValue( $this->round( $item->get_subtotal() / $item->get_quantity() ) ) );
+	/**
+	 * @param \WC_Order_Item_Product $order_item
+	 *
+	 * @return \PaymentPlugins\PayPalSDK\Item
+	 */
+	public function get_order_item( $order_item ) {
+		$item    = ( new Item() )->setName( substr( $order_item->get_name(), 0, 127 ) )
+		                         ->setQuantity( $order_item->get_quantity() )
+		                         ->setUnitAmount( ( new Money() )->setCurrencyCode( $this->currency )
+		                                                         ->setValue( $this->round( $order_item->get_subtotal() / $order_item->get_quantity() ) ) );
+		$product = $order_item->get_product();
+		$sku     = $product ? $product->get_sku() : null;
+		if ( ! $sku ) {
+			$sku = $order_item->get_product_id();
+		}
+		$item->setSku( $sku );
+
+		return $item;
 	}
 
 	protected function get_order_fees() {

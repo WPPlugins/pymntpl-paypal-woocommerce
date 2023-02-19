@@ -155,15 +155,6 @@ class CheckoutGateway extends BaseGateway {
         return $button;
     }
 
-    getPayPalSDKArgs() {
-        let data = {
-            ...super.getPayPalSDKArgs(), ...{
-                'commit': 'true',
-            }
-        };
-        return data;
-    }
-
     getButtonPlacement() {
         return this.settings?.buttonPlacement || 'place_order';
     }

@@ -61,7 +61,7 @@ class OrderStatusController {
 		if ( $payment_method && $payment_method instanceof AbstractGateway ) {
 			if ( ! $payment_method->payment_handler->is_processing( 'void' ) ) {
 				$payment_method->payment_handler->set_processing( 'void' );
-				$payment_method->payment_handler->process_void( $order );
+				$payment_method->payment_handler->process_order_cancellation( $order );
 			}
 		}
 	}

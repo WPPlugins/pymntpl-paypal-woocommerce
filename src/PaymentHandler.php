@@ -65,20 +65,22 @@ class PaymentHandler {
 			if ( is_wp_error( $paypal_order ) ) {
 				throw new \Exception( $paypal_order->get_error_message() );
 			}
-			if ( ! $this->use_billing_agreement ) {
-				// update the order, so it has the most recent order data.
-				$response = $this->client->orders->update( $paypal_order->id, $this->get_update_order_params( $order, $paypal_order ) );
-				if ( is_wp_error( $response ) ) {
-					throw new \Exception( $response->get_error_message() );
+			if ( ! $paypal_order->isComplete() ) {
+				if ( ! $this->use_billing_agreement ) {
+					// update the order, so it has the most recent order data.
+					$response = $this->client->orders->update( $paypal_order->id, $this->get_update_order_params( $order, $paypal_order ) );
+					if ( is_wp_error( $response ) ) {
+						throw new \Exception( $response->get_error_message() );
+					}
+				}
+				if ( Order::CAPTURE == $paypal_order->intent ) {
+					OrderLock::set_order_lock( $order );
+					$paypal_order = $this->client->orders->capture( $paypal_order->id, $this->get_payment_source( $order ) );
+				} else {
+					$paypal_order = $this->client->orders->authorize( $paypal_order->id, $this->get_payment_source( $order ) );
 				}
 			}
-			if ( Order::CAPTURE == $paypal_order->intent ) {
-				OrderLock::set_order_lock( $order );
-				$response = $this->client->orders->capture( $paypal_order->id, $this->get_payment_source( $order ) );
-			} else {
-				$response = $this->client->orders->authorize( $paypal_order->id, $this->get_payment_source( $order ) );
-			}
-			$result = new PaymentResult( $response, $order, $this->payment_method );
+			$result = new PaymentResult( $paypal_order, $order, $this->payment_method );
 
 			if ( $result->success() ) {
 				$this->payment_complete( $order, $result );
@@ -313,7 +315,7 @@ class PaymentHandler {
 				}
 				if ( ! $order->has_status( 'cancelled' ) ) {
 					$this->set_processing( 'void' );
-					$order->update_status( 'cancelled', __( 'Order cancelled via a void.', 'pymntpl-paypal-woocommerce' ) );
+					$order->update_status( 'cancelled', sprintf( __( 'PayPal authorization cancelled. Authorization ID: %s', 'pymntpl-paypal-woocommerce' ), $authorization_id ) );
 				}
 			}
 		} catch ( \Exception $e ) {
@@ -323,6 +325,33 @@ class PaymentHandler {
 		}
 
 		return true;
+	}
+
+	/**
+	 * @param \WC_Order $order
+	 *
+	 * @since 1.0.22
+	 * @return void
+	 * @throws \Exception
+	 */
+	public function process_order_cancellation( \WC_Order $order ) {
+		$txn_id      = $order->get_transaction_id();
+		$refund_args = [
+			'amount'         => NumberUtil::round_incl_currency( $order->get_total(), $order->get_currency() ),
+			'order_id'       => $order->get_id(),
+			'reason'         => __( 'Order cancellation', 'pymntpl-paypal-woocommerce' ),
+			'refund_payment' => false
+		];
+		if ( ! $txn_id ) {
+			$result = $this->process_void( $order );
+			if ( ! is_wp_error( $result ) ) {
+				wc_create_refund( $refund_args );
+				$order->add_order_note( sprintf( __( 'PayPal authorization cancelled. Authorization ID: %s', 'pymntpl-paypal-woocommerce' ), $order->get_meta( Constants::AUTHORIZATION_ID ) ) );
+			}
+		} else {
+			$refund_args['refund_payment'] = true;
+			wc_create_refund( $refund_args );
+		}
 	}
 
 	public function set_processing( $status ) {

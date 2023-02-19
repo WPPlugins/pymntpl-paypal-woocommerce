@@ -4,7 +4,7 @@ Tags: paypal, paylater, venmo, credit cards
 Requires at least: 4.7
 Tested up to: 6.1
 Requires PHP: 7.1
-Stable tag: 1.0.21
+Stable tag: 1.0.22
 Copyright: Payment Plugins
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
@@ -20,7 +20,7 @@ merchants can tweak the plugin to suit their business needs.
 - WooCommerce Blocks
 - WooFunnels AeroCheckout and Upsell
 - Integrates with [Payment Plugins for Stripe WooCommerce](https://wordpress.org/plugins/woo-stripe-payment/)
-- [CheckoutWC](https://www.checkoutwc.com/)
+- [CheckoutWC](https://www.checkoutwc.com/payment-plugins-paypal-woocommerce/)
 
 = Payment Plugins is an official PayPal Partner =
 
@@ -45,6 +45,9 @@ Our documentation has a step-by-step guide on how to connect the plugin to your 
 Payment Plugins is the team behind several of the highest reviewed and installed Payment integrations for WooCommerce.
 
 == Changelog ==
+= 1.0.22 - 2/17/23 =
+* Fixed - If refund on cancel option enabled, perform the refund for captured payments and a void for authorized payments
+* Added - Include product SKU in line items so they appear on shipping label
 = 1.0.21 - 2/3/23 =
 * Fixed - Payment method format always using the default option
 * Fixed - Don't render Pay Later html container on shop page if disabled
