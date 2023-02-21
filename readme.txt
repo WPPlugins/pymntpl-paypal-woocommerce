@@ -4,7 +4,7 @@ Tags: paypal, paylater, venmo, credit cards
 Requires at least: 4.7
 Tested up to: 6.1
 Requires PHP: 7.1
-Stable tag: 1.0.22
+Stable tag: 1.0.23
 Copyright: Payment Plugins
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
@@ -45,7 +45,12 @@ Our documentation has a step-by-step guide on how to connect the plugin to your 
 Payment Plugins is the team behind several of the highest reviewed and installed Payment integrations for WooCommerce.
 
 == Changelog ==
-= 1.0.22 - 2/17/23 =
+= 1.0.23 - 2/20/23 =
+* Added - Limit SKU number to 127 characters
+* Added - Product descriptions to PayPal line items
+* Fixed - Error triggered when fee added to PayPal line items
+* Updated - Removed GuzzleHttp dependency. Lots of 3rd party plugins have Guzzle as a dependency and it's usually outdated so removed Guzzle to prevent any version conflicts
+= 1.0.22 - 2/18/23 =
 * Fixed - If refund on cancel option enabled, perform the refund for captured payments and a void for authorized payments
 * Added - Include product SKU in line items so they appear on shipping label
 = 1.0.21 - 2/3/23 =

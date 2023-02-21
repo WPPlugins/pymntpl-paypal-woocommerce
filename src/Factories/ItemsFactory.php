@@ -79,20 +79,16 @@ class ItemsFactory extends AbstractFactory {
 	 *
 	 * @return Item
 	 */
-	public function get_cart_item( $total, $name, $qty, $cart_item ) {
-		$item = ( new Item() )->setName( substr( $name, 0, 127 ) )
-		                      ->setQuantity( $qty )
-		                      ->setUnitAmount( ( new Money() )->setCurrencyCode( $this->currency )
-		                                                      ->setValue( (string) $this->round( $total ) ) );
-		/**
-		 * @var \WC_Product $product
-		 */
-		$product = $cart_item['data'];
-		$sku     = method_exists( $product, 'get_sku' ) ? $product->get_sku() : null;
-		if ( ! $sku ) {
-			$sku = $product->get_id();
+	public function get_cart_item( $total, $name, $qty, $cart_item = null ) {
+		$product = $cart_item ? $cart_item['data'] : null;
+		$item    = ( new Item() )->setName( substr( $name, 0, 127 ) )
+		                         ->setQuantity( $qty )
+		                         ->setUnitAmount( ( new Money() )->setCurrencyCode( $this->currency )
+		                                                         ->setValue( (string) $this->round( $total ) ) );
+		if ( $product ) {
+			$item->setSku( $this->get_product_sku( $product ) );
+			$item->setDescription( substr( $product->get_description(), 0, 127 ) );
 		}
-		$item->setSku( $sku );
 
 		return apply_filters( 'wc_ppcp_get_cart_item', $item, $cart_item );
 	}
@@ -103,18 +99,15 @@ class ItemsFactory extends AbstractFactory {
 	 * @return \PaymentPlugins\PayPalSDK\Item
 	 */
 	public function get_order_item( $order_item ) {
+		$product = $order_item->get_product();
 		$item    = ( new Item() )->setName( substr( $order_item->get_name(), 0, 127 ) )
 		                         ->setQuantity( $order_item->get_quantity() )
+		                         ->setSku( $this->get_product_sku( $product, $order_item ) )
+		                         ->setDescription( substr( $product->get_description(), 0, 127 ) )
 		                         ->setUnitAmount( ( new Money() )->setCurrencyCode( $this->currency )
 		                                                         ->setValue( $this->round( $order_item->get_subtotal() / $order_item->get_quantity() ) ) );
-		$product = $order_item->get_product();
-		$sku     = $product ? $product->get_sku() : null;
-		if ( ! $sku ) {
-			$sku = $order_item->get_product_id();
-		}
-		$item->setSku( $sku );
 
-		return $item;
+		return apply_filters( 'wc_ppcp_get_order_item', $item, $order_item );
 	}
 
 	protected function get_order_fees() {
@@ -122,6 +115,29 @@ class ItemsFactory extends AbstractFactory {
 			->setName( __( 'Fees', 'pymntpl-paypal-woocommerce' ) )
 			->setUnitAmount( ( new Money() )->setCurrencyCode( $this->currency )->setValue( $this->round( $this->get_order_total_fees() ) ) )
 			->setQuantity( 1 );
+	}
+
+	/**
+	 * @param \WC_Product $product
+	 * @param             $other
+	 *
+	 * @return int|string
+	 */
+	private function get_product_sku( $product, $other = null ) {
+		$sku = substr( $product->get_sku(), 0, 127 );
+		if ( ! $sku ) {
+			if ( $other && $other instanceof \WC_Order_Item_Product ) {
+				if ( $other->get_variation_id() ) {
+					$sku = $other->get_variation_id();
+				} else {
+					$sku = $other->get_product_id();
+				}
+			} else {
+				$sku = $product->get_id();
+			}
+		}
+
+		return $sku;
 	}
 
 }

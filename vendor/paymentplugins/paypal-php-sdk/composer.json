@@ -6,10 +6,10 @@
       "PaymentPlugins\\PayPalSDK\\": "src/"
     }
   },
-  "require": {
-    "guzzlehttp/guzzle": "^7.0"
-  },
   "require-dev": {
     "phpunit/phpunit": "^8.5.5 || ^9.3.5"
+  },
+  "config": {
+    "platform-check": false
   }
 }

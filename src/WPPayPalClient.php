@@ -5,10 +5,12 @@ namespace PaymentPlugins\WooCommerce\PPCP;
 
 
 use PaymentPlugins\PayPalSDK\Exception\ApiException;
+use PaymentPlugins\PayPalSDK\Exception\BadRequestException;
 use PaymentPlugins\WooCommerce\PPCP\Admin\Settings\APISettings;
 
 /**
  * Class WPPayPalClient
+ *
  * @package PaymentPlugins\WooCommerce\PPCP
  *
  * @property ConnectService $connect
@@ -42,7 +44,7 @@ class WPPayPalClient extends \PaymentPlugins\PayPalSDK\PayPalClient {
 		$this->connect_service = new ConnectService( $this );
 		$this->registerExpiredTokenHandler( [ $this, 'refreshAccessToken' ] );
 		$this->environment = $this->api_settings->get_option( 'environment' );
-		parent::__construct( $this->getConfiguration() );
+		parent::__construct( $this->getConfiguration(), new Http() );
 	}
 
 	public function __get( $name ) {
@@ -138,7 +140,6 @@ class WPPayPalClient extends \PaymentPlugins\PayPalSDK\PayPalClient {
 	}
 
 	public function getConnectUrl() {
-		//return 'http://localhost:8088';
 		return 'https://paypalconnect.paymentplugins.com';
 	}
 
@@ -157,4 +158,16 @@ class WPPayPalClient extends \PaymentPlugins\PayPalSDK\PayPalClient {
 	public function getAPISettings() {
 		return $this->api_settings;
 	}
+
+	public function handleRequestResponse( $response ) {
+		if ( \is_wp_error( $response ) ) {
+			throw new BadRequestException( 400, [ 'message' => $response->get_error_message() ] );
+		} else {
+			$status = \wp_remote_retrieve_response_code( $response );
+			$body   = \wp_remote_retrieve_body( $response );
+		}
+
+		return [ $status, $body ];
+	}
+
 }
