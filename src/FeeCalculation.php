@@ -90,9 +90,11 @@ class FeeCalculation {
 	 * @return void
 	 */
 	public function calculate_from_receivable_breakdown( $breakdown ) {
-		$this->add_fee( (float) $breakdown->paypal_fee->value );
-		$this->add_net( (float) $breakdown->net_amount->value );
-		$this->populate_order();
+		if ( $breakdown ) {
+			$this->add_fee( (float) $breakdown->paypal_fee->value );
+			$this->add_net( (float) $breakdown->net_amount->value );
+			$this->populate_order();
+		}
 	}
 
 }

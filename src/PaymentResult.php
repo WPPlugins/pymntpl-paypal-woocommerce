@@ -82,6 +82,14 @@ class PaymentResult {
 		return $this->error_message;
 	}
 
+	/**
+	 * @since 1.0.24
+	 * @return \PaymentPlugins\PayPalSDK\Order
+	 */
+	public function get_paypal_order() {
+		return $this->paypal_order;
+	}
+
 	public function set_error_message( $message ) {
 		$this->error_message = $message;
 	}

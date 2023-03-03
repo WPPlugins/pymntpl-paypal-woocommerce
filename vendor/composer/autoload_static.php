@@ -4,7 +4,7 @@
 
 namespace Composer\Autoload;
 
-class ComposerStaticInitc846b05b85e597ed355a033c396289e2
+class ComposerStaticInit85bec167b0b141a925f39e52734dea83
 {
     public static $prefixLengthsPsr4 = array (
         'P' => 
@@ -113,6 +113,7 @@ class ComposerStaticInitc846b05b85e597ed355a033c396289e2
         'PaymentPlugins\\PayPalSDK\\Service\\PaymentCaptureService' => __DIR__ . '/..' . '/paymentplugins/paypal-php-sdk/src/Service/PaymentCaptureService.php',
         'PaymentPlugins\\PayPalSDK\\Service\\PaymentService' => __DIR__ . '/..' . '/paymentplugins/paypal-php-sdk/src/Service/PaymentService.php',
         'PaymentPlugins\\PayPalSDK\\Service\\PaymentTokenService' => __DIR__ . '/..' . '/paymentplugins/paypal-php-sdk/src/Service/PaymentTokenService.php',
+        'PaymentPlugins\\PayPalSDK\\Service\\TrackingService' => __DIR__ . '/..' . '/paymentplugins/paypal-php-sdk/src/Service/TrackingService.php',
         'PaymentPlugins\\PayPalSDK\\Service\\WebhookService' => __DIR__ . '/..' . '/paymentplugins/paypal-php-sdk/src/Service/WebhookService.php',
         'PaymentPlugins\\PayPalSDK\\Shipping' => __DIR__ . '/..' . '/paymentplugins/paypal-php-sdk/src/Shipping.php',
         'PaymentPlugins\\PayPalSDK\\ShippingOption' => __DIR__ . '/..' . '/paymentplugins/paypal-php-sdk/src/ShippingOption.php',
@@ -120,6 +121,7 @@ class ComposerStaticInitc846b05b85e597ed355a033c396289e2
         'PaymentPlugins\\PayPalSDK\\Token' => __DIR__ . '/..' . '/paymentplugins/paypal-php-sdk/src/Token.php',
         'PaymentPlugins\\PayPalSDK\\Utils' => __DIR__ . '/..' . '/paymentplugins/paypal-php-sdk/src/Utils.php',
         'PaymentPlugins\\PayPalSDK\\V1\\Address' => __DIR__ . '/..' . '/paymentplugins/paypal-php-sdk/src/V1/Address.php',
+        'PaymentPlugins\\PayPalSDK\\V1\\Tracker' => __DIR__ . '/..' . '/paymentplugins/paypal-php-sdk/src/V1/Tracker.php',
         'PaymentPlugins\\PayPalSDK\\Webhook' => __DIR__ . '/..' . '/paymentplugins/paypal-php-sdk/src/Webhook.php',
         'PaymentPlugins\\PayPalSDK\\WebhookEvent' => __DIR__ . '/..' . '/paymentplugins/paypal-php-sdk/src/WebhookEvent.php',
         'PaymentPlugins\\PayPalSDK\\WebhookEventType' => __DIR__ . '/..' . '/paymentplugins/paypal-php-sdk/src/WebhookEventType.php',
@@ -129,9 +131,9 @@ class ComposerStaticInitc846b05b85e597ed355a033c396289e2
     public static function getInitializer(ClassLoader $loader)
     {
         return \Closure::bind(function () use ($loader) {
-            $loader->prefixLengthsPsr4 = ComposerStaticInitc846b05b85e597ed355a033c396289e2::$prefixLengthsPsr4;
-            $loader->prefixDirsPsr4 = ComposerStaticInitc846b05b85e597ed355a033c396289e2::$prefixDirsPsr4;
-            $loader->classMap = ComposerStaticInitc846b05b85e597ed355a033c396289e2::$classMap;
+            $loader->prefixLengthsPsr4 = ComposerStaticInit85bec167b0b141a925f39e52734dea83::$prefixLengthsPsr4;
+            $loader->prefixDirsPsr4 = ComposerStaticInit85bec167b0b141a925f39e52734dea83::$prefixDirsPsr4;
+            $loader->classMap = ComposerStaticInit85bec167b0b141a925f39e52734dea83::$classMap;
 
         }, null, ClassLoader::class);
     }

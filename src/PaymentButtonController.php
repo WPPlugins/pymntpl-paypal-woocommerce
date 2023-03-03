@@ -65,29 +65,33 @@ class PaymentButtonController {
 	}
 
 	public function render_cart_buttons() {
-		$payment_methods = $this->payment_gateways->filter_by_available( $this->payment_gateways->get_cart_payment_gateways() );
-		if ( is_ajax() ) {
-			$data = apply_filters( 'wc_ppcp_cart_data', Utils::get_cart_data( WC()->cart ) );
-			$this->assets_data->print_data( 'wcPPCPCartData', $data );
-		}
-		if ( $this->render_cart_buttons && count( $payment_methods ) > 0 ) {
-			$this->template_loader->load_template( 'cart/payment-methods.php', [
-				'payment_methods'   => $payment_methods,
-				'below_add_to_cart' => $this->cart_location === 'below'
-			] );
+		if ( $this->payment_gateways->get_api_settings()->is_connected() ) {
+			$payment_methods = $this->payment_gateways->filter_by_available( $this->payment_gateways->get_cart_payment_gateways() );
+			if ( is_ajax() ) {
+				$data = apply_filters( 'wc_ppcp_cart_data', Utils::get_cart_data( WC()->cart ) );
+				$this->assets_data->print_data( 'wcPPCPCartData', $data );
+			}
+			if ( $this->render_cart_buttons && count( $payment_methods ) > 0 ) {
+				$this->template_loader->load_template( 'cart/payment-methods.php', [
+					'payment_methods'   => $payment_methods,
+					'below_add_to_cart' => $this->cart_location === 'below'
+				] );
+			}
 		}
 	}
 
 	public function render_product_buttons() {
-		global $product;
-		$payment_methods = $this->payment_gateways->filter_by_available( $this->payment_gateways->get_product_payment_gateways() );
-		if ( $product ) {
-			$this->assets_data->add( 'product', Utils::get_product_data( $product ) );
-		}
-		if ( $this->render_product_buttons && count( $payment_methods ) > 0 ) {
-			$this->template_loader->load_template( 'product/payment-methods.php', [
-				'payment_methods' => $payment_methods
-			] );
+		if ( $this->payment_gateways->get_api_settings()->is_connected() ) {
+			global $product;
+			$payment_methods = $this->payment_gateways->filter_by_available( $this->payment_gateways->get_product_payment_gateways() );
+			if ( $product ) {
+				$this->assets_data->add( 'product', Utils::get_product_data( $product ) );
+			}
+			if ( $this->render_product_buttons && count( $payment_methods ) > 0 ) {
+				$this->template_loader->load_template( 'product/payment-methods.php', [
+					'payment_methods' => $payment_methods
+				] );
+			}
 		}
 	}
 

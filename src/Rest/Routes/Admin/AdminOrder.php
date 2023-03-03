@@ -4,6 +4,8 @@
 namespace PaymentPlugins\WooCommerce\PPCP\Rest\Routes\Admin;
 
 
+use PaymentPlugins\PayPalSDK\Authorization;
+use PaymentPlugins\PayPalSDK\V1\Tracker;
 use PaymentPlugins\WooCommerce\PPCP\Constants;
 use PaymentPlugins\WooCommerce\PPCP\Payments\Gateways\AbstractGateway;
 use PaymentPlugins\WooCommerce\PPCP\WPPayPalClient;
@@ -51,7 +53,7 @@ class AdminOrder extends \PaymentPlugins\WooCommerce\PPCP\Rest\Routes\Admin\Abst
 	public function handle_get_request( \WP_REST_Request $request ) {
 		$order          = wc_get_order( absint( $request['order_id'] ) );
 		$transaction_id = $order->get_transaction_id();
-		$data           = [];
+		$data           = [ 'can_capture' => false ];
 		//fetch the order
 		if ( empty( $transaction_id ) ) {
 			$authorization_id = $order->get_meta( Constants::AUTHORIZATION_ID );
@@ -62,13 +64,26 @@ class AdminOrder extends \PaymentPlugins\WooCommerce\PPCP\Rest\Routes\Admin\Abst
 					throw new \Exception( $authorization->get_error_message(), 200 );
 				}
 				$data['authorization'] = $authorization;
+				$data['can_capture']   = $authorization->status === Authorization::CREATED;
 			}
 		} else {
 			$capture = $this->client->orderMode( $order )->captures->retrieve( $transaction_id );
 			if ( is_wp_error( $capture ) ) {
 				throw new \Exception( $capture->get_error_message(), 200 );
 			}
-			$data['capture'] = $capture;
+			$tracking        = $order->get_meta( Constants::PAYPAL_TRACKING_NUMBER );
+			$data['tracker'] = ( new Tracker() )->setTrackingNumber( $tracking )
+			                                    ->setStatus( Tracker::SHIPPED )
+			                                    ->setTransactionId( $transaction_id )
+			                                    ->setCarrierNameOther( '' );
+			if ( $tracking ) {
+				$tracker = $this->client->tracking->retrieve( $tracking, $transaction_id );
+				if ( ! \is_wp_error( $tracker ) ) {
+					$data['tracker'] = $tracker;
+				}
+			}
+			$data['capture']         = $capture;
+			$data['tracking_number'] = $tracking;
 		}
 
 		$paypal_order = $this->client->orders->retrieve( $order->get_meta( Constants::ORDER_ID ) );
@@ -77,7 +92,8 @@ class AdminOrder extends \PaymentPlugins\WooCommerce\PPCP\Rest\Routes\Admin\Abst
 			throw new \Exception( $paypal_order->get_error_message(), 200 );
 		}
 
-		$data['order'] = $paypal_order;
+		$data['has_shipping'] = ! ! $order->has_shipping_address();
+		$data['order']        = $paypal_order;
 
 		return $data;
 	}

@@ -14,9 +14,10 @@ class Http {
 
 	public function request( $method, $url, $options ) {
 		$args = [
-			'method'  => $method,
-			'headers' => $options['headers'],
-			'timeout' => BaseHttpClient::DEFAULT_TIMEOUT
+			'method'     => $method,
+			'headers'    => $options['headers'],
+			'timeout'    => BaseHttpClient::DEFAULT_TIMEOUT,
+			'user-agent' => ''
 		];
 		if ( $method === 'GET' && isset( $options['query'] ) ) {
 			$url = add_query_arg( $options['query'], $url );

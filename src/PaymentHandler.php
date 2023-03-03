@@ -117,7 +117,7 @@ class PaymentHandler {
 			$order->payment_complete( $result->get_capture_id() );
 		} else {
 			$order->update_meta_data( Constants::AUTHORIZATION_ID, $result->get_authorization_id() );
-			$order->set_status( apply_filters( 'wc_ppcp_authorized_order_status', $this->payment_method->get_option( 'authorize_status', 'on-hold' ), $order, $paypal_order, $this ) );
+			$order->set_status( apply_filters( 'wc_ppcp_authorized_order_status', $this->payment_method->get_option( 'authorize_status', 'on-hold' ), $order, $result->get_paypal_order(), $this ) );
 		}
 		$this->add_payment_complete_message( $order, $result );
 		$this->save_order_meta_data( $order, $result->paypal_order );

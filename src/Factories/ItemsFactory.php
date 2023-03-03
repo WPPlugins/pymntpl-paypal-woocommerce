@@ -87,7 +87,7 @@ class ItemsFactory extends AbstractFactory {
 		                                                         ->setValue( (string) $this->round( $total ) ) );
 		if ( $product ) {
 			$item->setSku( $this->get_product_sku( $product ) );
-			$item->setDescription( substr( $product->get_description(), 0, 127 ) );
+			$item->setDescription( $this->get_product_description( $product ) );
 		}
 
 		return apply_filters( 'wc_ppcp_get_cart_item', $item, $cart_item );
@@ -103,7 +103,7 @@ class ItemsFactory extends AbstractFactory {
 		$item    = ( new Item() )->setName( substr( $order_item->get_name(), 0, 127 ) )
 		                         ->setQuantity( $order_item->get_quantity() )
 		                         ->setSku( $this->get_product_sku( $product, $order_item ) )
-		                         ->setDescription( substr( $product->get_description(), 0, 127 ) )
+		                         ->setDescription( $this->get_product_description( $product, $order_item ) )
 		                         ->setUnitAmount( ( new Money() )->setCurrencyCode( $this->currency )
 		                                                         ->setValue( $this->round( $order_item->get_subtotal() / $order_item->get_quantity() ) ) );
 
@@ -138,6 +138,33 @@ class ItemsFactory extends AbstractFactory {
 		}
 
 		return $sku;
+	}
+
+	/**
+	 * @param \WC_Product $product
+	 * @param             $other
+	 *
+	 * @return void
+	 */
+	private function get_product_description( $product, $other = null ) {
+		$description = '';
+		if ( $product ) {
+			if ( $product->get_type() === 'variation' ) {
+				$description = sprintf( __( 'Product ID: %1$s. Variation ID: %2$s', 'pymntpl-paypal-woocommerce' ), $product->get_parent_id(), $product->get_id() );
+			} else {
+				$description = sprintf( __( 'Product ID: %1$s', 'pymntpl-paypal-woocommerce' ), $product->get_id() );
+			}
+		} else {
+			if ( $other && $other instanceof \WC_Order_Item_Product ) {
+				if ( $other->get_variation_id() ) {
+					$description = sprintf( __( 'Product ID: %1$s. Variation ID: %2$s', 'pymntpl-paypal-woocommerce' ), $other->get_product_id(), $other->get_variation_id() );
+				} else {
+					$description = sprintf( __( 'Product ID: %1$s', 'pymntpl-paypal-woocommerce' ), $other->get_product_id() );
+				}
+			}
+		}
+
+		return substr( $description, 0, 127 );
 	}
 
 }

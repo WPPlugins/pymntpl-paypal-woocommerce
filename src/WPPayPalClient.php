@@ -60,13 +60,13 @@ class WPPayPalClient extends \PaymentPlugins\PayPalSDK\PayPalClient {
 		try {
 			return parent::request( $method, $path, $responseClass, $params, $options );
 		} catch ( ApiException $e ) {
-			$log_data = [
-				'url'     => $this->getRequestUrl( $path ),
-				'method'  => $method,
-				'request' => print_r( $params, true ),
-				'error'   => $e->getData()
-			];
-			$this->logger->error( sprintf( 'API error: %s', print_r( $log_data, true ) ) );
+			$this->logger->error( sprintf( 'API error: %s', print_r( [
+				'url'         => $this->getRequestUrl( $path ),
+				'method'      => $method,
+				'http_status' => $e->getCode(),
+				'request'     => print_r( $params, true ),
+				'error'       => $e->getData()
+			], true ) ) );
 
 			// return WP_Error object
 			return new \WP_Error( $e->getCode(), $e->getMessage(), [

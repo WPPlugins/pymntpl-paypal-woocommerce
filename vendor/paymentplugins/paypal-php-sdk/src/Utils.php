@@ -4,6 +4,7 @@
 namespace PaymentPlugins\PayPalSDK;
 
 use PaymentPlugins\PayPalSDK\V1\Address;
+use PaymentPlugins\PayPalSDK\V1\Tracker;
 
 class Utils {
 
@@ -45,7 +46,8 @@ class Utils {
 			'gross_amount'                => Money::class,
 			'paypal_fee'                  => Money::class,
 			'net_amount'                  => Money::class,
-			'receivable_amount'           => Money::class
+			'receivable_amount'           => Money::class,
+			'tracker_identifiers'         => Tracker::class
 		);
 
 	public static function isList( $value ) {

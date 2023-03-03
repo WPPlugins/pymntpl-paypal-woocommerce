@@ -48,6 +48,7 @@ class OrderStatusController {
 			if ( ! $payment_method->payment_handler->is_processing( [ 'capture', 'payment' ] ) ) {
 				$payment_method->payment_handler->set_processing( 'capture' );
 				$payment_method->payment_handler->process_capture( $order );
+				$payment_method->payment_handler->remove_processing();
 			}
 		}
 	}

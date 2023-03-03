@@ -14,6 +14,7 @@ use PaymentPlugins\WooCommerce\PPCP\Factories\CoreFactories;
 use PaymentPlugins\WooCommerce\PPCP\Logger;
 use PaymentPlugins\WooCommerce\PPCP\Rest\Routes\AbstractRoute;
 use PaymentPlugins\WooCommerce\PPCP\Rest\Routes\Admin\AdminOrder;
+use PaymentPlugins\WooCommerce\PPCP\Rest\Routes\Admin\AdminOrderTracking;
 use PaymentPlugins\WooCommerce\PPCP\Rest\Routes\Admin\AdminWebhookCreate;
 use PaymentPlugins\WooCommerce\PPCP\Rest\Routes\BillingAgreementRoute;
 use PaymentPlugins\WooCommerce\PPCP\Rest\Routes\BillingAgreementToken;
@@ -75,6 +76,7 @@ class RestController {
 				$this->container->get( Logger::class )
 			),
 			'admin/order'             => new AdminOrder( $this->container->get( PayPalClient::class ) ),
+			'admin/tracking'          => new AdminOrderTracking( $this->container->get( PayPalClient::class ) ),
 			'admin/webhook'           => new AdminWebhookCreate(
 				$this->container->get( PayPalClient::class ),
 				$this->container->get( APISettings::class )

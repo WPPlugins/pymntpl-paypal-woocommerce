@@ -2,14 +2,14 @@
 # This file is distributed under the same license as the Payment Plugins for PayPal WooCommerce plugin.
 msgid ""
 msgstr ""
-"Project-Id-Version: Payment Plugins for PayPal WooCommerce 1.0.23\n"
+"Project-Id-Version: Payment Plugins for PayPal WooCommerce 1.0.24\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/pymntpl-paypal-woocommerce\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2023-02-21T00:42:07+00:00\n"
+"POT-Creation-Date: 2023-03-03T08:45:05+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.6.0\n"
 "X-Domain: pymntpl-paypal-woocommerce\n"
@@ -52,33 +52,84 @@ msgstr ""
 msgid "PayPal by Payment Plugins"
 msgstr ""
 
-#: src/Admin/MetaBoxes/Order.php:47
+#: src/Admin/MetaBoxes/Order.php:49
 msgid "PayPal Actions"
 msgstr ""
 
-#: src/Admin/MetaBoxes/Order.php:53
+#: src/Admin/MetaBoxes/Order.php:55
 msgid "PayPal Order"
 msgstr ""
 
 #: src/Admin/MetaBoxes/Order.php:64
+msgid "Transaction Actions"
+msgstr ""
+
+#: src/Admin/MetaBoxes/Order.php:68
+msgid "Shipping Actions"
+msgstr ""
+
+#: src/Admin/MetaBoxes/Order.php:78
+msgid "Capture Amount"
+msgstr ""
+
+#: src/Admin/MetaBoxes/Order.php:83
+msgid "There are no transaction actions available."
+msgstr ""
+
+#: src/Admin/MetaBoxes/Order.php:90
+#: src/Rest/Routes/Admin/AdminOrderTracking.php:60
+msgid "Tracking cannot be added until the payment is captured."
+msgstr ""
+
+#: src/Admin/MetaBoxes/Order.php:93
+msgid "In this section, you can add tracking info to the PayPal transaction."
+msgstr ""
+
+#: src/Admin/MetaBoxes/Order.php:96
+msgid "Tracking #"
+msgstr ""
+
+#: src/Admin/MetaBoxes/Order.php:108
+msgid "Shipping Status"
+msgstr ""
+
+#: src/Admin/MetaBoxes/Order.php:116
+msgid "Carrier"
+msgstr ""
+
+#: src/Admin/MetaBoxes/Order.php:125
+msgid "Carrier Name"
+msgstr ""
+
+#: src/Admin/MetaBoxes/Order.php:129
+msgid "Notify Buyer"
+msgstr ""
+
+#: src/Admin/MetaBoxes/Order.php:142
+#: src/Admin/MetaBoxes/Order.php:143
+#: src/Admin/MetaBoxes/Order.php:147
+msgid "Processing..."
+msgstr ""
+
+#: src/Admin/MetaBoxes/Order.php:142
 #: src/Payments/Gateways/PayPalGateway.php:71
 #: src/Payments/Gateways/PayPalGateway.php:476
 msgid "Capture"
 msgstr ""
 
-#: src/Admin/MetaBoxes/Order.php:65
+#: src/Admin/MetaBoxes/Order.php:143
 msgid "Void"
 msgstr ""
 
-#: src/Admin/MetaBoxes/Order.php:67
-msgid "There are no available actions."
+#: src/Admin/MetaBoxes/Order.php:148
+msgid "Submit"
 msgstr ""
 
-#: src/Admin/MetaBoxes/Order.php:95
+#: src/Admin/MetaBoxes/Order.php:171
 msgid "PayPal Fee"
 msgstr ""
 
-#: src/Admin/MetaBoxes/Order.php:100
+#: src/Admin/MetaBoxes/Order.php:176
 msgid "Net payout"
 msgstr ""
 
@@ -760,6 +811,16 @@ msgstr ""
 msgid "Fees"
 msgstr ""
 
+#: src/Factories/ItemsFactory.php:153
+#: src/Factories/ItemsFactory.php:160
+msgid "Product ID: %1$s. Variation ID: %2$s"
+msgstr ""
+
+#: src/Factories/ItemsFactory.php:155
+#: src/Factories/ItemsFactory.php:162
+msgid "Product ID: %1$s"
+msgstr ""
+
 #: src/Factories/PurchaseUnitFactory.php:57
 msgid "Order %1$s from %2$s"
 msgstr ""
@@ -1164,6 +1225,18 @@ msgstr ""
 msgid "You do not have permission to access this resource."
 msgstr ""
 
+#: src/Rest/Routes/Admin/AdminOrderTracking.php:33
+msgid "Tracking number is a required field."
+msgstr ""
+
+#: src/Rest/Routes/Admin/AdminOrderTracking.php:87
+msgid "The tracking information has been updated."
+msgstr ""
+
+#: src/Rest/Routes/Admin/AdminOrderTracking.php:97
+msgid "Carrier name is required when the selected carrier is \"Other\"."
+msgstr ""
+
 #: src/Rest/Routes/Admin/AdminWebhookCreate.php:45
 msgid "You must connect %s before your webhook can be created."
 msgstr ""
@@ -1226,6 +1299,178 @@ msgstr ""
 
 #: src/Traits/Settings.php:197
 msgid "Click to copy"
+msgstr ""
+
+#: src/Utilities/ShippingUtil.php:11
+msgid "Aramex"
+msgstr ""
+
+#: src/Utilities/ShippingUtil.php:12
+msgid "B2C Europe"
+msgstr ""
+
+#: src/Utilities/ShippingUtil.php:13
+msgid "CJ Logistics"
+msgstr ""
+
+#: src/Utilities/ShippingUtil.php:14
+msgid "Correos Express"
+msgstr ""
+
+#: src/Utilities/ShippingUtil.php:15
+msgid "DHL Active Tracing"
+msgstr ""
+
+#: src/Utilities/ShippingUtil.php:16
+msgid "DHL Benelux"
+msgstr ""
+
+#: src/Utilities/ShippingUtil.php:17
+msgid "DHL ecCommerce US"
+msgstr ""
+
+#: src/Utilities/ShippingUtil.php:18
+msgid "DHL eCommerce Asia"
+msgstr ""
+
+#: src/Utilities/ShippingUtil.php:19
+msgid "DHL Express"
+msgstr ""
+
+#: src/Utilities/ShippingUtil.php:20
+msgid "DHL Global eCommerce"
+msgstr ""
+
+#: src/Utilities/ShippingUtil.php:21
+msgid "DHL Packet"
+msgstr ""
+
+#: src/Utilities/ShippingUtil.php:22
+msgid "DPD Global"
+msgstr ""
+
+#: src/Utilities/ShippingUtil.php:23
+msgid "DPD Local"
+msgstr ""
+
+#: src/Utilities/ShippingUtil.php:24
+msgid "DPD Local Reference"
+msgstr ""
+
+#: src/Utilities/ShippingUtil.php:25
+msgid "DPE Express"
+msgstr ""
+
+#: src/Utilities/ShippingUtil.php:26
+msgid "DPEX Hong Kong"
+msgstr ""
+
+#: src/Utilities/ShippingUtil.php:27
+msgid "DTDC Express Global"
+msgstr ""
+
+#: src/Utilities/ShippingUtil.php:28
+msgid "EShopWorld"
+msgstr ""
+
+#: src/Utilities/ShippingUtil.php:29
+msgid "FedEx"
+msgstr ""
+
+#: src/Utilities/ShippingUtil.php:30
+msgid "FLYT Express"
+msgstr ""
+
+#: src/Utilities/ShippingUtil.php:31
+msgid "GLS"
+msgstr ""
+
+#: src/Utilities/ShippingUtil.php:32
+msgid "IMX France"
+msgstr ""
+
+#: src/Utilities/ShippingUtil.php:33
+msgid "International SEUR"
+msgstr ""
+
+#: src/Utilities/ShippingUtil.php:34
+msgid "Landmark Global"
+msgstr ""
+
+#: src/Utilities/ShippingUtil.php:35
+msgid "Matkahuoloto"
+msgstr ""
+
+#: src/Utilities/ShippingUtil.php:36
+msgid "Omni Parcel"
+msgstr ""
+
+#: src/Utilities/ShippingUtil.php:37
+msgid "One World"
+msgstr ""
+
+#: src/Utilities/ShippingUtil.php:38
+msgid "Other"
+msgstr ""
+
+#: src/Utilities/ShippingUtil.php:39
+msgid "Posti"
+msgstr ""
+
+#: src/Utilities/ShippingUtil.php:40
+msgid "Raben Group"
+msgstr ""
+
+#: src/Utilities/ShippingUtil.php:41
+msgid "SF EXPRESS"
+msgstr ""
+
+#: src/Utilities/ShippingUtil.php:42
+msgid "SkyNet Worldwide Express"
+msgstr ""
+
+#: src/Utilities/ShippingUtil.php:43
+msgid "Spreadel"
+msgstr ""
+
+#: src/Utilities/ShippingUtil.php:44
+msgid "TNT Global"
+msgstr ""
+
+#: src/Utilities/ShippingUtil.php:45
+msgid "UPS"
+msgstr ""
+
+#: src/Utilities/ShippingUtil.php:46
+msgid "UPS Mail Innovations"
+msgstr ""
+
+#: src/Utilities/ShippingUtil.php:47
+msgid "WebInterpret"
+msgstr ""
+
+#: src/Utilities/ShippingUtil.php:53
+msgid "Shipped"
+msgstr ""
+
+#: src/Utilities/ShippingUtil.php:54
+msgid "On Hold"
+msgstr ""
+
+#: src/Utilities/ShippingUtil.php:55
+msgid "Delivered"
+msgstr ""
+
+#: src/Utilities/ShippingUtil.php:56
+msgid "Canceled"
+msgstr ""
+
+#: src/Utilities/ShippingUtil.php:62
+msgid "Carrier Provided"
+msgstr ""
+
+#: src/Utilities/ShippingUtil.php:63
+msgid "Marketplace"
 msgstr ""
 
 #: src/WebhookEventReceiver.php:71

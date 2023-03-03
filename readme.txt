@@ -4,7 +4,7 @@ Tags: paypal, paylater, venmo, credit cards
 Requires at least: 4.7
 Tested up to: 6.1
 Requires PHP: 7.1
-Stable tag: 1.0.23
+Stable tag: 1.0.24
 Copyright: Payment Plugins
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
@@ -45,6 +45,9 @@ Our documentation has a step-by-step guide on how to connect the plugin to your 
 Payment Plugins is the team behind several of the highest reviewed and installed Payment integrations for WooCommerce.
 
 == Changelog ==
+= 1.0.24 - 3/3/23 =
+* Fixed - Bulk actions on order status correctly captures payments for all selected orders
+* Added - Ability to add tracking info to the PayPal transaction via the order details page
 = 1.0.23 - 2/20/23 =
 * Added - Limit SKU number to 127 characters
 * Added - Product descriptions to PayPal line items

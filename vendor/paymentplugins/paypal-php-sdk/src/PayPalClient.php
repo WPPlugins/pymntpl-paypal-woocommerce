@@ -12,6 +12,7 @@ use PaymentPlugins\PayPalSDK\Service\PartnerService;
 use PaymentPlugins\PayPalSDK\Service\PaymentAuthorizationService;
 use PaymentPlugins\PayPalSDK\Service\PaymentCaptureService;
 use PaymentPlugins\PayPalSDK\Service\PaymentService;
+use PaymentPlugins\PayPalSDK\Service\TrackingService;
 use PaymentPlugins\PayPalSDK\Service\WebhookService;
 use PaymentPlugins\PayPalSDK\Service\PaymentTokenService;
 
@@ -20,15 +21,16 @@ use PaymentPlugins\PayPalSDK\Service\PaymentTokenService;
  *
  * @package PaymentPlugins\PayPalSDK
  *
- * @property OrderService                 $orders
- * @property OAuthTokenService            $auth
- * @property PartnerService               $partner
- * @property PaymentCaptureService        $captures
- * @property PaymentAuthorizationService  $authorizations
- * @property BillingAgreementService      $billingAgreements
+ * @property OrderService $orders
+ * @property OAuthTokenService $auth
+ * @property PartnerService $partner
+ * @property PaymentCaptureService $captures
+ * @property PaymentAuthorizationService $authorizations
+ * @property BillingAgreementService $billingAgreements
  * @property BillingAgreementTokenService $billingAgreementTokens
- * @property WebhookService               $webhooks
- * @property PaymentTokenService          $paymentTokens
+ * @property WebhookService $webhooks
+ * @property PaymentTokenService $paymentTokens
+ * @property TrackingService $tracking
  */
 class PayPalClient extends Client\BaseHttpClient {
 

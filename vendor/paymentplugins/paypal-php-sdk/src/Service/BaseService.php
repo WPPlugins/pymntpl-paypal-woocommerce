@@ -43,6 +43,10 @@ abstract class BaseService {
 		return $this->request( 'GET', $path, $responseClass, $params, $options );
 	}
 
+	public function put( $path, $responseClass = null, $params = null, $options = null ) {
+		return $this->request( 'PUT', $path, $responseClass, $params, $options );
+	}
+
 	protected function buildPath( $path, ...$args ) {
 		$path = sprintf( $path, ...$args );
 		if ( $this->path ) {

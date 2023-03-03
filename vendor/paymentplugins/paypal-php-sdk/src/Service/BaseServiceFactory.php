@@ -20,7 +20,8 @@ class BaseServiceFactory extends AbstractServiceFactory {
 		'billingAgreements'      => BillingAgreementService::class,
 		'billingAgreementTokens' => BillingAgreementTokenService::class,
 		'webhooks'               => WebhookService::class,
-		'paymentTokens'          => PaymentTokenService::class
+		'paymentTokens'          => PaymentTokenService::class,
+		'tracking'               => TrackingService::class
 	);
 
 	public function getClass( $classname ) {

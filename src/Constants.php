@@ -57,4 +57,6 @@ class Constants {
 
 	const PAYPAL_ORDER_ID = '_ppcp_order_id';
 
+	const PAYPAL_TRACKING_NUMBER = '_ppcp_tracking_number';
+
 }

@@ -5,6 +5,7 @@ namespace PaymentPlugins\WooCommerce\PPCP\Payments;
 use PaymentPlugins\WooCommerce\PPCP\Admin\Settings\APISettings;
 use PaymentPlugins\WooCommerce\PPCP\Assets\AssetDataApi;
 use PaymentPlugins\WooCommerce\PPCP\Assets\AssetsApi;
+use PaymentPlugins\WooCommerce\PPCP\Config;
 use PaymentPlugins\WooCommerce\PPCP\Constants;
 use PaymentPlugins\WooCommerce\PPCP\ContextHandler;
 use PaymentPlugins\WooCommerce\PPCP\Main;
@@ -161,7 +162,8 @@ class PaymentGateways {
 			'clientId'    => $this->api_settings->get_client_id(),
 			'environment' => $this->api_settings->get_environment(),
 			'partner_id'  => Constants::PARTNER_ID,
-			'page'        => $this->context_handler->get_context()
+			'page'        => $this->context_handler->get_context(),
+			'version'     => Main::container()->get( Config::class )->version()
 		] );
 	}
 
@@ -195,6 +197,13 @@ class PaymentGateways {
 				}
 			}
 		}
+	}
+
+	/**
+	 * @return \PaymentPlugins\WooCommerce\PPCP\Admin\Settings\APISettings
+	 */
+	public function get_api_settings() {
+		return $this->api_settings;
 	}
 
 }

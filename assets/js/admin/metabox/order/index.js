@@ -76,6 +76,13 @@ class OrderMetaBox {
                     }).catch(error => {
                         return error;
                     });
+                },
+                submitShipping: (data) => {
+                    return apiFetch({
+                        method: 'POST',
+                        path: `/wc-ppcp/v1/admin/order/${order_id}/tracking`,
+                        data
+                    })
                 }
             }
         });
