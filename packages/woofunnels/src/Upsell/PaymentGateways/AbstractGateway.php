@@ -14,6 +14,7 @@ use PaymentPlugins\PayPalSDK\Refund;
 use PaymentPlugins\PayPalSDK\Shipping;
 use PaymentPlugins\WooCommerce\PPCP\Assets\AssetsApi;
 use PaymentPlugins\WooCommerce\PPCP\Constants;
+use PaymentPlugins\WooCommerce\PPCP\Factories\CoreFactories;
 use PaymentPlugins\WooCommerce\PPCP\FeeCalculation;
 use PaymentPlugins\WooCommerce\PPCP\Main;
 use PaymentPlugins\WooCommerce\PPCP\PaymentHandler;
@@ -132,11 +133,11 @@ class AbstractGateway extends \WFOCU_Gateway {
 						->setValue( NumberUtil::round_incl_currency( 0, $currency ) ) ) ) )
 			->setItems( array_reduce( $package['products'], function ( $collection, $product ) use ( $currency ) {
 				return $collection->add( ( new Item() )
-					->setName( $product['data']->get_name() )
+					->setName( \substr( $product['data']->get_name(), 0, 127 ) )
 					->setQuantity( $product['qty'] )
 					->setUnitAmount( ( new Money() )
 						->setCurrencyCode( $currency )
-						->setValue( NumberUtil::round_incl_currency( $product['price'], $currency ) ) ) );
+						->setValue( NumberUtil::round_incl_currency( $product['price'] / $product['qty'], $currency ) ) ) );
 			}, new Collection() ) )
 			->setInvoiceId( sprintf( '%s-%s', $order->get_id(), $current_offer ? $current_offer : 'wfocu' ) )
 			->setCustomId( sprintf( '%1$s_%2$s', 'wfocu', $order->get_id() ) );
@@ -147,6 +148,7 @@ class AbstractGateway extends \WFOCU_Gateway {
 				->setAddress( $paypal_order->getPurchaseUnits()->get( 0 )->getShipping()->getAddress() ) );
 		}
 
+		Main::container()->get( CoreFactories::class )->purchaseUnit->filter_purchase_unit( $purchase_unit, $purchase_unit->getAmount()->getValue() );
 		$purchase_units->add( $purchase_unit );
 
 		return ( new Order() )

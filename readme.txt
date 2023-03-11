@@ -4,7 +4,7 @@ Tags: paypal, paylater, venmo, credit cards
 Requires at least: 4.7
 Tested up to: 6.1
 Requires PHP: 7.1
-Stable tag: 1.0.24
+Stable tag: 1.0.25
 Copyright: Payment Plugins
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
@@ -45,6 +45,10 @@ Our documentation has a step-by-step guide on how to connect the plugin to your 
 Payment Plugins is the team behind several of the highest reviewed and installed Payment integrations for WooCommerce.
 
 == Changelog ==
+= 1.0.25 - 3/10/23 =
+* Fixed - FunnelKit upsell error if upsell quantity greater than one
+* Added - Added events when PayPal button is clicked or payment popup is closed/cancelled. This allows 3rd party plugins
+to listen for these events
 = 1.0.24 - 3/3/23 =
 * Fixed - Bulk actions on order status correctly captures payments for all selected orders
 * Added - Ability to add tracking info to the PayPal transaction via the order details page

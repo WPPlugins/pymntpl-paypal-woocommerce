@@ -230,15 +230,19 @@ class BaseGateway {
             style: this.getButtonStyle(source),
             onInit: (...args) => {
                 this.onInit(source, ...args);
+                $(document.body).triggerHandler('wc_ppcp_on_init', [this, source]);
             },
             onClick: (...args) => {
                 this.onClick(...args);
+                $(document.body).triggerHandler('wc_ppcp_on_click', [this, source]);
             },
             onApprove: (data, actions) => {
                 this.onApprove(data, actions);
+                $(document.body).triggerHandler('wc_ppcp_on_approve', [this, source]);
             },
             onCancel: (data) => {
                 this.orderId = data.orderID;
+                $(document.body).triggerHandler('wc_ppcp_on_cancel', [this, source, data]);
             },
             onError: (error) => {
                 if (this.currentError) {
@@ -247,8 +251,10 @@ class BaseGateway {
                 } else {
                     this.submitError(error);
                 }
+                $(document.body).triggerHandler('wc_ppcp_on_error', [this, source, error]);
             },
             onDestroy: () => {
+                $(document.body).triggerHandler('wc_ppcp_on_destroy', [this, source]);
             }
         };
         if (this.isCheckoutFlow()) {

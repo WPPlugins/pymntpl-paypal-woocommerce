@@ -79,7 +79,7 @@ class Cart extends Event {
             url: getRestRoute('cart/item'),
             data
         }).then(response => {
-            return this.santiizeResponse(response);
+            return this.sanitizeResponse(response);
         }).catch(error => {
             throw error;
         })
@@ -91,7 +91,7 @@ class Cart extends Event {
             url: getRestRoute('cart/order'),
             data
         }).then(orderId => {
-            return this.santiizeResponse(orderId);
+            return this.sanitizeResponse(orderId);
         });
     }
 
@@ -104,16 +104,16 @@ class Cart extends Event {
                 payment_method,
                 ...order
             }
-        }).then(response => this.santiizeResponse(response));
+        }).then(response => this.sanitizeResponse(response));
     }
 
     getTotal() {
         return this.data?.total;
     }
 
-    santiizeResponse(response) {
+    sanitizeResponse(response) {
         if (typeof response === 'string') {
-            response = response.replaceAll(/<[^>]*>/g, '');
+            response = response.replace(/<[^>]*>/g, '');
         }
         return response;
     }

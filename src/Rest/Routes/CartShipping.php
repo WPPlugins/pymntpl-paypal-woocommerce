@@ -43,7 +43,7 @@ class CartShipping extends AbstractCart {
 	 * @throws \Exception
 	 */
 	public function handle_post_request( \WP_REST_Request $request ) {
-		wc_maybe_define_constant( 'WOOCOMMERCE_CART', true );
+		wc_maybe_define_constant( 'WOOCOMMERCE_CHECKOUT', true );
 		if ( isset( $request['address'] ) ) {
 			$this->update_shipping_address( $request['address'] );
 		}
