@@ -176,3 +176,37 @@ const isEmpty = (value) => {
     }
     return true;
 }
+
+export const versionCompare = (ver1, ver2, compare) => {
+    switch (compare) {
+        case '<':
+            return ver1 < ver2;
+        case '>':
+            return ver1 > ver2;
+        case '<=':
+            return ver1 <= ver2;
+        case '>=':
+            return ver1 >= ver2;
+        case '=':
+            return ver1 == ver2;
+    }
+    return false;
+}
+
+export const DEFAULT_SHIPPING_ADDRESS = {
+    'first_name': '',
+    'last_name': '',
+    'company': '',
+    'address_1': '',
+    'address_2': '',
+    'city': '',
+    'state': '',
+    'postcode': '',
+    'country': '',
+    'phone': '',
+}
+
+export const DEFAULT_BILLING_ADDRESS = {
+    ...DEFAULT_SHIPPING_ADDRESS,
+    'email': ''
+}

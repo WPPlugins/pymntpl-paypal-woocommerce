@@ -13,6 +13,7 @@ use PaymentPlugins\WooCommerce\PPCP\Cache\CacheInterface;
 use PaymentPlugins\WooCommerce\PPCP\Factories\CoreFactories;
 use PaymentPlugins\WooCommerce\PPCP\Payments\Gateways\AbstractGateway;
 use PaymentPlugins\WooCommerce\PPCP\Utilities\NumberUtil;
+use PaymentPlugins\WooCommerce\PPCP\Utilities\OrderFilterUtil;
 use PaymentPlugins\WooCommerce\PPCP\Utilities\OrderLock;
 use PaymentPlugins\WooCommerce\PPCP\Utilities\PayPalFee;
 
@@ -155,6 +156,7 @@ class PaymentHandler {
 	public function get_create_order_params( \WC_Order $order ) {
 		$this->factories->initialize( $order );
 		$paypal_order = $this->factories->order->from_order( $this->payment_method->get_option( 'intent' ) );
+		OrderFilterUtil::filter_order( $paypal_order );
 		/**
 		 * @var PurchaseUnit $purchase_unit
 		 */

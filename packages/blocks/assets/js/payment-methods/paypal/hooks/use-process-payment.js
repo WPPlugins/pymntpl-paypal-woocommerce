@@ -1,6 +1,14 @@
 import {useState, useEffect, useRef, useCallback} from '@wordpress/element';
 import {convertPayPalAddressToCart, extractFullName} from "@ppcp/utils";
 import {isEmpty} from 'lodash';
+import {getSetting} from '@woocommerce/settings';
+import {
+    versionCompare,
+    DEFAULT_BILLING_ADDRESS,
+    DEFAULT_SHIPPING_ADDRESS
+} from "../../../utils";
+
+const version = getSetting('ppcpGeneralData').blocksVersion
 
 export const useProcessPayment = (
     {
@@ -86,14 +94,33 @@ export const useProcessPayment = (
                             ppcp_paypal_order_id: paymentData.orderId,
                             ppcp_billing_token: paymentData.billingToken
                         },
-                        billingData: {...billingData, ...convertBillingData(paymentData.order)},
-                        billingAddress: {...billingData, ...convertBillingData(paymentData.order)}
+                        ...(versionCompare(version, '9.5.0', '<') &&
+                            {
+                                billingData: {
+                                    ...DEFAULT_BILLING_ADDRESS,
+                                    ...billingData,
+                                    ...convertBillingData(paymentData.order)
+                                }
+                            }),
+                        billingAddress: {
+                            ...DEFAULT_BILLING_ADDRESS,
+                            ...billingData,
+                            ...convertBillingData(paymentData.order)
+                        }
                     }
                 }
                 if (needsShipping) {
-                    response.meta.shippingData = {
-                        address: {
-                            ...shippingAddress, ...convertShippingAddress(paymentData.order)
+                    if (versionCompare(version, '9.5.0', '<')) {
+                        response.meta.shippingData = {
+                            address: {
+                                ...shippingAddress, ...convertShippingAddress(paymentData.order)
+                            }
+                        }
+                    } else {
+                        response.meta.shippingAddress = {
+                            ...DEFAULT_SHIPPING_ADDRESS,
+                            ...shippingAddress,
+                            ...convertShippingAddress(paymentData.order)
                         }
                     }
                 }

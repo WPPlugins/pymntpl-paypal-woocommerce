@@ -2,14 +2,14 @@
 # This file is distributed under the same license as the Payment Plugins for PayPal WooCommerce plugin.
 msgid ""
 msgstr ""
-"Project-Id-Version: Payment Plugins for PayPal WooCommerce 1.0.25\n"
+"Project-Id-Version: Payment Plugins for PayPal WooCommerce 1.0.26\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/pymntpl-paypal-woocommerce\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2023-03-11T00:31:55+00:00\n"
+"POT-Creation-Date: 2023-03-20T01:02:03+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.6.0\n"
 "X-Domain: pymntpl-paypal-woocommerce\n"
@@ -862,48 +862,48 @@ msgstr ""
 msgid "PayPal does not support currency %. Please use a supported currency."
 msgstr ""
 
-#: src/PaymentHandler.php:89
+#: src/PaymentHandler.php:90
 msgid "Error processing payment. Reason: %s"
 msgstr ""
 
-#: src/PaymentHandler.php:128
+#: src/PaymentHandler.php:129
 msgid "PayPal order %s created. %s"
 msgstr ""
 
-#: src/PaymentHandler.php:129
+#: src/PaymentHandler.php:130
 msgid "Capture ID: %s"
 msgstr ""
 
-#: src/PaymentHandler.php:129
+#: src/PaymentHandler.php:130
 msgid "Authorization ID: %s"
 msgstr ""
 
-#: src/PaymentHandler.php:222
+#: src/PaymentHandler.php:224
 msgid "To process a refund, there must be a transaction id associated with the order."
 msgstr ""
 
-#: src/PaymentHandler.php:225
+#: src/PaymentHandler.php:227
 msgid "This payment has a status of Authorize. Only captured payments can be refunded."
 msgstr ""
 
-#: src/PaymentHandler.php:268
+#: src/PaymentHandler.php:270
 msgid "Error capturing payment. Reason: %s"
 msgstr ""
 
-#: src/PaymentHandler.php:272
+#: src/PaymentHandler.php:274
 msgid "Payment captured in PayPal. Capture ID: %s Amount: %s"
 msgstr ""
 
-#: src/PaymentHandler.php:304
+#: src/PaymentHandler.php:306
 msgid "A valid authorization ID is required to perform a void."
 msgstr ""
 
-#: src/PaymentHandler.php:318
-#: src/PaymentHandler.php:349
+#: src/PaymentHandler.php:320
+#: src/PaymentHandler.php:351
 msgid "PayPal authorization cancelled. Authorization ID: %s"
 msgstr ""
 
-#: src/PaymentHandler.php:342
+#: src/PaymentHandler.php:344
 msgid "Order cancellation"
 msgstr ""
 
@@ -1505,7 +1505,7 @@ msgstr ""
 #: templates/checkout/paypal.php:25
 #: packages/blocks/assets/js/payment-methods/paypal/index.js:150
 #: packages/blocks/build/blocks-commons.js:1
-#: packages/blocks/build/blocks-commons.js:628
+#: packages/blocks/build/blocks-commons.js:655
 msgid "Cancel"
 msgstr ""
 
@@ -1527,19 +1527,19 @@ msgstr ""
 
 #: packages/blocks/assets/js/payment-methods/paypal/hooks/use-validate-checkout.js:16
 #: packages/blocks/build/blocks-commons.js:1
-#: packages/blocks/build/blocks-commons.js:741
+#: packages/blocks/build/blocks-commons.js:768
 msgid "Please click the PayPal button before placing your order."
 msgstr ""
 
 #: packages/blocks/assets/js/payment-methods/paypal/index.js:136
 #: packages/blocks/build/blocks-commons.js:1
-#: packages/blocks/build/blocks-commons.js:614
+#: packages/blocks/build/blocks-commons.js:641
 msgid "Please fill out all required fields and click Place Order."
 msgstr ""
 
 #: packages/blocks/assets/js/payment-methods/paypal/index.js:147
 #: packages/blocks/build/blocks-commons.js:1
-#: packages/blocks/build/blocks-commons.js:625
+#: packages/blocks/build/blocks-commons.js:652
 msgid "Your PayPal payment method is ready to be processed. Please review your order details then click Place Order"
 msgstr ""
 

@@ -7,6 +7,7 @@ use PaymentPlugins\PayPalSDK\PurchaseUnit;
 use PaymentPlugins\WooCommerce\PPCP\Cache\CacheInterface;
 use PaymentPlugins\WooCommerce\PPCP\Factories\CoreFactories;
 use PaymentPlugins\WooCommerce\PPCP\Logger;
+use PaymentPlugins\WooCommerce\PPCP\Utilities\OrderFilterUtil;
 use PaymentPlugins\WooCommerce\PPCP\Utils;
 
 class AbstractCart extends AbstractRoute {
@@ -59,9 +60,7 @@ class AbstractCart extends AbstractRoute {
 				}
 			}
 		}
-		if ( ! Utils::is_valid_address( $order->getPayer()->getAddress() ) ) {
-			unset( $order->getPayer()->address );
-		}
+		OrderFilterUtil::filter_order( $order );
 		do_action( 'wc_ppcp_get_order_from_cart', $order, $request );
 
 		return $order;

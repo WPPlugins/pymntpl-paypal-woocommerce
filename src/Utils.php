@@ -59,6 +59,13 @@ class Utils {
 				if ( ! \is_string( $value ) || ! strlen( $value ) ) {
 					return false;
 				}
+				if ( $key2 === $type . 'country' ) {
+					// make sure the country value maps to an actual country
+					$countries = WC()->countries->get_countries();
+					if ( ! isset( $countries[ $value ] ) ) {
+						return false;
+					}
+				}
 			}
 		}
 

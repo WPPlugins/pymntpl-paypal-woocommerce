@@ -65,8 +65,10 @@ class PayPalExpressCheckoutGateway extends CheckoutGateway {
     }
 
     addExpressClasses() {
-        const count = Object.keys(this.buttons).length;
-        this.$button.addClass(`button-count_${count}`);
+        if (this.$button) {
+            const count = Object.keys(this.buttons).length;
+            this.$button.addClass(`button-count_${count}`);
+        }
     }
 }
 
