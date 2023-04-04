@@ -3,19 +3,19 @@
  * Plugin Name: Payment Plugins for PayPal WooCommerce
  * Plugin URI: https://docs.paymentplugins.com/wc-paypal/config/
  * Description: Accept PayPal on your WooCommerce site.
- * Version: 1.0.26
+ * Version: 1.0.27
  * Author: Payment Plugins, support@paymentplugins.com
  * Text Domain: pymntpl-paypal-woocommerce
  * Domain Path: /i18n/languages/
- * Tested up to: 6.1
+ * Tested up to: 6.2
  * Requires at least: 4.7
  * Requires PHP: 7.1
  * WC requires at least: 3.4
- * WC tested up to: 7.5
+ * WC tested up to: 7.6
  */
 
 require_once dirname( __FILE__ ) . '/vendor/autoload.php';
 
 \PaymentPlugins\WooCommerce\PPCP\PluginValidation::is_valid( function () {
-	new \PaymentPlugins\WooCommerce\PPCP\Main( '1.0.26', __FILE__ );
+	new \PaymentPlugins\WooCommerce\PPCP\Main( '1.0.27', __FILE__ );
 } );

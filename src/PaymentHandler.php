@@ -4,6 +4,7 @@
 namespace PaymentPlugins\WooCommerce\PPCP;
 
 
+use PaymentPlugins\PayPalSDK\Capture;
 use PaymentPlugins\PayPalSDK\Order;
 use PaymentPlugins\PayPalSDK\PatchRequest;
 use PaymentPlugins\PayPalSDK\PurchaseUnit;
@@ -74,7 +75,7 @@ class PaymentHandler {
 						throw new \Exception( $response->get_error_message() );
 					}
 				}
-				if ( Order::CAPTURE == $paypal_order->intent ) {
+				if ( Order::CAPTURE === $paypal_order->intent ) {
 					OrderLock::set_order_lock( $order );
 					$paypal_order = $this->client->orders->capture( $paypal_order->id, $this->get_payment_source( $order ) );
 				} else {
@@ -115,7 +116,15 @@ class PaymentHandler {
 	public function payment_complete( \WC_Order $order, PaymentResult $result ) {
 		if ( $result->is_captured() ) {
 			PayPalFee::add_fee_to_order( $order, $result->get_capture()->seller_receivable_breakdown, false );
-			$order->payment_complete( $result->get_capture_id() );
+			$capture = $result->get_capture();
+			if ( $capture->getStatus() === Capture::PENDING ) {
+				$order->set_transaction_id( $capture->getId() );
+				$order->update_status( apply_filters( 'wc_ppcp_capture_pending_order_status', 'on-hold', $order, $result ),
+					sprintf( __( 'PayPal capture status is pending. Reason: %1$s. Payment will complete when capture.completed webhook is received.', 'pymntpl-paypal-woocommerce' ),
+						isset( $capture->status_details ) ? $capture->getStatusDetails()->getReason() : 'N/A' ) );
+			} else {
+				$order->payment_complete( $result->get_capture_id() );
+			}
 		} else {
 			$order->update_meta_data( Constants::AUTHORIZATION_ID, $result->get_authorization_id() );
 			$order->set_status( apply_filters( 'wc_ppcp_authorized_order_status', $this->payment_method->get_option( 'authorize_status', 'on-hold' ), $order, $result->get_paypal_order(), $this ) );

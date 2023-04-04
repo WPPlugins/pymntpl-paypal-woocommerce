@@ -26,7 +26,10 @@ class PayLaterMessageSettings extends AbstractSettings {
 		add_action( 'wc_ppcp_add_script_data', [ $this, 'add_script_data' ], 10, 2 );
 		add_action( 'woocommerce_review_order_after_order_total', [ $this, 'handle_after_order_total' ] );
 		add_action( 'woocommerce_cart_totals_after_order_total', [ $this, 'handle_cart_totals' ] );
-		add_action( 'woocommerce_before_add_to_cart_form', [ $this, 'handle_add_to_cart' ] );
+		//add_action( 'woocommerce_before_add_to_cart_form', [ $this, 'handle_add_to_cart' ] );
+		add_action( 'woocommerce_single_product_summary', [ $this, 'render_above_product_price' ], 8 );
+		add_action( 'woocommerce_single_product_summary', [ $this, 'render_below_product_price' ], 15 );
+		add_action( 'woocommerce_after_add_to_cart_button', [ $this, 'render_after_add_to_cart' ], 5 );
 		add_filter( 'wc_ppcp_script_dependencies', [ $this, 'add_script_handles' ], 10, 3 );
 		add_filter( 'wc_ppcp_product_form_fields', [ $this, 'get_product_form_fields' ] );
 		add_action( 'woocommerce_shop_loop', [ $this, 'add_shop_loop_data' ] );
@@ -420,6 +423,18 @@ class PayLaterMessageSettings extends AbstractSettings {
 				'desc_tip'          => true,
 				'description'       => __( 'The width x height ratio of the flex layout.', 'pymntpl-paypal-woocommerce' )
 			],
+			'product_location'       => [
+				'title'       => __( 'Message Location', 'pymntpl-paypal-woocommerce' ),
+				'type'        => 'select',
+				'default'     => 'below_price',
+				'options'     => array(
+					'above_price'       => __( 'Above Price', 'pymntpl-paypal-woocommerce' ),
+					'below_price'       => __( 'Below Price', 'pymntpl-paypal-woocommerce' ),
+					'below_add_to_cart' => __( 'Below Add to Cart', 'pymntpl-paypal-woocommerce' )
+				),
+				'desc_tip'    => true,
+				'description' => __( 'This option controls the location in which the messaging for the payment method will appear.', 'pymntpl-paypal-woocommerce' )
+			],
 			'minicart_page'          => [
 				'type'  => 'title',
 				'title' => __( 'Mini Cart Settings', 'pymntpl-paypal-woocommerce' )
@@ -777,11 +792,29 @@ class PayLaterMessageSettings extends AbstractSettings {
 		}
 	}
 
+	public function render_above_product_price() {
+		if ( $this->get_option( 'product_location' ) === 'above_price' ) {
+			$this->handle_add_to_cart();
+		}
+	}
+
+	public function render_below_product_price() {
+		if ( $this->get_option( 'product_location' ) === 'below_price' ) {
+			$this->handle_add_to_cart();
+		}
+	}
+
+	public function render_after_add_to_cart() {
+		if ( $this->get_option( 'product_location' ) === 'below_add_to_cart' ) {
+			$this->handle_add_to_cart();
+		}
+	}
+
 	public function handle_add_to_cart() {
 		global $product;
 		$payment_methods = WC()->payment_gateways()->payment_gateways();
 		$payment_method  = isset( $payment_methods['ppcp'] ) ? $payment_methods['ppcp'] : null;
-		if ( $payment_method ) {
+		if ( $product && $payment_method ) {
 			$setting = new ProductSettings( $product, $payment_method );
 			if ( wc_string_to_bool( $setting->get_option( 'paylater_message_enabled' ) ) ) {
 				?>

@@ -11,4 +11,13 @@ namespace PaymentPlugins\PayPalSDK;
  */
 class StatusDetails extends AbstractObject {
 
+	public function getReason() {
+		return $this->reason;
+	}
+
+	public function setReason( $reason ) {
+		$this->reason = $reason;
+
+		return $this;
+	}
 }

@@ -21,6 +21,18 @@ namespace PaymentPlugins\PayPalSDK;
  */
 class Capture extends AbstractObject {
 
+	const COMPLETED = 'COMPLETED';
+
+	const DECLINED = 'DECLINED';
+
+	const PARTIALLY_REFUNDED = 'PARTIALLY_REFUNDED';
+
+	const PENDING = 'PENDING';
+
+	const REFUNDED = 'REFUNDED';
+
+	const FAILED = 'FAILED';
+
 	/**
 	 * @return string
 	 */
@@ -97,6 +109,16 @@ class Capture extends AbstractObject {
 	 */
 	public function setInvoiceId( $invoice_id ) {
 		$this->invoice_id = $invoice_id;
+
+		return $this;
+	}
+
+	public function getCustomId() {
+		return $this->custom_id;
+	}
+
+	public function setCustomId( $custom_id ) {
+		$this->custom_id = $custom_id;
 
 		return $this;
 	}

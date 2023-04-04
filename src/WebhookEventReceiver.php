@@ -2,6 +2,7 @@
 
 namespace PaymentPlugins\WooCommerce\PPCP;
 
+use PaymentPlugins\WooCommerce\PPCP\Payments\Gateways\AbstractGateway;
 use PaymentPlugins\WooCommerce\PPCP\Utilities\OrderLock;
 use PaymentPlugins\WooCommerce\PPCP\Utilities\PayPalFee;
 use PaymentPlugins\WooCommerce\PPCP\Utilities\QueryUtil;
@@ -25,6 +26,7 @@ class WebhookEventReceiver {
 	private function initialize() {
 		add_action( 'wc_ppcp_webhook_event_payment.capture.completed', [ $this, 'do_capture_completed' ], 10, 2 );
 		add_action( 'wc_ppcp_webhook_event_payment.capture.refunded', [ $this, 'do_refund_processed' ], 10, 2 );
+		add_action( 'wc_ppcp_webhook_event_payment.capture.denied', [ $this, 'do_capture_denied' ], 10, 2 );
 		add_action( 'wc_ppcp_webhook_event_customer.dispute.created', [ $this, 'do_dispute_created' ], 10, 2 );
 		add_action( 'wc_ppcp_webhook_event_customer.dispute.resolved', [ $this, 'do_dispute_resolved' ], 10, 2 );
 	}
@@ -34,21 +36,58 @@ class WebhookEventReceiver {
 	 * @param \PaymentPlugins\PayPalSDK\WebhookEvent $event
 	 */
 	public function do_capture_completed( $capture, $event ) {
-		//only process if the order doesn't have a lock
-		$order = wc_get_order( $capture->custom_id );
-		if ( $order && ! OrderLock::has_order_lock( $order ) ) {
-			$transaction_id = $order->get_transaction_id();
-			if ( ! $transaction_id ) {
-				$paypal_order_id = $order->get_meta( Constants::ORDER_ID );
-				if ( $paypal_order_id ) {
-					$paypal_order = $this->client->orderMode( $order )->orders->retrieve( $paypal_order_id );
-					if ( ! is_wp_error( $paypal_order ) ) {
-						$order->payment_complete( $capture->id );
-						$this->payment_handler->save_order_meta_data( $order, $paypal_order );
-					} else {
-						throw new \Exception( $paypal_order->get_error_message(), 400 );
+		$orders = wc_get_orders( [
+			'type'           => 'shop_order',
+			'limit'          => 1,
+			'return'         => 'objects',
+			'transaction_id' => $capture->getId()
+		] );
+		if ( $orders ) {
+			$order = $orders[0];
+			if ( ! OrderLock::has_order_lock( $order ) ) {
+				if ( ! $order->is_paid() ) {
+					$paypal_order_id = $order->get_meta( Constants::ORDER_ID );
+					if ( $paypal_order_id ) {
+						$paypal_order = $this->client->orderMode( $order )->orders->retrieve( $paypal_order_id );
+						if ( ! is_wp_error( $paypal_order ) ) {
+							PayPalFee::add_fee_to_order( $order, $capture->seller_receivable_breakdown, false );
+							$order->payment_complete( $capture->getId() );
+							$this->payment_handler->save_order_meta_data( $order, $paypal_order );
+						} else {
+							throw new \Exception( $paypal_order->get_error_message(), 400 );
+						}
 					}
 				}
+			}
+		}
+	}
+
+	/**
+	 * @param \PaymentPlugins\PayPalSDK\Capture      $capture
+	 * @param \PaymentPlugins\PayPalSDK\WebhookEvent $event
+	 *
+	 * @return void
+	 */
+	public function do_capture_denied( $capture, $event ) {
+		$orders = wc_get_orders( [
+			'type'           => 'shop_order',
+			'limit'          => 1,
+			'return'         => 'objects',
+			'transaction_id' => $capture->getId()
+		] );
+		if ( $orders ) {
+			$order = $orders[0];
+			if ( $order && ! OrderLock::has_order_lock( $order ) ) {
+				$gateways = WC()->payment_gateways()->payment_gateways();
+
+				$payment_method = isset( $gateways[ $order->get_payment_method() ] ) ? $gateways[ $order->get_payment_method() ] : null;
+				if ( $payment_method && $payment_method instanceof AbstractGateway ) {
+					// set the payment handler status to 'void' to the OrderStatusController doesn't try to process
+					// a refund.
+					$payment_method->payment_handler->set_processing( 'void' );
+				}
+				// capture was denied so the order should be set to cancelled.
+				$order->update_status( 'cancelled', sprintf( __( 'PayPal transaction %s has been cancelled.', 'pymntpl-paypal-woocommerce' ), $capture->getId() ) );
 			}
 		}
 	}

@@ -2,9 +2,9 @@
 Contributors: mr.clayton
 Tags: paypal, paylater, venmo, credit cards
 Requires at least: 4.7
-Tested up to: 6.1
+Tested up to: 6.2
 Requires PHP: 7.1
-Stable tag: 1.0.26
+Stable tag: 1.0.27
 Copyright: Payment Plugins
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
@@ -45,6 +45,10 @@ Our documentation has a step-by-step guide on how to connect the plugin to your 
 Payment Plugins is the team behind several of the highest reviewed and installed Payment integrations for WooCommerce.
 
 == Changelog ==
+= 1.0.27 - 4/4/23 =
+* Added - Option to control the Pay Later messaging location on product pages
+* Added - PAYMENT.CAPTURE.DENIED event added
+* Updated - If capture status is pending due to review or eCheck, set order status to on-hold
 = 1.0.26 - 3/20/23 =
 * Updated - Added additional validations for the address country code property
 * Fixed - JS error in paypal-express-checkout.js under certain conditions

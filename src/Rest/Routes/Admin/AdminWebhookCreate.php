@@ -53,6 +53,7 @@ class AdminWebhookCreate extends \PaymentPlugins\WooCommerce\PPCP\Rest\Routes\Ad
 				'url'         => $url,
 				'event_types' => [
 					[ 'name' => 'PAYMENT.CAPTURE.COMPLETED' ],
+					[ 'name' => 'PAYMENT.CAPTURE.DENIED' ],
 					[ 'name' => 'PAYMENT.CAPTURE.REFUNDED' ],
 					[ 'name' => 'CHECKOUT.ORDER.APPROVED' ],
 					[ 'name' => 'CHECKOUT.ORDER.PROCESSED' ],

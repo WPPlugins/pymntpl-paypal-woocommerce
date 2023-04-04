@@ -40,8 +40,11 @@ class AjaxFrontendHandler {
 	public function add_checkout_data( $data ) {
 		$payment_method = isset( $data['payment_method'] ) ? $data['payment_method'] : null;
 		$id             = isset( $_POST['ppcp_paypal_order_id'] ) ? $_POST['ppcp_paypal_order_id'] : null;
+		if ( \is_array( $data ) ) {
+			return array_merge( $data, $this->get_update_data( $id, $payment_method, true ) );
+		}
 
-		return array_merge( $data, $this->get_update_data( $id, $payment_method, true ) );
+		return $data;
 	}
 
 	private function get_update_data( $id, $payment_method, $processing_checkout = false ) {
