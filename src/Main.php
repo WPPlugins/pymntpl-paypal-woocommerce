@@ -25,6 +25,12 @@ use PaymentPlugins\WooCommerce\PPCP\Payments\Gateways\PayPalGateway;
 use PaymentPlugins\WooCommerce\PPCP\Payments\PaymentGateways;
 use PaymentPlugins\WooCommerce\PPCP\Assets\AssetsApi;
 use PaymentPlugins\WooCommerce\PPCP\Rest\RestController;
+use PaymentPlugins\WooCommerce\PPCP\Shortcodes\CartPayLaterMessage;
+use PaymentPlugins\WooCommerce\PPCP\Shortcodes\CartPaymentButtons;
+use PaymentPlugins\WooCommerce\PPCP\Shortcodes\ProductPayLaterMessage;
+use PaymentPlugins\WooCommerce\PPCP\Shortcodes\ProductPaymentButtons;
+use PaymentPlugins\WooCommerce\PPCP\Shortcodes\ShortCodesController;
+use PaymentPlugins\WooCommerce\PPCP\Shortcodes\ShortCodesRegistry;
 
 /**
  * Main class that loads all functionality.
@@ -87,6 +93,7 @@ class Main {
 		$this->container->get( PayPalQueryParams::class );
 		$this->container->get( ContextHandler::class );
 		$this->container->get( AjaxFrontendHandler::class );
+		$this->container->get( ShortCodesController::class );
 
 		if ( is_admin() ) {
 			$this->container->get( SettingsApi::class );
@@ -245,6 +252,36 @@ class Main {
 		$this->container->register( CacheHandler::class, function () {
 			return new CacheHandler( Constants::PPCP_CACHE_KEY );
 		} );
+		$this->container->register( ShortCodesRegistry::class, function ( $container ) {
+			return new ShortCodesRegistry( $container );
+		} );
+		$this->container->register( ShortCodesController::class, function ( $container ) {
+			return new ShortCodesController( $container->get( ShortCodesRegistry::class ) );
+		} );
+		$this->container->register( ProductPaymentButtons::class, function ( $container ) {
+			return new ProductPaymentButtons(
+				$container->get( AssetsApi::class ),
+				$container->get( TemplateLoader::class )
+			);
+		} );
+		$this->container->register( CartPaymentButtons::class, function ( $container ) {
+			return new CartPaymentButtons(
+				$container->get( AssetsApi::class ),
+				$container->get( TemplateLoader::class )
+			);
+		} );
+		$this->container->register( ProductPayLaterMessage::class, function ( $container ) {
+			return new ProductPayLaterMessage(
+				$container->get( AssetsApi::class ),
+				$container->get( TemplateLoader::class )
+			);
+		} );
+		$this->container->register( CartPayLaterMessage::class, function ( $container ) {
+			return new CartPayLaterMessage(
+				$container->get( AssetsApi::class ),
+				$container->get( TemplateLoader::class )
+			);
+		} );
 	}
 
 	/**
@@ -295,6 +332,9 @@ class Main {
 		$this->container->register( \PaymentPlugins\PPCP\MondialRelay\Package::class, function ( $container ) {
 			return new \PaymentPlugins\PPCP\MondialRelay\Package( $container, $this->version );
 		} );
+		$this->container->register( \PaymentPlugins\PPCP\Elementor\Package::class, function ( $container ) {
+			return new \PaymentPlugins\PPCP\Elementor\Package( $container, $this->version );
+		} );
 		$this->container->register( PackageRegistry::class, function ( $container ) {
 			return new PackageRegistry( $container );
 		} );
@@ -305,7 +345,8 @@ class Main {
 				\PaymentPlugins\PPCP\CheckoutWC\Package::class,
 				\PaymentPlugins\PPCP\Stripe\Package::class,
 				\PaymentPlugins\PPCP\WooFunnels\Package::class,
-				\PaymentPlugins\PPCP\MondialRelay\Package::class
+				\PaymentPlugins\PPCP\MondialRelay\Package::class,
+				\PaymentPlugins\PPCP\Elementor\Package::class
 			] );
 
 			return $package_controller;

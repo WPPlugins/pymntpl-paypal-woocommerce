@@ -142,18 +142,25 @@ class PaymentGateways {
 	}
 
 	public function add_scripts( $handles ) {
-		if ( ! is_admin() && ( $handles = apply_filters( 'wc_ppcp_script_dependencies', $handles, $this->assets, $this->context_handler ) ) ) {
+		if ( ! is_admin() && ( $handles = apply_filters( 'wc_ppcp_script_dependencies', $handles, $this->assets, $this->context_handler, $this ) ) ) {
 			// enqueue required script here
-			$this->assets->enqueue_script( 'wc-ppcp-frontend-commons', 'build/js/frontend-commons.js', $handles );
-			$this->assets->enqueue_style( 'wc-ppcp-style', 'build/css/styles.css' );
 
-			$this->asset_data->add( 'generalData', $this->get_general_asset_data() );
-			$this->asset_data->add( 'errorMessages', Main::container()->get( Messages::class )->get_messages() );
-			$this->asset_data->add( 'i18n', [
-				'locale'        => wp_json_encode( WC()->countries->get_country_locale() ),
-				'locale_fields' => wp_json_encode( WC()->countries->get_country_locale_field_selectors() )
-			] );
-			$this->payment_method_registry->add_payment_method_data( $this->asset_data, $this->context_handler );
+			if ( wp_script_is( 'wc-ppcp-frontend-commons' ) ) {
+				foreach ( $handles as $handle ) {
+					wp_enqueue_script( $handle );
+				}
+			} else {
+				$this->assets->enqueue_script( 'wc-ppcp-frontend-commons', 'build/js/frontend-commons.js', $handles );
+				$this->assets->enqueue_style( 'wc-ppcp-style', 'build/css/styles.css' );
+
+				$this->asset_data->add( 'generalData', $this->get_general_asset_data() );
+				$this->asset_data->add( 'errorMessages', Main::container()->get( Messages::class )->get_messages() );
+				$this->asset_data->add( 'i18n', [
+					'locale'        => wp_json_encode( WC()->countries->get_country_locale() ),
+					'locale_fields' => wp_json_encode( WC()->countries->get_country_locale_field_selectors() )
+				] );
+				$this->payment_method_registry->add_payment_method_data( $this->asset_data, $this->context_handler );
+			}
 		}
 	}
 

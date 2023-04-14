@@ -6,6 +6,7 @@ use PaymentPlugins\PayPalSDK\OrderApplicationContext;
 use PaymentPlugins\PayPalSDK\PurchaseUnit;
 use PaymentPlugins\WooCommerce\PPCP\Factories\CoreFactories;
 use PaymentPlugins\WooCommerce\PPCP\Logger;
+use PaymentPlugins\WooCommerce\PPCP\Utilities\OrderFilterUtil;
 use PaymentPlugins\WooCommerce\PPCP\Utils;
 use PaymentPlugins\WooCommerce\PPCP\WPPayPalClient;
 
@@ -84,6 +85,7 @@ class OrderPay extends AbstractRoute {
 					$paypal_order->getApplicationContext()->setShippingPreference( OrderApplicationContext::NO_SHIPPING );
 				}
 			}
+			OrderFilterUtil::filter_order( $paypal_order );
 			$result = $this->client->orderMode( $order )->orders->create( $paypal_order );
 			if ( is_wp_error( $result ) ) {
 				throw new \Exception( $result->get_error_message() );

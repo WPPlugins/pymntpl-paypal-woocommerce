@@ -26,7 +26,10 @@ class PayLaterMessageCart extends PayLaterBaseMessage {
 
     getMessageContainer() {
         const location = this.getSetting('cartLocation');
-        let el;
+        let el = document.getElementById('wc-ppcp-paylater-msg-cart');
+        if (el && this.getSetting('isShortcode')) {
+            return el;
+        }
         switch (location) {
             case 'shop_table':
                 el = document.getElementById('wc-ppcp-paylater-msg-cart');

@@ -41,7 +41,8 @@ class Utils {
 			$mappings = self::get_address_mappings( true );
 			$country  = $address->getCountryCode();
 		} else {
-			$mappings = self::get_address_mappings();
+			$args     = self::get_address_mappings();
+			$mappings = array_combine( \array_keys( $args ), array_values( array_keys( $args ) ) );
 			$country  = $address['country'];
 		}
 		$fields = WC()->countries->get_address_fields( $country, $type );

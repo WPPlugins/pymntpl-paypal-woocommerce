@@ -70,6 +70,10 @@ class PayPalExpressCheckoutGateway extends CheckoutGateway {
             this.$button.addClass(`button-count_${count}`);
         }
     }
+
+    getPaymentType() {
+        return 'express';
+    }
 }
 
 new PayPalExpressCheckoutGateway(cart, {id: 'ppcp', context: 'checkout'});

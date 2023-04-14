@@ -6,6 +6,8 @@ use PaymentPlugins\WooCommerce\PPCP\Package\AbstractPackage;
 
 class Package extends AbstractPackage {
 
+	public $id = 'mondial-relay';
+
 	public function is_active() {
 		return function_exists( 'MRWP_plugin_updater' );
 	}

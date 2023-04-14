@@ -4,7 +4,7 @@
 
 namespace Composer\Autoload;
 
-class ComposerStaticInit3667bb128bb6f2bc4e31dd4df5ae70f4
+class ComposerStaticInitfd8ebd8e16577823f649df88737a976f
 {
     public static $prefixLengthsPsr4 = array (
         'P' => 
@@ -14,6 +14,7 @@ class ComposerStaticInit3667bb128bb6f2bc4e31dd4df5ae70f4
             'PaymentPlugins\\PPCP\\WooFunnels\\' => 31,
             'PaymentPlugins\\PPCP\\Stripe\\' => 27,
             'PaymentPlugins\\PPCP\\MondialRelay\\' => 33,
+            'PaymentPlugins\\PPCP\\Elementor\\' => 30,
             'PaymentPlugins\\PPCP\\CheckoutWC\\' => 31,
             'PaymentPlugins\\PPCP\\Blocks\\' => 27,
         ),
@@ -39,6 +40,10 @@ class ComposerStaticInit3667bb128bb6f2bc4e31dd4df5ae70f4
         'PaymentPlugins\\PPCP\\MondialRelay\\' => 
         array (
             0 => __DIR__ . '/../..' . '/packages/mondial-relay/src',
+        ),
+        'PaymentPlugins\\PPCP\\Elementor\\' => 
+        array (
+            0 => __DIR__ . '/../..' . '/packages/elementor/src',
         ),
         'PaymentPlugins\\PPCP\\CheckoutWC\\' => 
         array (
@@ -131,9 +136,9 @@ class ComposerStaticInit3667bb128bb6f2bc4e31dd4df5ae70f4
     public static function getInitializer(ClassLoader $loader)
     {
         return \Closure::bind(function () use ($loader) {
-            $loader->prefixLengthsPsr4 = ComposerStaticInit3667bb128bb6f2bc4e31dd4df5ae70f4::$prefixLengthsPsr4;
-            $loader->prefixDirsPsr4 = ComposerStaticInit3667bb128bb6f2bc4e31dd4df5ae70f4::$prefixDirsPsr4;
-            $loader->classMap = ComposerStaticInit3667bb128bb6f2bc4e31dd4df5ae70f4::$classMap;
+            $loader->prefixLengthsPsr4 = ComposerStaticInitfd8ebd8e16577823f649df88737a976f::$prefixLengthsPsr4;
+            $loader->prefixDirsPsr4 = ComposerStaticInitfd8ebd8e16577823f649df88737a976f::$prefixDirsPsr4;
+            $loader->classMap = ComposerStaticInitfd8ebd8e16577823f649df88737a976f::$classMap;
 
         }, null, ClassLoader::class);
     }

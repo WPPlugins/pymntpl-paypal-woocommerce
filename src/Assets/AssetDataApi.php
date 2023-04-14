@@ -26,6 +26,10 @@ class AssetDataApi {
 		$this->data[ $key ] = $data;
 	}
 
+	public function get( $key ) {
+		return isset( $this->data[ $key ] ) ? $this->data[ $key ] : null;
+	}
+
 	public function remove( $key ) {
 		unset( $this->data[ $key ] );
 	}
@@ -36,6 +40,10 @@ class AssetDataApi {
 
 	public function has_data() {
 		return ! empty( $this->data );
+	}
+
+	public function exists( $key ) {
+		return \array_key_exists( $key, $this->data );
 	}
 
 	public function print_script_data( $data, $name ) {

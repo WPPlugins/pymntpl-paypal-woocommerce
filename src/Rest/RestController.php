@@ -6,6 +6,7 @@ namespace PaymentPlugins\WooCommerce\PPCP\Rest;
 
 use PaymentPlugins\PayPalSDK\PayPalClient;
 use PaymentPlugins\PayPalSDK\Utils;
+use PaymentPlugins\WooCommerce\PPCP\Admin\Settings\AdvancedSettings;
 use PaymentPlugins\WooCommerce\PPCP\Admin\Settings\APISettings;
 use PaymentPlugins\WooCommerce\PPCP\Cache\CacheHandler;
 use PaymentPlugins\WooCommerce\PPCP\Container\Container;
@@ -60,7 +61,7 @@ class RestController {
 			'cart/shipping'           => new CartShipping( ...$cart_args ),
 			'cart/checkout'           => new CartCheckout( ...$cart_args ),
 			'cart/refresh'            => new CartRefresh( $this->container->get( ContextHandler::class ) ),
-			'cart/order'              => new CartOrder( ...$cart_args ),
+			'cart/order'              => new CartOrder( $this->container->get( AdvancedSettings::class ), ...$cart_args ),
 			'order/pay'               => new OrderPay(
 				$this->container->get( CoreFactories::class ),
 				$this->container->get( PayPalClient::class ),

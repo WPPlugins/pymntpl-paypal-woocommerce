@@ -4,7 +4,7 @@ Tags: paypal, paylater, venmo, credit cards
 Requires at least: 4.7
 Tested up to: 6.2
 Requires PHP: 7.1
-Stable tag: 1.0.27
+Stable tag: 1.0.28
 Copyright: Payment Plugins
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
@@ -45,6 +45,11 @@ Our documentation has a step-by-step guide on how to connect the plugin to your 
 Payment Plugins is the team behind several of the highest reviewed and installed Payment integrations for WooCommerce.
 
 == Changelog ==
+= 1.0.28 - 4/14/23 =
+* Added - Elementor Payment buttons widget
+* Added - Elementor PayLater messaging widget
+* Added - Shortcodes ppcp_product_buttons, ppcp_cart_buttons, ppcp_product_message, & ppcp_cart_message which can be used to render the PayPal payment buttons and PayLater messaging
+* Added - Advanced Setting option where merchants can enable/disable checkout page field validation when the PayPal button is clicked
 = 1.0.27 - 4/4/23 =
 * Added - Option to control the Pay Later messaging location on product pages
 * Added - PAYMENT.CAPTURE.DENIED event added

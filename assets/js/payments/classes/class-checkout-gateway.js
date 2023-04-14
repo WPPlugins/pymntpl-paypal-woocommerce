@@ -111,7 +111,7 @@ class CheckoutGateway extends BaseGateway {
 
     createOrder(data, actions) {
         if (this.isPage('checkout')) {
-            const formData = this.convertFormToData();
+            const formData = {...this.convertFormToData(), ppcp_payment_type: this.getPaymentType()};
             return this.cart.createOrder(formData);
         } else {
             return this.cart.doOrderPay(this.id);
@@ -414,6 +414,10 @@ class CheckoutGateway extends BaseGateway {
         if (this.cart.applyFilters('checkout_submit_form', true, order, this)) {
             this.getForm().submit();
         }
+    }
+
+    getPaymentType() {
+        return 'checkout';
     }
 }
 

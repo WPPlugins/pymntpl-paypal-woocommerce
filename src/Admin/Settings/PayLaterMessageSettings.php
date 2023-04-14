@@ -794,23 +794,23 @@ class PayLaterMessageSettings extends AbstractSettings {
 
 	public function render_above_product_price() {
 		if ( $this->get_option( 'product_location' ) === 'above_price' ) {
-			$this->handle_add_to_cart();
+			$this->render_product_messaging();
 		}
 	}
 
 	public function render_below_product_price() {
 		if ( $this->get_option( 'product_location' ) === 'below_price' ) {
-			$this->handle_add_to_cart();
+			$this->render_product_messaging();
 		}
 	}
 
 	public function render_after_add_to_cart() {
 		if ( $this->get_option( 'product_location' ) === 'below_add_to_cart' ) {
-			$this->handle_add_to_cart();
+			$this->render_product_messaging();
 		}
 	}
 
-	public function handle_add_to_cart() {
+	public function render_product_messaging() {
 		global $product;
 		$payment_methods = WC()->payment_gateways()->payment_gateways();
 		$payment_method  = isset( $payment_methods['ppcp'] ) ? $payment_methods['ppcp'] : null;
@@ -824,6 +824,10 @@ class PayLaterMessageSettings extends AbstractSettings {
 				<?php
 			}
 		}
+	}
+
+	public function handle_add_to_cart() {
+		$this->render_product_messaging();
 	}
 
 	/**

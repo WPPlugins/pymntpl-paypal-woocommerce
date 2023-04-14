@@ -389,6 +389,10 @@ class PayPalGateway extends AbstractGateway {
 		<?php
 	}
 
+	public function get_funding_types() {
+		return [ 'paypal', 'paylater', 'card', 'venmo' ];
+	}
+
 	/**
 	 * @param \PaymentPlugins\WooCommerce\PPCP\ContextHandler $context
 	 *
@@ -396,7 +400,7 @@ class PayPalGateway extends AbstractGateway {
 	 */
 	public function get_payment_method_data( $context ) {
 		$data = [
-			'funding'              => array_values( array_filter( [ 'paypal', 'paylater', 'card', 'venmo' ], function ( $source ) {
+			'funding'              => array_values( array_filter( $this->get_funding_types(), function ( $source ) {
 				if ( $source === 'paypal' ) {
 					return true;
 				}
@@ -427,6 +431,11 @@ class PayPalGateway extends AbstractGateway {
 					'height'  => (int) $this->get_option( 'button_height' ),
 					'color'   => $this->get_option( 'card_button_color' ),
 					'tagline' => wc_string_to_bool( $this->get_option( 'card_tagline_enabled' ) )
+				],
+				'venmo'    => [
+					'layout' => 'vertical',
+					'shape'  => $this->get_option( 'button_shape' ),
+					'height' => (int) $this->get_option( 'button_height' )
 				]
 			],
 			'paypal_sections'      => array_merge( $this->get_option( 'sections', [] ), [ 'checkout' ] ),
@@ -525,7 +534,7 @@ class PayPalGateway extends AbstractGateway {
 			'minicart'         => __( 'Minicart', 'pymntpl-paypal-woocommerce' )
 		];
 		if ( $type === 'paypal' ) {
-			// If PayPal is enabled, it' always enbled on checkout
+			// If PayPal is enabled, it' always enabled on checkout
 			unset( $options['checkout'] );
 		} elseif ( $type === 'venmo' ) {
 			unset( $options['product'], $options['cart'] );

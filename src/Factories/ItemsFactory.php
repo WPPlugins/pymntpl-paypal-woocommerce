@@ -81,7 +81,7 @@ class ItemsFactory extends AbstractFactory {
 	 */
 	public function get_cart_item( $total, $name, $qty, $cart_item = null ) {
 		$product = $cart_item ? $cart_item['data'] : null;
-		$item    = ( new Item() )->setName( substr( $name, 0, 127 ) )
+		$item    = ( new Item() )->setName( $this->get_product_name( $name, $product ) )
 		                         ->setQuantity( $qty )
 		                         ->setUnitAmount( ( new Money() )->setCurrencyCode( $this->currency )
 		                                                         ->setValue( (string) $this->round( $total ) ) );
@@ -100,7 +100,7 @@ class ItemsFactory extends AbstractFactory {
 	 */
 	public function get_order_item( $order_item ) {
 		$product = $order_item->get_product();
-		$item    = ( new Item() )->setName( substr( $order_item->get_name(), 0, 127 ) )
+		$item    = ( new Item() )->setName( $this->get_product_name( $order_item->get_name(), $order_item ) )
 		                         ->setQuantity( $order_item->get_quantity() )
 		                         ->setSku( $this->get_product_sku( $product, $order_item ) )
 		                         ->setDescription( $this->get_product_description( $product, $order_item ) )
@@ -165,6 +165,24 @@ class ItemsFactory extends AbstractFactory {
 		}
 
 		return substr( $description, 0, 127 );
+	}
+
+	/**
+	 * @param                        $name
+	 * @param mixed                  $obj
+	 *
+	 * @return string
+	 */
+	private function get_product_name( $name, $obj ) {
+		if ( ! $name ) {
+			if ( $obj instanceof \WC_Product ) {
+				$name = sprintf( __( 'Product %1$s', 'pymntpl-paypal-woocommerce' ), $obj->get_id() );
+			} elseif ( $obj instanceof \WC_Order_Item_Product ) {
+				$name = sprintf( __( 'Product %1$s', 'pymntpl-paypal-woocommerce' ), $obj->get_product_id() );
+			}
+		}
+
+		return substr( $name, 0, 127 );
 	}
 
 }

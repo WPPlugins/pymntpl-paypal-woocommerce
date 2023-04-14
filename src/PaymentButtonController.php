@@ -84,12 +84,15 @@ class PaymentButtonController {
 		if ( $this->payment_gateways->get_api_settings()->is_connected() ) {
 			global $product;
 			$payment_methods = $this->payment_gateways->filter_by_available( $this->payment_gateways->get_product_payment_gateways() );
+			$position        = 'bottom';
 			if ( $product ) {
+				$position = $product->get_meta( '_ppcp_button_position' );
 				$this->assets_data->add( 'product', Utils::get_product_data( $product ) );
 			}
 			if ( $this->render_product_buttons && count( $payment_methods ) > 0 ) {
 				$this->template_loader->load_template( 'product/payment-methods.php', [
-					'payment_methods' => $payment_methods
+					'payment_methods' => $payment_methods,
+					'position'        => ! $position ? 'bottom' : $position
 				] );
 			}
 		}

@@ -11,6 +11,7 @@ return array(
     'PaymentPlugins\\PPCP\\WooFunnels\\' => array($baseDir . '/packages/woofunnels/src'),
     'PaymentPlugins\\PPCP\\Stripe\\' => array($baseDir . '/packages/stripe/src'),
     'PaymentPlugins\\PPCP\\MondialRelay\\' => array($baseDir . '/packages/mondial-relay/src'),
+    'PaymentPlugins\\PPCP\\Elementor\\' => array($baseDir . '/packages/elementor/src'),
     'PaymentPlugins\\PPCP\\CheckoutWC\\' => array($baseDir . '/packages/checkoutwc/src'),
     'PaymentPlugins\\PPCP\\Blocks\\' => array($baseDir . '/packages/blocks/src'),
 );

@@ -127,6 +127,14 @@ abstract class AbstractGateway extends \WC_Payment_Gateway {
 		return [];
 	}
 
+	public function add_section_enabled( $key ) {
+		$sections = $this->get_option( 'sections', [] );
+		if ( ! in_array( $key, $sections ) ) {
+			$sections[] = $key;
+		}
+		$this->settings['sections'] = $sections;
+	}
+
 	public function is_section_enabled( $key ) {
 		return in_array( $key, $this->get_option( 'sections', [] ) );
 	}
