@@ -130,7 +130,7 @@ class CartOrder extends AbstractCart {
 				// from billing_first_name => first_name
 				$address_key = substr( $key, strlen( $address_type ) );
 				$value       = isset( $address[ $address_key ] ) ? $address[ $address_key ] : null;
-				if ( isset( $field['required'] ) && $field['required'] ) {
+				if ( $field['required'] ) {
 					if ( ! \is_string( $value ) || ! strlen( $value ) ) {
 						$field_label = isset( $field['label'] ) ? $field['label'] : $key;
 
