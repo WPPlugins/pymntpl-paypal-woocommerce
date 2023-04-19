@@ -4,7 +4,7 @@ Tags: paypal, paylater, venmo, credit cards
 Requires at least: 4.7
 Tested up to: 6.2
 Requires PHP: 7.1
-Stable tag: 1.0.29
+Stable tag: 1.0.30
 Copyright: Payment Plugins
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
@@ -45,6 +45,10 @@ Our documentation has a step-by-step guide on how to connect the plugin to your 
 Payment Plugins is the team behind several of the highest reviewed and installed Payment integrations for WooCommerce.
 
 == Changelog ==
+= 1.0.30 - 4/19/23 =
+* Fixed - PayLater Elementor widget triggering Elementor editor error under certain conditions
+* Updated - Improved checkout page validation logic
+* Updated - Prevent "undefined" value being assigned to order address fields that have been removed using via filter woocommerce_checkout_fields
 = 1.0.29 - 4/14/23 =
 * Fixed - throw Exception statement which needed to be changed for PHP version less than 7.5
 = 1.0.28 - 4/14/23 =

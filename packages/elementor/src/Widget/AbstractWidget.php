@@ -41,7 +41,7 @@ abstract class AbstractWidget extends Widget_Base {
 
 	protected $widget_name;
 
-	protected $is_frontend;
+	protected $frontend = false;
 
 	protected $gateway;
 
@@ -88,7 +88,7 @@ abstract class AbstractWidget extends Widget_Base {
 	}
 
 	public function before_render() {
-		$this->is_frontend = true;
+		$this->frontend = true;
 	}
 
 	protected function get_paypal_editor_script() {
@@ -101,6 +101,10 @@ abstract class AbstractWidget extends Widget_Base {
 
 	protected function get_gateway() {
 		return $this->payment_method_registry->get( 'ppcp' );
+	}
+
+	public function is_frontend_request() {
+		return $this->frontend;
 	}
 
 }

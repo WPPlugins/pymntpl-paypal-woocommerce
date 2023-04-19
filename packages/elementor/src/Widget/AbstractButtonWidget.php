@@ -172,7 +172,7 @@ abstract class AbstractButtonWidget extends AbstractWidget {
 	}
 
 	protected function add_script_data() {
-		if ( $this->is_supported_page() && $this->is_frontend ) {
+		if ( $this->is_supported_page() && $this->is_frontend_request() ) {
 			if ( $this->asset_data->exists( 'ppcp_data' ) ) {
 				$old_data            = $this->asset_data->get( 'ppcp_data' );
 				$old_data['funding'] = [];

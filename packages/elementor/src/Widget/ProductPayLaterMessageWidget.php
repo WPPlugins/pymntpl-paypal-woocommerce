@@ -215,7 +215,7 @@ class ProductPayLaterMessageWidget extends AbstractWidget {
 	 * @return void
 	 */
 	public function add_script_data( $data_api, $context ) {
-		if ( $context->is_product() ) {
+		if ( $context->is_product() && $this->is_frontend_request() ) {
 			$data = $data_api->get( 'payLaterMessage' );
 			if ( ! $data ) {
 				$data = [];

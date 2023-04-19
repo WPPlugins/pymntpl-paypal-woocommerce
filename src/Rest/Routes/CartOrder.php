@@ -48,7 +48,7 @@ class CartOrder extends AbstractCart {
 		$order = $this->get_order_from_cart( $request );
 		try {
 			if ( $this->is_checkout_initiated( $request ) && $this->is_checkout_validation_enabled() ) {
-				$this->validate_checkout_fields( WC()->customer );
+				$this->validate_checkout_fields( WC()->customer, $request );
 			}
 
 			$result = $this->client->orders->create( $order );
@@ -70,14 +70,14 @@ class CartOrder extends AbstractCart {
 	 * @param \WP_REST_Request $request
 	 */
 	private function update_customer_data( $customer, $request ) {
-		$customer->set_billing_email( isset( $request['billing_email'] ) ? $request['billing_email'] : null );
-		$customer->set_billing_phone( isset( $request['billing_phone'] ) ? $request['billing_phone'] : null );
+		$customer->set_billing_email( isset( $request['billing_email'] ) ? $request['billing_email'] : '' );
+		$customer->set_billing_phone( isset( $request['billing_phone'] ) ? $request['billing_phone'] : '' );
 		$fields         = [ 'first_name', 'last_name', 'country', 'state', 'postcode', 'city', 'address_1', 'address_2' ];
 		$billing_prefix = apply_filters( 'wc_ppcp_cart_order_billing_prefix', 'billing', $request );
 		$props          = [];
 		foreach ( $fields as $field ) {
 			$key                     = "{$billing_prefix}_{$field}";
-			$props["billing_$field"] = isset( $request[ $key ] ) ? wc_clean( wp_unslash( $request[ $key ] ) ) : null;
+			$props["billing_$field"] = isset( $request[ $key ] ) ? wc_clean( wp_unslash( $request[ $key ] ) ) : '';
 		}
 		if ( wc_ship_to_billing_address_only() ) {
 			$customer->set_props( $props );
@@ -85,7 +85,7 @@ class CartOrder extends AbstractCart {
 			$shipping_prefix = apply_filters( 'wc_ppcp_cart_order_shipping_prefix', isset( $request['ship_to_different_address'] ) ? 'shipping' : 'billing', $request );
 			foreach ( $fields as $field ) {
 				$key                      = "{$shipping_prefix}_{$field}";
-				$props["shipping_$field"] = isset( $request[ $key ] ) ? wc_clean( wp_unslash( $request[ $key ] ) ) : null;
+				$props["shipping_$field"] = isset( $request[ $key ] ) ? wc_clean( wp_unslash( $request[ $key ] ) ) : '';
 			}
 			$customer->set_props( $props );
 		}
@@ -96,44 +96,41 @@ class CartOrder extends AbstractCart {
 	 *
 	 * @return void
 	 */
-	private function validate_checkout_fields( $customer ) {
-		// validate billing fields
-		$country = $customer->get_billing_country();
-		if ( ! $country ) {
-			$country = WC()->countries->get_base_country();
-			if ( ! $country ) {
-				throw new \Exception( 'Country is required' );
-			}
+	private function validate_checkout_fields( $customer, $request ) {
+		$checkout = WC()->checkout();
+		$fields   = $checkout ? $checkout->get_checkout_fields() : [];
+		if ( WC()->cart && ! WC()->cart->needs_shipping() ) {
+			unset( $fields['shipping'] );
 		}
-		$keys = [ 'billing_' ];
-		if ( WC()->cart && WC()->cart->needs_shipping() ) {
-			$keys[] = 'shipping_';
-		}
-		foreach ( $keys as $address_type ) {
-			$fields         = WC()->countries->get_address_fields( $country, $address_type );
-			$address_prefix = substr( $address_type, 0, strlen( $address_type ) - 1 );
-			$address        = [
-				'first_name' => $customer->{"get_{$address_prefix}_first_name"}(),
-				'last_name'  => $customer->{"get_{$address_prefix}_last_name"}(),
-				'country'    => $country,
-				'state'      => $customer->{"get_{$address_prefix}_state"}(),
-				'city'       => $customer->{"get_{$address_prefix}_city"}(),
-				'postcode'   => $customer->{"get_{$address_prefix}_postcode"}(),
-				'address_1'  => $customer->{"get_{$address_prefix}_address_1"}(),
-				'address_2'  => $customer->{"get_{$address_prefix}_address_2"}()
-			];
-			if ( $address_prefix === 'billing' ) {
-				$address['email'] = $customer->get_billing_email();
-				$address['phone'] = $customer->get_billing_phone();
+		foreach ( $fields as $fieldset_key => $fieldset ) {
+			if ( $fieldset_key === 'account' ) {
+				if ( is_user_logged_in() || ( ! $checkout->is_registration_required() && empty( $request['createaccount'] ) ) ) {
+					continue;
+				}
 			}
-			foreach ( $fields as $key => $field ) {
-				// from billing_first_name => first_name
-				$address_key = substr( $key, strlen( $address_type ) );
-				$value       = isset( $address[ $address_key ] ) ? $address[ $address_key ] : null;
-				if ( $field['required'] ) {
+			foreach ( $fieldset as $key => $field ) {
+				if ( isset( $field['required'] ) && $field['required'] ) {
+					$field_label = $field['label'] ?? $key;
+					switch ( $fieldset_key ) {
+						case 'billing':
+						case 'shipping':
+							$method = "get_{$key}";
+							if ( method_exists( $customer, $method ) ) {
+								$value = $customer->{$method}();
+							} else {
+								$value = $request[ $key ] ?? '';
+							}
+							break;
+						default:
+							$value = $request[ $key ] ?? '';
+							break;
+					}
 					if ( ! \is_string( $value ) || ! strlen( $value ) ) {
-						$field_label = isset( $field['label'] ) ? $field['label'] : $key;
-
+						if ( $fieldset_key === 'billing' ) {
+							$field_label = sprintf( _x( 'Billing %s', 'checkout-validation', 'woocommerce' ), $field_label );
+						} elseif ( $fieldset_key === 'shipping' ) {
+							$field_label = sprintf( _x( 'Shipping %s', 'checkout-validation', 'woocommerce' ), $field_label );
+						}
 						throw new \Exception( sprintf( __( '%s is a required field.', 'woocommerce' ), esc_html( $field_label ) ) );
 					}
 				}
