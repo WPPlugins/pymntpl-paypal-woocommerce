@@ -49,9 +49,11 @@ class PaymentResult {
 			$this->success       = false;
 			$this->error_message = $error_message;
 		} else {
-			$this->success         = true;
-			$this->paypal_order    = $paypal_order;
-			$this->paypal_order_id = $paypal_order->getId();
+			$this->success      = true;
+			$this->paypal_order = $paypal_order;
+			if ( $paypal_order ) {
+				$this->paypal_order_id = $paypal_order->getId();
+			}
 		}
 		$this->order          = $order;
 		$this->payment_method = $payment_method;

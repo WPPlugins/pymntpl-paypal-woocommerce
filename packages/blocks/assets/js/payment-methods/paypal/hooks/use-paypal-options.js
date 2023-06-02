@@ -135,21 +135,25 @@ export const usePayPalOptions = (
 
     const onApprove = useCallback(async (data, actions) => {
         const paymentData = {
+            order: {},
             orderId: data.orderID,
             billingToken: data.billingToken || '',
+            billingTokenData: null
         }
         if (data.billingToken) {
             try {
                 paymentData.billingTokenData = await handleBillingToken(data.billingToken);
+                setPaymentData(paymentData);
             } catch (error) {
                 setError(error);
             }
+        } else {
+            actions.order.get().then(response => {
+                setPaymentData({...paymentData, order: response});
+            }).catch(error => {
+                setError(error);
+            });
         }
-        actions.order.get().then(response => {
-            setPaymentData({...paymentData, order: response});
-        }).catch(error => {
-            setError(error);
-        });
     }, [setError, handleBillingToken]);
 
     const onShippingChange = useCallback((data, actions) => {
@@ -208,7 +212,8 @@ export const usePayPalOptions = (
             method: 'POST',
             url: getRestPath('/wc-ppcp/v1/billing-agreement/token'),
             data: {
-                context: 'checkout'
+                context: 'checkout',
+                payment_method: 'ppcp',
             }
         }).then(token => {
             return token;

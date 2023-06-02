@@ -5,15 +5,15 @@ namespace PaymentPlugins\PayPalSDK;
 
 /**
  * @property \PaymentPlugins\PayPalSDK\OrderApplicationContext $application_context
- * @property string                                            $id
- * @property string                                            $intent
- * @property PaymentSource                                     $payment_source
- * @property Payer                                             $payer
- * @property Collection                                        $purchase_units
- * @property string                                            $status
- * @property Collection                                        $links
- * @property string                                            $create_time
- * @property string                                            $update_time
+ * @property string $id
+ * @property string $intent
+ * @property PaymentSource $payment_source
+ * @property Payer $payer
+ * @property Collection $purchase_units
+ * @property string $status
+ * @property Collection $links
+ * @property string $create_time
+ * @property string $update_time
  *
  * Class Order
  * @package PaymentPlugins\PayPalSDK
@@ -24,7 +24,11 @@ class Order extends AbstractObject {
 
 	const AUTHORIZE = 'AUTHORIZE';
 
+	const APPROVED = 'APPROVED';
+
 	const COMPLETED = 'COMPLETED';
+
+	const PAYER_ACTION_REQUIRED = 'PAYER_ACTION_REQUIRED';
 
 	/**
 	 * @return \PaymentPlugins\PayPalSDK\OrderApplicationContext
@@ -190,4 +194,11 @@ class Order extends AbstractObject {
 		return $this->status === self::COMPLETED;
 	}
 
+	/**
+	 * return true if the order requires the payer to take an action.
+	 * @return bool
+	 */
+	public function isActionRequired() {
+		return $this->status === self::PAYER_ACTION_REQUIRED;
+	}
 }

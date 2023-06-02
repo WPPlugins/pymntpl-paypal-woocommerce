@@ -4,7 +4,7 @@ Tags: paypal, paylater, venmo, credit cards
 Requires at least: 4.7
 Tested up to: 6.2
 Requires PHP: 7.1
-Stable tag: 1.0.31
+Stable tag: 1.0.32
 Copyright: Payment Plugins
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
@@ -45,6 +45,10 @@ Our documentation has a step-by-step guide on how to connect the plugin to your 
 Payment Plugins is the team behind several of the highest reviewed and installed Payment integrations for WooCommerce.
 
 == Changelog ==
+= 1.0.32 - 6/2/23 =
+* Updated - Added margin-top to PayPal button in FunnelKit Cart
+* Fixed - Null exception when processing a subscription with a free trial.
+* Fixed - Don't update customer address info on cart page if PayPal button clicked to ensure the shipping option remains the same
 = 1.0.31 - 5/23/23 =
 * Fixed - Handle case where the order requires additional approval before it can be processed
 * Fixed - Add Billing Agreement and Payer ID to subscriptions created via FunnelKit Upsell
