@@ -31,6 +31,7 @@ class CheckoutGateway extends BaseGateway {
         $(document.body).on(`checkout_place_order_${this.id}`, this.validateCheckoutFields.bind(this));
         $(document.body).on('click', '.wc-ppcp-cancel__payment', this.cancelPayment.bind(this));
         $(document.body).on('change', '[name="terms"]', this.handleTermsClick.bind(this));
+        $(document.body).on('change', '[type="checkbox"]', this.handleCheckboxChange.bind(this));
         window.addEventListener('hashchange', this.handleHashError.bind(this));
         this.handleOrderPay();
     }
@@ -328,6 +329,10 @@ class CheckoutGateway extends BaseGateway {
                 }
             }
         }
+    }
+
+    handleCheckboxChange() {
+        setTimeout(this.handleTermsClick.bind(this), 250);
     }
 
     onInit(source, data, actions) {

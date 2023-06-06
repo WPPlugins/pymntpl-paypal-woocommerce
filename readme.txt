@@ -4,7 +4,7 @@ Tags: paypal, paylater, venmo, credit cards
 Requires at least: 4.7
 Tested up to: 6.2
 Requires PHP: 7.1
-Stable tag: 1.0.32
+Stable tag: 1.0.33
 Copyright: Payment Plugins
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
@@ -45,6 +45,9 @@ Our documentation has a step-by-step guide on how to connect the plugin to your 
 Payment Plugins is the team behind several of the highest reviewed and installed Payment integrations for WooCommerce.
 
 == Changelog ==
+= 1.0.33 - 6/6/23 =
+* Updated - Germanized plugin no longer triggers change event when terms checkbox is changed. Had to adjust code to account for this scenario
+and any other plugins that alter the standard WooCommerce checkbox behavior.
 = 1.0.32 - 6/2/23 =
 * Updated - Added margin-top to PayPal button in FunnelKit Cart
 * Fixed - Null exception when processing a subscription with a free trial.
