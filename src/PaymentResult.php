@@ -41,6 +41,12 @@ class PaymentResult {
 	 * @param string                                    $error_message
 	 */
 	public function __construct( $paypal_order, \WC_Order $order, AbstractGateway $payment_method = null, $error_message = '' ) {
+		$this->order          = $order;
+		$this->payment_method = $payment_method;
+		$this->initialize( $paypal_order, $error_message );
+	}
+
+	public function initialize( $paypal_order, $error_message = '' ) {
 		if ( is_wp_error( $paypal_order ) ) {
 			$this->success       = false;
 			$this->error_message = $paypal_order->get_error_message();
@@ -55,8 +61,6 @@ class PaymentResult {
 				$this->paypal_order_id = $paypal_order->getId();
 			}
 		}
-		$this->order          = $order;
-		$this->payment_method = $payment_method;
 	}
 
 	public function success() {
@@ -141,6 +145,22 @@ class PaymentResult {
 		return ! $this->success()
 		       && ( $this->error_code === 'PAYER_ACTION_REQUIRED'
 		            || $this->error_code === 'ORDER_NOT_APPROVED' );
+	}
+
+	/**
+	 * @since 1.0.34
+	 * @return bool
+	 */
+	public function already_captured() {
+		return ! $this->success() && $this->error_code === 'ORDER_ALREADY_CAPTURED';
+	}
+
+	/**
+	 * @since 1.0.34
+	 * @return bool
+	 */
+	public function already_authorized() {
+		return ! $this->success() && $this->error_code === 'ORDER_ALREADY_AUTHORIZED';
 	}
 
 	private function get_approval_url() {

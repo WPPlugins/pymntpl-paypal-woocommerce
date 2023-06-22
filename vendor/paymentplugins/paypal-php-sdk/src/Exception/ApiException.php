@@ -35,7 +35,11 @@ class ApiException extends \Exception {
 
 		if ( isset( $data['details'] ) && \is_array( $data['details'] ) ) {
 			foreach ( $data['details'] as $error ) {
-				$this->errorCode = $error['issue'];
+				if ( isset( $error['issue'] ) ) {
+					$this->errorCode = $error['issue'];
+				} elseif ( isset( $error['name'] ) ) {
+					$this->errorCode = $error['name'];
+				}
 			}
 		}
 	}

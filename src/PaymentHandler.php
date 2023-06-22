@@ -91,9 +91,15 @@ class PaymentHandler {
 			if ( $result->success() ) {
 				$this->payment_complete( $order, $result );
 			} else {
-				$order->update_status( 'failed' );
-				$order->add_order_note( sprintf( __( 'Error processing payment. Reason: %s', 'pymntpl-paypal-woocommerce' ),
-					$result->get_error_message() ) );
+				if ( $result->already_captured() || $result->already_authorized() ) {
+					$paypal_order = $this->client->orders->retrieve( $paypal_order_id );
+					$result->initialize( $paypal_order );
+					$this->payment_complete( $order, $result );
+				} else {
+					$order->update_status( 'failed' );
+					$order->add_order_note( sprintf( __( 'Error processing payment. Reason: %s', 'pymntpl-paypal-woocommerce' ),
+						$result->get_error_message() ) );
+				}
 			}
 			OrderLock::release_order_lock( $order );
 
@@ -119,7 +125,7 @@ class PaymentHandler {
 	 */
 	public function payment_complete( \WC_Order $order, PaymentResult $result ) {
 		if ( $result->is_captured() ) {
-			PayPalFee::add_fee_to_order( $order, $result->get_capture()->seller_receivable_breakdown, false );
+			PayPalFee::add_fee_to_order( $order, $result->get_capture()->getSellerReceivableBreakdown(), false );
 			$capture = $result->get_capture();
 			if ( $capture->getStatus() === Capture::PENDING ) {
 				$order->set_transaction_id( $capture->getId() );
