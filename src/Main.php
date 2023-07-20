@@ -342,6 +342,11 @@ class Main {
 		$this->container->register( \PaymentPlugins\PPCP\Elementor\Package::class, function ( $container ) {
 			return new \PaymentPlugins\PPCP\Elementor\Package( $container, $this->version );
 		} );
+		$this->container->register( \PaymentPlugins\PPCP\WooCommerceExtraProductOptions\Package::class, function ( $container ) {
+			return new \PaymentPlugins\PPCP\WooCommerceExtraProductOptions\Package( $container, $this->version );
+		} );
+
+
 		$this->container->register( PackageRegistry::class, function ( $container ) {
 			return new PackageRegistry( $container );
 		} );
@@ -353,7 +358,8 @@ class Main {
 				\PaymentPlugins\PPCP\Stripe\Package::class,
 				\PaymentPlugins\PPCP\WooFunnels\Package::class,
 				\PaymentPlugins\PPCP\MondialRelay\Package::class,
-				\PaymentPlugins\PPCP\Elementor\Package::class
+				\PaymentPlugins\PPCP\Elementor\Package::class,
+				\PaymentPlugins\PPCP\WooCommerceExtraProductOptions\Package::class
 			] );
 
 			return $package_controller;

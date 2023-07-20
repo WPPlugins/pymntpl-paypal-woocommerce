@@ -4,7 +4,7 @@ Tags: paypal, paylater, venmo, credit cards
 Requires at least: 4.7
 Tested up to: 6.2
 Requires PHP: 7.1
-Stable tag: 1.0.34
+Stable tag: 1.0.35
 Copyright: Payment Plugins
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
@@ -45,7 +45,10 @@ Our documentation has a step-by-step guide on how to connect the plugin to your 
 Payment Plugins is the team behind several of the highest reviewed and installed Payment integrations for WooCommerce.
 
 == Changelog ==
-= 1.0.34 - =
+= 1.0.35 - 7/20/23 =
+* Added - Scope TRACKING_SHIPMENT_READWRITE to connection parameters so tracking API can be used. Merchants will need to re-connect via the API settings page if they want this feature.
+* Added - Support for WooCommerce Extra Product Options plugin. Extra product options are now accounted for on the product page when using PayPal as an express payment option.
+= 1.0.34 - 6/22/23 =
 * Fixed - Show correct error message when PayPal account doesn't have reference transactions enabled.
 * Updated - Handle scenario where payment already captured.
 = 1.0.33 - 6/6/23 =

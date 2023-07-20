@@ -77,7 +77,7 @@ class Cart extends Event {
         return apiFetch({
             method: 'POST',
             url: getRestRoute('cart/item'),
-            data
+            data: this.applyFilters('addToCartData', data, this)
         }).then(response => {
             return this.sanitizeResponse(response);
         }).catch(error => {

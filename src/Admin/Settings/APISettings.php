@@ -275,7 +275,6 @@ class APISettings extends AbstractSettings {
 		$client       = Main::container()->get( PayPalClient::class );
 		$sellar_nonce = Utils::random_string();
 		$tracking_id  = Utils::random_string( 32 );
-		$result       = [];
 		$args         = [
 			'environment' => $environment,
 			'request'     => [
@@ -298,7 +297,8 @@ class APISettings extends AbstractSettings {
 								'first_party_details' => [
 									'features'     => [
 										'PAYMENT',
-										'REFUND'
+										'REFUND',
+										'TRACKING_SHIPMENT_READWRITE'
 									],
 									'seller_nonce' => $sellar_nonce
 								],
