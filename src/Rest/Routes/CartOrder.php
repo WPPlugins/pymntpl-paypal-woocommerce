@@ -2,13 +2,8 @@
 
 namespace PaymentPlugins\WooCommerce\PPCP\Rest\Routes;
 
-use PaymentPlugins\PayPalSDK\PayPalClient;
 use PaymentPlugins\WooCommerce\PPCP\Admin\Settings\AdvancedSettings;
-use PaymentPlugins\WooCommerce\PPCP\Cache\CacheInterface;
 use PaymentPlugins\WooCommerce\PPCP\Constants;
-use PaymentPlugins\WooCommerce\PPCP\Factories\CoreFactories;
-use PaymentPlugins\WooCommerce\PPCP\Logger;
-use PaymentPlugins\WooCommerce\PPCP\Utils;
 
 /**
  * Route that is called when the PayPal integration requests an order ID.
@@ -143,7 +138,13 @@ class CartOrder extends AbstractCart {
 						} elseif ( $fieldset_key === 'shipping' ) {
 							$field_label = sprintf( _x( 'Shipping %s', 'checkout-validation', 'woocommerce' ), $field_label );
 						}
-						throw new \Exception( sprintf( __( '%s is a required field.', 'woocommerce' ), esc_html( $field_label ) ) );
+						throw new \Exception( esc_html( apply_filters( 'wc_ppcp_checkout_field_validation_label',
+								sprintf( __( '%s is a required field.', 'woocommerce' ), $field_label ),
+								$field,
+								$key,
+								$fieldset_key
+							)
+						) );
 					}
 				}
 			}

@@ -153,4 +153,13 @@ class Utils {
 		return null;
 	}
 
+	public static function get_queried_product_id() {
+		global $product;
+		if ( ! $product || \is_string( $product ) ) {
+			return get_queried_object_id();
+		}
+
+		return $product;
+	}
+
 }

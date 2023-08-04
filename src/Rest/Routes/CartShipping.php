@@ -53,6 +53,8 @@ class CartShipping extends AbstractCart {
 
 		$this->populate_post_data( $request );
 
+		$this->add_shipping_hooks();
+
 		$this->calculate_totals();
 
 		// check if there are any shipping rates available.
@@ -130,6 +132,10 @@ class CartShipping extends AbstractCart {
 		}
 
 		return false;
+	}
+
+	private function add_shipping_hooks() {
+		add_filter( 'woocommerce_cart_ready_to_calc_shipping', '__return_true', 1000 );
 	}
 
 }

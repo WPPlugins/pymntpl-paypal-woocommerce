@@ -15,6 +15,7 @@ use PaymentPlugins\WooCommerce\PPCP\Payments\Gateways\AbstractGateway;
 use PaymentPlugins\WooCommerce\PPCP\Payments\Gateways\PayPal;
 use PaymentPlugins\WooCommerce\PPCP\Payments\Gateways\PayPalGateway;
 use PaymentPlugins\WooCommerce\PPCP\Container\Container;
+use PaymentPlugins\WooCommerce\PPCP\Utils;
 
 class PaymentGateways {
 
@@ -80,9 +81,7 @@ class PaymentGateways {
 	}
 
 	public function get_product_payment_gateways() {
-		global $product;
-
-		return $this->payment_method_registry->get_product_payment_gateways( $product );
+		return $this->payment_method_registry->get_product_payment_gateways( Utils::get_queried_product_id() );
 	}
 
 	public function get_express_payment_gateways() {

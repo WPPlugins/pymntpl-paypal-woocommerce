@@ -51,7 +51,7 @@ class ProductData {
 	public function save( \WC_Product $product ) {
 		foreach ( WC()->payment_gateways()->payment_gateways() as $payment_method ) {
 			if ( $payment_method instanceof AbstractGateway ) {
-				$setting    = new ProductSettings( $product, $payment_method );
+				$setting    = new ProductSettings( $product );
 				$change_key = "wc_{$setting->id}_options_change";
 				if ( isset( $change_key ) && 'yes' === $_POST[ $change_key ] && $setting->form_fields ) {
 					$setting->process_admin_options();

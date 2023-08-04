@@ -8,6 +8,7 @@ use PaymentPlugins\WooCommerce\PPCP\Main;
 use PaymentPlugins\WooCommerce\PPCP\PayPalQueryParams;
 use PaymentPlugins\WooCommerce\PPCP\ProductSettings;
 use PaymentPlugins\WooCommerce\PPCP\Tokens\PayPalToken;
+use PaymentPlugins\WooCommerce\PPCP\Utils;
 
 /**
  * Class PayPal
@@ -444,8 +445,7 @@ class PayPalGateway extends AbstractGateway {
 			'venmo_sections'       => $this->get_option( 'venmo_sections', [] )
 		];
 		if ( $context->is_product() ) {
-			global $product;
-			$settings                        = new ProductSettings( $product, $this );
+			$settings                        = new ProductSettings( Utils::get_queried_product_id() );
 			$data['funding']                 = array_values( array_filter( [ 'paypal', 'paylater', 'card' ], function ( $type ) use ( $settings ) {
 				return wc_string_to_bool( $settings->get_option( "{$type}_enabled" ) );
 			} ) );
@@ -458,7 +458,7 @@ class PayPalGateway extends AbstractGateway {
 	}
 
 	public function is_product_section_enabled( $product ) {
-		$setting = new ProductSettings( $product, $this );
+		$setting = new ProductSettings( $product );
 		$values  = [
 			wc_string_to_bool( $setting->get_option( 'paypal_enabled' ) ),
 			wc_string_to_bool( $setting->get_option( 'paylater_enabled' ) ),
@@ -495,13 +495,13 @@ class PayPalGateway extends AbstractGateway {
 					'title'   => __( 'Pay Later Enabled', 'pymntpl-paypal-woocommerce' ),
 					'type'    => 'checkbox',
 					'value'   => 'yes',
-					'default' => in_array( 'product', $this->get_option( 'paylater_sections', [] ) ) ? 'yes' : 'no'
+					'default' => wc_string_to_bool( $this->get_option( 'paylater_enabled' ) ) && in_array( 'product', $this->get_option( 'paylater_sections', [] ) ) ? 'yes' : 'no'
 				],
 				'card_enabled'     => [
 					'title'   => __( 'Credit Card Enabled', 'pymntpl-paypal-woocommerce' ),
 					'type'    => 'checkbox',
 					'value'   => 'yes',
-					'default' => in_array( 'product', $this->get_option( 'credit_card_sections', [] ) ) ? 'yes' : 'no'
+					'default' => wc_string_to_bool( $this->get_option( 'card_enabled' ) ) && in_array( 'product', $this->get_option( 'credit_card_sections', [] ) ) ? 'yes' : 'no'
 				],
 				'width'            => [
 					'title'       => __( 'Button Width', 'pymntpl-paypal-woocommerce' ),
@@ -550,8 +550,7 @@ class PayPalGateway extends AbstractGateway {
 	public function add_query_params( PayPalQueryParams $query_params, $context ) {
 		if ( $query_params->flow === 'checkout' ) {
 			if ( $context->is_product() ) {
-				global $product;
-				$setting              = new ProductSettings( $product, $this );
+				$setting              = new ProductSettings( Utils::get_queried_product_id() );
 				$query_params->intent = $setting->get_option( 'intent' );
 			} else {
 				$query_params->intent = $this->get_option( 'intent' );

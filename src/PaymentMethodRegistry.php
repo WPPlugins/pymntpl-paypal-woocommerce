@@ -57,13 +57,13 @@ class PaymentMethodRegistry extends Registry\BaseRegistry {
 		$gateways = [];
 		if ( $product ) {
 			foreach ( $this->get_registered_integrations() as $payment_method ) {
-				if ( $payment_method->is_product_section_enabled( $product ) ) {
+				if ( $payment_method->is_product_section_enabled( $product ) && ! apply_filters( 'wc_ppcp_is_product_section_disabled', false, $product ) ) {
 					$gateways[] = $payment_method;
 				}
 			}
 		}
 
-		return apply_filters( 'wc_ppcp_product_payment_gateways', $gateways );
+		return apply_filters( 'wc_ppcp_product_payment_gateways', $gateways, $product );
 	}
 
 	public function get_express_payment_gateways() {
@@ -116,11 +116,8 @@ class PaymentMethodRegistry extends Registry\BaseRegistry {
 
 	public function add_product_script_dependencies() {
 		$handles = [];
-		global $product;
-		foreach ( $this->get_active_integrations() as $payment_method ) {
-			if ( $payment_method->is_product_section_enabled( $product ) ) {
-				$handles = array_merge( $handles, $payment_method->get_product_script_handles() );
-			}
+		foreach ( $this->get_product_payment_gateways( Utils::get_queried_product_id() ) as $payment_method ) {
+			$handles = array_merge( $handles, $payment_method->get_product_script_handles() );
 		}
 
 		return $handles;
