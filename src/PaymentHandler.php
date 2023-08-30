@@ -61,6 +61,9 @@ class PaymentHandler {
 				$paypal_order_id = $this->get_paypal_order_id_from_request();
 				if ( ! $paypal_order_id ) {
 					$paypal_order_id = $this->cache->get( Constants::PAYPAL_ORDER_ID );
+					if ( ! $paypal_order_id ) {
+						throw new \Exception( __( 'Please click the PayPal button before proceeding with your order.', 'pymntpl-paypal-woocommerce' ) );
+					}
 				}
 				$paypal_order = $this->client->orderMode( $order )->orders->retrieve( $paypal_order_id );
 			}
@@ -229,12 +232,6 @@ class PaymentHandler {
 	 * @param string    $reason
 	 */
 	public function process_refund( \WC_Order $order, $amount, $reason = '' ) {
-		// make sure the order can be refunded.
-		$paypal_order = $this->client->orderMode( $order )->orders->retrieve( $order->get_meta( Constants::ORDER_ID ) );
-		if ( is_wp_error( $paypal_order ) ) {
-			return $paypal_order;
-		}
-
 		$id = $order->get_transaction_id();
 		if ( empty( $id ) ) {
 			// transaction is empty so check if there is an authorization ID.
@@ -396,6 +393,10 @@ class PaymentHandler {
 		$token->initialize_from_payer( $order->payer );
 
 		return $token;
+	}
+
+	public function get_cache() {
+		return $this->cache;
 	}
 
 }

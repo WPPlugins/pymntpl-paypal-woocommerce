@@ -3,40 +3,12 @@
 /**
  * @var \PaymentPlugins\WooCommerce\PPCP\Assets\AssetsApi $assets
  */
-$user      = wp_get_current_user();
+$user = wp_get_current_user();
 //$signed_up = get_option( 'wc_ppcp_admin_signup', false );
 ?>
 <div class="wc-ppcp-main__page">
     <div class="wc-ppcp-main__container">
 		<?php include __DIR__ . '/html-main-navigation.php' ?>
-		<?php /*if ( ! $signed_up ): */?><!--
-            <div class="wc-ppcp-signup-container">
-                <h3><?php /*esc_html_e( 'Want to get started more quickly?', 'pymntpl-paypal-woocommerce' ) */?></h3>
-                <div class="wc-ppcp-signup__section">
-                    <div>
-                        <p>
-							<?php /*esc_html_e( 'We have a ton of great documentation that you can reference by following the link below. But if you\'re like me you rarely want to read an entire website to figure out how to get started quickly. Want our quick start guide instead?',
-								'pymntpl-paypal-woocommerce' ) */?>
-                        <p><?php /*esc_html_e( 'Fill out the form and we\'ll send it right away.', 'pymntpl-paypal-woocommerce' ) */?></p>
-                        </p>
-                    </div>
-                </div>
-                <div class="wc-ppcp-signup__section signup-form">
-                    <form>
-						<?php /*echo wp_nonce_field( 'wp_rest' ) */?>
-                        <div class="entry-row">
-                            <input type="text" name="firstname" placeholder="<?php /*esc_html_e( 'First name', 'pymntpl-paypal-woocommerce' ) */?>" value="<?php /*echo $user->get( 'first_name' ) */?>"/>
-                        </div>
-                        <div class="entry-row">
-                            <input type="text" name="email" placeholder="<?php /*esc_html_e( 'Email', 'pymntpl-paypal-woocommerce' ) */?>" value="<?php /*echo get_option( 'admin_email', $user->get( 'email' ) ) */?>"/>
-                        </div class="entry-row">
-                        <div class="entry-row">
-                            <button id="wc-ppcp-signup" class="primary-button"><?php /*esc_html_e( 'Send Me Your Quick Start Guide', 'pymntpl-paypal-woocommerce' ) */?></button>
-                        </div>
-                    </form>
-                </div>
-            </div>
-		--><?php /*endif; */?>
         <div class="wc-ppcp-welcome__content">
             <div class="wc-ppcp-main__row cards-container">
                 <div class="wc-ppcp-main__card">
@@ -88,6 +60,29 @@ $user      = wp_get_current_user();
                         </div>
                     </a>
                 </div>
+				<?php foreach ( $plugins as $key => $plugin ): ?>
+					<?php if ( $plugin->authorized && ! $plugin->active ): ?>
+                        <div class="wc-ppcp-main__card <?php echo $key ?> plugin-card-<?php echo $plugin->slug ?>">
+                            <div class="wc-ppcp-main-card__content">
+                                <h3><?php echo $plugin->title ?></h3>
+                                <div class="icon-container <?php echo $key ?>-plugin-icon">
+                                    <img class="icon" src="<?php echo $plugin->urls->icon ?>"/>
+                                </div>
+                                <div class="card-header">
+                                    <p>
+										<?php echo $plugin->tagline ?>
+                                    </p>
+                                    <form id="plugin-filter">
+                                        <a class="<?php echo $plugin->installed ? 'activate-now' : 'install-now' ?> button"
+                                           href="<?php echo $plugin->installed ? esc_url( $plugin->urls->activate ) : esc_url( $plugin->urls->install ) ?>" data-slug="<?php echo esc_attr( $plugin->slug ) ?>"><?php $plugin->installed ? esc_html_e( 'Activate',
+												'pymntpl-paypal-woocommerce' )
+												: esc_html_e( 'Install Now', 'pymntpl-paypal-woocommerce' ) ?></a>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+					<?php endif; ?>
+				<?php endforeach; ?>
             </div>
         </div>
     </div>

@@ -360,6 +360,11 @@ class APISettings extends AbstractSettings {
 		);
 		if ( ! $this->is_connected( $data['environment'] ) ) {
 			$connect_url = $this->generate_connect_link( $data['environment'] );
+			if ( is_wp_error( $connect_url ) ) {
+				$data['disabled']    = true;
+				$connect_url         = '';
+				$data['description'] = __( 'The PayPal connect feature is not available at this time. Please manually enter your client ID and secret key.', 'pymntpl-paypal-woocommerce' );
+			}
 		}
 		ob_start();
 		include $this->assets->config->get_path( 'src/Admin/Views/html-paypal-button.php' );

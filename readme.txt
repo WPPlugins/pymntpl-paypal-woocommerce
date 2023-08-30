@@ -4,7 +4,7 @@ Tags: paypal, paylater, venmo, credit cards
 Requires at least: 4.7
 Tested up to: 6.3
 Requires PHP: 7.1
-Stable tag: 1.0.36
+Stable tag: 1.0.37
 Copyright: Payment Plugins
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
@@ -45,6 +45,10 @@ Our documentation has a step-by-step guide on how to connect the plugin to your 
 Payment Plugins is the team behind several of the highest reviewed and installed Payment integrations for WooCommerce.
 
 == Changelog ==
+= 1.0.37 - 8/30/23 =
+* Added - Advanced Settings option where merchants can enable/disable the PayPal change shipping address option. If enabled, the customer cannot change
+* Updated - Improved logic for rendering express buttons on product pages rendered by the product_page shortcode
+the shipping address in the PayPal popup.
 = 1.0.36 - 8/4/23 =
 * Added - Filter wc_ppcp_checkout_field_validation_label so the validation text can be modified
 * Added - Filter wc_ppcp_is_product_section_disabled so display of payment buttons on product page can be conditionally controlled.

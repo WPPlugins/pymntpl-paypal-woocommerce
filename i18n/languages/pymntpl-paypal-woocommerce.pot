@@ -2,14 +2,14 @@
 # This file is distributed under the same license as the Payment Plugins for PayPal WooCommerce plugin.
 msgid ""
 msgstr ""
-"Project-Id-Version: Payment Plugins for PayPal WooCommerce 1.0.36\n"
+"Project-Id-Version: Payment Plugins for PayPal WooCommerce 1.0.37\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/pymntpl-paypal-woocommerce\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2023-08-04T22:31:41+00:00\n"
+"POT-Creation-Date: 2023-08-30T04:23:59+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.7.1\n"
 "X-Domain: pymntpl-paypal-woocommerce\n"
@@ -365,7 +365,7 @@ msgstr ""
 
 #: src/Admin/Install.php:47
 #: src/Admin/Views/html-main-navigation.php:18
-#: src/Admin/Views/html-main-page.php:45
+#: src/Admin/Views/html-main-page.php:17
 msgid "Settings"
 msgstr ""
 
@@ -476,109 +476,127 @@ msgstr ""
 msgid "The location of the payment buttons in relation to the Add to Cart button."
 msgstr ""
 
-#: src/Admin/Settings/AdvancedSettings.php:14
-#: src/Admin/Settings/AdvancedSettings.php:23
+#: src/Admin/PageController.php:31
+msgid "Payment Plugins for Stripe WooCommerce"
+msgstr ""
+
+#: src/Admin/PageController.php:32
+msgid ""
+"Offer Apple Pay, Google Pay, and buy now pay later options like Affirm, Afterpay and Klarna. Our Stripe\n"
+"\t\t\t\tplugin is the highest rated for WooCommerce."
+msgstr ""
+
+#: src/Admin/Settings/AdvancedSettings.php:15
+#: src/Admin/Settings/AdvancedSettings.php:24
 msgid "Advanced Settings"
 msgstr ""
 
-#: src/Admin/Settings/AdvancedSettings.php:26
+#: src/Admin/Settings/AdvancedSettings.php:27
 msgid "Display Name"
 msgstr ""
 
-#: src/Admin/Settings/AdvancedSettings.php:30
+#: src/Admin/Settings/AdvancedSettings.php:31
 msgid "This is the business name that is displayed in the PayPal popup."
 msgstr ""
 
-#: src/Admin/Settings/AdvancedSettings.php:33
+#: src/Admin/Settings/AdvancedSettings.php:34
 msgid "Order Prefix"
 msgstr ""
 
-#: src/Admin/Settings/AdvancedSettings.php:37
+#: src/Admin/Settings/AdvancedSettings.php:38
 msgid "If you're using the same PayPal account on multiple sites we recommend adding an order prefix to prevent invoice duplicates in PayPal."
 msgstr ""
 
-#: src/Admin/Settings/AdvancedSettings.php:40
+#: src/Admin/Settings/AdvancedSettings.php:41
 msgid "Locale Setting"
 msgstr ""
 
-#: src/Admin/Settings/AdvancedSettings.php:44
+#: src/Admin/Settings/AdvancedSettings.php:45
 msgid "Auto"
 msgstr ""
 
-#: src/Admin/Settings/AdvancedSettings.php:45
+#: src/Admin/Settings/AdvancedSettings.php:46
 msgid "Site language"
 msgstr ""
 
-#: src/Admin/Settings/AdvancedSettings.php:48
+#: src/Admin/Settings/AdvancedSettings.php:49
 msgid ""
 "If set to auto, PayPal will determine the language to render the PayPal buttons in based on the customer's IP address and browser settings. If set to site, the plugin will use the \n"
 "\t\t\t\tWordPress site locale setting."
 msgstr ""
 
-#: src/Admin/Settings/AdvancedSettings.php:52
+#: src/Admin/Settings/AdvancedSettings.php:53
 msgid "Refund On Cancel"
 msgstr ""
 
-#: src/Admin/Settings/AdvancedSettings.php:57
+#: src/Admin/Settings/AdvancedSettings.php:58
 msgid "If enabled, the plugin will process a payment cancellation or refund within PayPal when the order's status is set to cancelled."
 msgstr ""
 
-#: src/Admin/Settings/AdvancedSettings.php:61
+#: src/Admin/Settings/AdvancedSettings.php:62
 msgid "Capture Status"
 msgstr ""
 
-#: src/Admin/Settings/AdvancedSettings.php:65
+#: src/Admin/Settings/AdvancedSettings.php:66
 msgid "Completed"
 msgstr ""
 
-#: src/Admin/Settings/AdvancedSettings.php:66
+#: src/Admin/Settings/AdvancedSettings.php:67
 msgid "Processing"
 msgstr ""
 
-#: src/Admin/Settings/AdvancedSettings.php:67
+#: src/Admin/Settings/AdvancedSettings.php:68
 msgid "Manual"
 msgstr ""
 
-#: src/Admin/Settings/AdvancedSettings.php:70
+#: src/Admin/Settings/AdvancedSettings.php:71
 msgid "For orders that are authorized, when the order is set to this status, it will trigger a capture. When set to manual, the payment must be manually captured."
 msgstr ""
 
-#: src/Admin/Settings/AdvancedSettings.php:73
+#: src/Admin/Settings/AdvancedSettings.php:74
 msgid "Cart Button Location"
-msgstr ""
-
-#: src/Admin/Settings/AdvancedSettings.php:77
-#: src/Admin/Settings/AdvancedSettings.php:88
-#: src/Admin/Settings/PayLaterMessageSettings.php:457
-msgid "Below checkout button"
 msgstr ""
 
 #: src/Admin/Settings/AdvancedSettings.php:78
 #: src/Admin/Settings/AdvancedSettings.php:89
+#: src/Admin/Settings/PayLaterMessageSettings.php:457
+msgid "Below checkout button"
+msgstr ""
+
+#: src/Admin/Settings/AdvancedSettings.php:79
+#: src/Admin/Settings/AdvancedSettings.php:90
 msgid "Above checkout button"
 msgstr ""
 
-#: src/Admin/Settings/AdvancedSettings.php:81
+#: src/Admin/Settings/AdvancedSettings.php:82
 msgid "The location of the payment buttons in relation to the Proceed to checkout button."
 msgstr ""
 
-#: src/Admin/Settings/AdvancedSettings.php:84
+#: src/Admin/Settings/AdvancedSettings.php:85
 msgid "Mini-Cart Button Location"
 msgstr ""
 
-#: src/Admin/Settings/AdvancedSettings.php:92
+#: src/Admin/Settings/AdvancedSettings.php:93
 msgid "The location of the payment buttons in relation to the mini-cart checkout button."
 msgstr ""
 
-#: src/Admin/Settings/AdvancedSettings.php:95
+#: src/Admin/Settings/AdvancedSettings.php:96
 msgid "Validate Checkout Fields"
 msgstr ""
 
-#: src/Admin/Settings/AdvancedSettings.php:99
+#: src/Admin/Settings/AdvancedSettings.php:100
 msgid ""
 "Enable this option if you want the PayPal plugin to validate the checkout page required fields when the PayPal button is clicked. If required fields are missing,\n"
 "\t\t\t\ta notice will be shown to the customer on the checkout page. PayPal has the ability to provide the billing and shipping address info automatically so we recommend leaving this option off. \n"
 "\t\t\t\tThe checkout fields won't be validated if your customer clicks the express checkout PayPal buttons since the fields will be populated by PayPal automatically."
+msgstr ""
+
+#: src/Admin/Settings/AdvancedSettings.php:105
+msgid "Disable PayPal Shipping Address"
+msgstr ""
+
+#: src/Admin/Settings/AdvancedSettings.php:110
+msgid "If enabled, the customer will not be able to change their shipping address in the PayPal popup. This option has no effect on express checkout on the checkout page."
 msgstr ""
 
 #: src/Admin/Settings/APISettings.php:21
@@ -703,6 +721,10 @@ msgstr ""
 
 #: src/Admin/Settings/APISettings.php:239
 msgid "Your PayPal account has been connected."
+msgstr ""
+
+#: src/Admin/Settings/APISettings.php:366
+msgid "The PayPal connect feature is not available at this time. Please manually enter your client ID and secret key."
 msgstr ""
 
 #: src/Admin/Settings/PayLaterMessageSettings.php:25
@@ -879,33 +901,41 @@ msgid "Main Page"
 msgstr ""
 
 #: src/Admin/Views/html-main-navigation.php:21
-#: src/Admin/Views/html-main-page.php:59
+#: src/Admin/Views/html-main-page.php:31
 msgid "Documentation"
 msgstr ""
 
 #: src/Admin/Views/html-main-navigation.php:24
-#: src/Admin/Views/html-main-page.php:77
+#: src/Admin/Views/html-main-page.php:49
 msgid "Support"
 msgstr ""
 
-#: src/Admin/Views/html-main-page.php:51
+#: src/Admin/Views/html-main-page.php:23
 msgid "Connect your PayPal account, enable payment methods, and customize the plugin settings to fit your business needs."
 msgstr ""
 
-#: src/Admin/Views/html-main-page.php:66
+#: src/Admin/Views/html-main-page.php:38
 msgid "Want in depth documentation?"
 msgstr ""
 
-#: src/Admin/Views/html-main-page.php:68
+#: src/Admin/Views/html-main-page.php:40
 msgid "Our config guide and API docs are a great place to start."
 msgstr ""
 
-#: src/Admin/Views/html-main-page.php:83
+#: src/Admin/Views/html-main-page.php:55
 msgid "Have a question?"
 msgstr ""
 
-#: src/Admin/Views/html-main-page.php:85
+#: src/Admin/Views/html-main-page.php:57
 msgid "Our support team is ready to assist you."
+msgstr ""
+
+#: src/Admin/Views/html-main-page.php:77
+msgid "Activate"
+msgstr ""
+
+#: src/Admin/Views/html-main-page.php:79
+msgid "Install Now"
 msgstr ""
 
 #: src/Admin/Views/html-support-page.php:12
@@ -993,52 +1023,56 @@ msgstr ""
 msgid "PayPal does not support currency %. Please use a supported currency."
 msgstr ""
 
-#: src/PaymentHandler.php:100
+#: src/PaymentHandler.php:65
+msgid "Please click the PayPal button before proceeding with your order."
+msgstr ""
+
+#: src/PaymentHandler.php:103
 msgid "Error processing payment. Reason: %s"
 msgstr ""
 
-#: src/PaymentHandler.php:133
+#: src/PaymentHandler.php:136
 msgid "PayPal capture status is pending. Reason: %1$s. Payment will complete when capture.completed webhook is received."
 msgstr ""
 
-#: src/PaymentHandler.php:148
+#: src/PaymentHandler.php:151
 msgid "PayPal order %s created. %s"
 msgstr ""
 
-#: src/PaymentHandler.php:149
+#: src/PaymentHandler.php:152
 msgid "Capture ID: %s"
 msgstr ""
 
-#: src/PaymentHandler.php:149
+#: src/PaymentHandler.php:152
 msgid "Authorization ID: %s"
 msgstr ""
 
-#: src/PaymentHandler.php:243
+#: src/PaymentHandler.php:240
 msgid "To process a refund, there must be a transaction id associated with the order."
 msgstr ""
 
-#: src/PaymentHandler.php:246
+#: src/PaymentHandler.php:243
 msgid "This payment has a status of Authorize. Only captured payments can be refunded."
 msgstr ""
 
-#: src/PaymentHandler.php:289
+#: src/PaymentHandler.php:286
 msgid "Error capturing payment. Reason: %s"
 msgstr ""
 
-#: src/PaymentHandler.php:293
+#: src/PaymentHandler.php:290
 msgid "Payment captured in PayPal. Capture ID: %s Amount: %s"
 msgstr ""
 
-#: src/PaymentHandler.php:325
+#: src/PaymentHandler.php:322
 msgid "A valid authorization ID is required to perform a void."
 msgstr ""
 
-#: src/PaymentHandler.php:339
-#: src/PaymentHandler.php:370
+#: src/PaymentHandler.php:336
+#: src/PaymentHandler.php:367
 msgid "PayPal authorization cancelled. Authorization ID: %s"
 msgstr ""
 
-#: src/PaymentHandler.php:363
+#: src/PaymentHandler.php:360
 msgid "Order cancellation"
 msgstr ""
 
@@ -1380,6 +1414,10 @@ msgstr ""
 msgid "Error adding product to cart."
 msgstr ""
 
+#: src/Rest/Routes/CartOrder.php:78
+msgid "Please enter a valid shipping address."
+msgstr ""
+
 #: src/Rest/Routes/CartShipping.php:63
 msgid "There are no shipping options available for the provided address."
 msgstr ""
@@ -1624,7 +1662,7 @@ msgstr ""
 #: templates/checkout/paypal.php:25
 #: packages/blocks/assets/js/payment-methods/paypal/index.js:150
 #: packages/blocks/build/blocks-commons.js:1
-#: packages/blocks/build/blocks-commons.js:691
+#: packages/blocks/build/blocks-commons.js:701
 msgid "Cancel"
 msgstr ""
 
@@ -1632,33 +1670,33 @@ msgstr ""
 msgid "Please connect your PayPal account before using PayPal."
 msgstr ""
 
-#: packages/blocks/assets/js/payment-methods/paypal/hooks/use-paypal-options.js:73
+#: packages/blocks/assets/js/payment-methods/paypal/hooks/use-paypal-options.js:58
 #: packages/blocks/build/blocks-commons.js:1
-#: packages/blocks/build/blocks-commons.js:213
+#: packages/blocks/build/blocks-commons.js:198
 msgid "Please fill out all billing and shipping fields before clicking PayPal."
 msgstr ""
 
-#: packages/blocks/assets/js/payment-methods/paypal/hooks/use-paypal-options.js:75
+#: packages/blocks/assets/js/payment-methods/paypal/hooks/use-paypal-options.js:60
 #: packages/blocks/build/blocks-commons.js:1
-#: packages/blocks/build/blocks-commons.js:215
+#: packages/blocks/build/blocks-commons.js:200
 msgid "Please fill out all billing fields before clicking PayPal."
 msgstr ""
 
 #: packages/blocks/assets/js/payment-methods/paypal/hooks/use-validate-checkout.js:16
 #: packages/blocks/build/blocks-commons.js:1
-#: packages/blocks/build/blocks-commons.js:804
+#: packages/blocks/build/blocks-commons.js:814
 msgid "Please click the PayPal button before placing your order."
 msgstr ""
 
 #: packages/blocks/assets/js/payment-methods/paypal/index.js:136
 #: packages/blocks/build/blocks-commons.js:1
-#: packages/blocks/build/blocks-commons.js:677
+#: packages/blocks/build/blocks-commons.js:687
 msgid "Please fill out all required fields and click Place Order."
 msgstr ""
 
 #: packages/blocks/assets/js/payment-methods/paypal/index.js:147
 #: packages/blocks/build/blocks-commons.js:1
-#: packages/blocks/build/blocks-commons.js:688
+#: packages/blocks/build/blocks-commons.js:698
 msgid "Your PayPal payment method is ready to be processed. Please review your order details then click Place Order"
 msgstr ""
 

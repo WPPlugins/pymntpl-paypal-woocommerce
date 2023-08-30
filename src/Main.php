@@ -380,6 +380,7 @@ class Main {
 			add_action( 'before_woocommerce_init', function () {
 				try {
 					\Automattic\WooCommerce\Utilities\FeaturesUtil::declare_compatibility( 'custom_order_tables', $this->file, true );
+					\Automattic\WooCommerce\Utilities\FeaturesUtil::declare_compatibility( 'cart_checkout_blocks', $this->file, true );
 				} catch ( \Exception $e ) {
 				}
 			} );

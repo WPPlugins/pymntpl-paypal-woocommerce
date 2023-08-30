@@ -462,7 +462,7 @@ class PayPalGateway extends AbstractGateway {
 		$values  = [
 			wc_string_to_bool( $setting->get_option( 'paypal_enabled' ) ),
 			wc_string_to_bool( $setting->get_option( 'paylater_enabled' ) ),
-			wc_string_to_bool( $setting->get_option( 'credit_card_enabled' ) )
+			wc_string_to_bool( $setting->get_option( 'card_enabled' ) )
 		];
 
 		return count( array_filter( $values ) ) > 0;

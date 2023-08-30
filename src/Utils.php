@@ -156,7 +156,21 @@ class Utils {
 	public static function get_queried_product_id() {
 		global $product;
 		if ( ! $product || \is_string( $product ) ) {
-			return get_queried_object_id();
+			$object = get_queried_object();
+			if ( $object && $object instanceof \WP_Post ) {
+				if ( $object->post_type === 'page' ) {
+					$content = $object->post_content;
+					if ( $content && \has_shortcode( $content, 'product_page' ) ) {
+						// find the product ID
+						preg_match( '/(?<=\[product_page)\s+id=\"?([\d]+)\"?/', $content, $matches );
+						if ( $matches ) {
+							return $matches[1];
+						}
+					}
+				}
+
+				return $object->ID;
+			}
 		}
 
 		return $product;
