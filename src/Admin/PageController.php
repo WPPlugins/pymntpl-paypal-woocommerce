@@ -45,10 +45,12 @@ class PageController {
 	}
 
 	private function is_main_page() {
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended
 		return isset( $_GET['page'] ) && $_GET['page'] === 'wc-ppcp-main';
 	}
 
 	private function is_initialize_install() {
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended
 		return $this->is_main_page() && isset( $_GET['wc_ppcp_init'] );
 	}
 

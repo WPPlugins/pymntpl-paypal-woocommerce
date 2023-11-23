@@ -46,6 +46,7 @@ class CartCheckout extends AbstractCart {
 	public function handle_post_request( \WP_REST_Request $request ) {
 		$this->request = $request;
 		$this->initialize();
+		// phpcs:ignore WordPress.Security.NonceVerification.Missing
 		$_POST = array_merge( $_POST, $request->get_json_params() );
 
 		$this->payment_method = $this->get_payment_method_from_request( $request );

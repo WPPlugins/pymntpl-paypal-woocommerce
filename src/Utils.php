@@ -26,6 +26,7 @@ class Utils {
 	}
 
 	public static function is_order_review() {
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended
 		return ! empty( $_GET['_ppcp_order_review'] );
 	}
 

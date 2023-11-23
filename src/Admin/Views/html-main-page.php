@@ -12,12 +12,12 @@ $user = wp_get_current_user();
         <div class="wc-ppcp-welcome__content">
             <div class="wc-ppcp-main__row cards-container">
                 <div class="wc-ppcp-main__card">
-                    <a href="<?php echo admin_url( 'admin.php?page=wc-settings&tab=checkout&section=ppcp_api' ) ?>">
+                    <a href="<?php echo esc_url( admin_url( 'admin.php?page=wc-settings&tab=checkout&section=ppcp_api' ) ) ?>">
                         <div class="wc-ppcp-main-card__content">
                             <h3><?php esc_html_e( 'Settings', 'pymntpl-paypal-woocommerce' ) ?></h3>
                             <div class="icon-container">
                                 <!--<span class="dashicons dashicons-admin-generic"></span>-->
-                                <img class="icon" src="<?php echo $assets->assets_url( 'assets/img/settings.svg' ) ?>"/>
+                                <img class="icon" src="<?php echo esc_url( $assets->assets_url( 'assets/img/settings.svg' ) ) ?>"/>
                             </div>
                             <div class="card-header">
                                 <p><?php esc_html_e( 'Connect your PayPal account, enable payment methods, and customize the plugin settings to fit your business needs.', 'pymntpl-paypal-woocommerce' ) ?></p>
@@ -31,7 +31,7 @@ $user = wp_get_current_user();
                             <h3><?php esc_html_e( 'Documentation', 'pymntpl-paypal-woocommerce' ) ?></h3>
                             <div class="icon-container documentation">
                                 <!--<span class="dashicons dashicons-admin-users"></span>-->
-                                <img class="icon" src="<?php echo $assets->assets_url( 'assets/img/documentation.svg' ) ?>"/>
+                                <img class="icon" src="<?php echo esc_url( $assets->assets_url( 'assets/img/documentation.svg' ) ) ?>"/>
                             </div>
                             <div class="card-header">
                                 <p>
@@ -44,12 +44,12 @@ $user = wp_get_current_user();
                     </a>
                 </div>
                 <div class="wc-ppcp-main__card">
-                    <a href="<?php echo admin_url( 'admin.php?page=wc-ppcp-main&section=support' ) ?>">
+                    <a href="<?php echo esc_url( admin_url( 'admin.php?page=wc-ppcp-main&section=support' ) ) ?>">
                         <div class="wc-ppcp-main-card__content">
                             <h3><?php esc_html_e( 'Support', 'pymntpl-paypal-woocommerce' ) ?></h3>
                             <div class="icon-container support">
                                 <!--<span class="dashicons dashicons-admin-users"></span>-->
-                                <img class="icon" src="<?php echo $assets->assets_url( 'assets/img/support.svg' ) ?>"/>
+                                <img class="icon" src="<?php echo esc_url( $assets->assets_url( 'assets/img/support.svg' ) ) ?>"/>
                             </div>
                             <div class="card-header">
                                 <p><?php esc_html_e( 'Have a question?', 'pymntpl-paypal-woocommerce' ) ?>
@@ -62,18 +62,18 @@ $user = wp_get_current_user();
                 </div>
 				<?php foreach ( $plugins as $key => $plugin ): ?>
 					<?php if ( $plugin->authorized && ! $plugin->active ): ?>
-                        <div class="wc-ppcp-main__card <?php echo $key ?> plugin-card-<?php echo $plugin->slug ?>">
+                        <div class="wc-ppcp-main__card <?php echo esc_attr( $key ) ?> plugin-card-<?php echo esc_attr( $plugin->slug ) ?>">
                             <div class="wc-ppcp-main-card__content">
-                                <h3><?php echo $plugin->title ?></h3>
-                                <div class="icon-container <?php echo $key ?>-plugin-icon">
-                                    <img class="icon" src="<?php echo $plugin->urls->icon ?>"/>
+                                <h3><?php echo esc_html( $plugin->title ) ?></h3>
+                                <div class="icon-container <?php echo esc_attr( $key ) ?>-plugin-icon">
+                                    <img class="icon" src="<?php echo esc_url( $plugin->urls->icon ) ?>"/>
                                 </div>
                                 <div class="card-header">
                                     <p>
-										<?php echo $plugin->tagline ?>
+										<?php echo esc_html( $plugin->tagline ) ?>
                                     </p>
                                     <form id="plugin-filter">
-                                        <a class="<?php echo $plugin->installed ? 'activate-now' : 'install-now' ?> button"
+                                        <a class="<?php echo esc_attr( $plugin->installed ) ? 'activate-now' : 'install-now' ?> button"
                                            href="<?php echo $plugin->installed ? esc_url( $plugin->urls->activate ) : esc_url( $plugin->urls->install ) ?>" data-slug="<?php echo esc_attr( $plugin->slug ) ?>"><?php $plugin->installed ? esc_html_e( 'Activate',
 												'pymntpl-paypal-woocommerce' )
 												: esc_html_e( 'Install Now', 'pymntpl-paypal-woocommerce' ) ?></a>

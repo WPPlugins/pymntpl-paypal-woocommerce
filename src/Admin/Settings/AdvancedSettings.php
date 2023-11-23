@@ -137,6 +137,14 @@ class AdvancedSettings extends AbstractSettings {
 		return wc_string_to_bool( $this->get_option( Constants::SHIPPING_ADDRESS_DISABLED, 'no' ) );
 	}
 
+	/**
+	 * @since 1.0.40
+	 * @return bool
+	 */
+	public function is_checkout_validation_enabled() {
+		return \wc_string_to_bool( $this->get_option( 'validate_checkout', 'no' ) );
+	}
+
 	public function get_frontend_script_data() {
 		return [
 			'miniCartLocation' => $this->get_option( 'minicart_location' )
@@ -169,7 +177,8 @@ class AdvancedSettings extends AbstractSettings {
 	 */
 	public function add_payment_method_data( $data, $context ) {
 		if ( $context->is_checkout() ) {
-			$data['paypalAddressDisabled'] = $this->is_shipping_address_disabled();
+			$data['paypalAddressDisabled']     = $this->is_shipping_address_disabled();
+			$data['checkoutValidationEnabled'] = $this->is_checkout_validation_enabled();
 		}
 
 		return $data;

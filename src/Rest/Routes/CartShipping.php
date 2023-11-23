@@ -59,9 +59,7 @@ class CartShipping extends AbstractCart {
 
 		// check if there are any shipping rates available.
 		if ( ! $this->validate_shipping_methods( WC()->shipping()->get_packages() ) ) {
-			if ( empty( $packages ) ) {
-				throw new \Exception( __( 'There are no shipping options available for the provided address.', 'pymntpl-paypal-woocommerce' ), 200 );
-			}
+			throw new \Exception( __( 'There are no shipping options available for the provided address.', 'pymntpl-paypal-woocommerce' ), 200 );
 		}
 
 		// fetch the paypal order

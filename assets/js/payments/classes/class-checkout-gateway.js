@@ -18,6 +18,7 @@ class CheckoutGateway extends BaseGateway {
     constructor(cart, props) {
         super(props);
         this.cart = cart;
+        this.shippingAddressChanged = false;
         this.initialize();
     }
 
@@ -268,7 +269,7 @@ class CheckoutGateway extends BaseGateway {
     }
 
     populateCheckoutFields(response) {
-        if (!isEmpty(response?.payer?.address)) {
+        if (!this.isAddressPopulationDisabled() && !isEmpty(response?.payer?.address)) {
             let address = convertPayPalAddressToCart(response.payer.address);
             if (isValidAddress(address, ['first_name', 'last_name']) && !isEqual(this.getCartAddress('billing'), address)) {
                 this.populateBillingAddressFields(address);
@@ -290,7 +291,7 @@ class CheckoutGateway extends BaseGateway {
             }
         }
         // update the shipping address if one is included
-        if (this.needsShipping()) {
+        if (!this.isAddressPopulationDisabled() && this.needsShipping()) {
             if (!isEmpty(response?.purchase_units?.[0]?.shipping?.address)) {
                 let address = convertPayPalAddressToCart(response.purchase_units[0].shipping.address);
                 let name = '';
@@ -390,6 +391,17 @@ class CheckoutGateway extends BaseGateway {
                 }
             }
         }
+        if (data.shipping_address) {
+            this.shippingAddressChanged = !isEqual(
+                convertPayPalAddressToCart(data.shipping_address, true),
+                {
+                    city: getFieldValue('shipping_city'),
+                    state: getFieldValue('shipping_state'),
+                    postcode: getFieldValue('shipping_postcode'),
+                    country: getFieldValue('shipping_country')
+                }
+            );
+        }
         this.cart.trigger('checkout_on_shipping_change', data, shippingMethod, this);
         return super.onShippingChange(data, actions, this.convertFormToData());
     }
@@ -459,6 +471,14 @@ class CheckoutGateway extends BaseGateway {
 
     isPayPalAddressDisabled() {
         return this.settings.paypalAddressDisabled;
+    }
+
+    isValidationEnabled() {
+        return this.settings.checkoutValidationEnabled;
+    }
+
+    isAddressPopulationDisabled() {
+        return this.isPayPalAddressDisabled() || !this.shippingAddressChanged;
     }
 }
 

@@ -924,11 +924,13 @@ class PayLaterMessageSettings extends AbstractSettings {
 		if ( $product && $this->is_shop_section_enabled() ) {
 			$location = $this->get_option( 'shop_location' );
 			$content  = '<div class="wc-ppcp-paylater-msg-shop-container" id="wc-ppcp-paylater-msg-' . $product->get_id() . '" style="display: none"></div>';
-			if ( doing_action( 'woocommerce_after_shop_loop_item_title' ) && $location === 'below_price' ) {
+			//phpcs:disable WordPress.Security.EscapeOutput.OutputNotEscaped
+            if ( doing_action( 'woocommerce_after_shop_loop_item_title' ) && $location === 'below_price' ) {
 				echo $content;
 			} elseif ( doing_action( 'woocommerce_after_shop_loop_item' ) && $location === 'below_add_to_cart' ) {
 				echo $content;
 			}
+			//phpcs:enable WordPress.Security.EscapeOutput.OutputNotEscaped
 		}
 	}
 

@@ -26,7 +26,7 @@ class PayLaterMessageCheckout extends PayLaterBaseMessage {
             case 'above_button':
                 el = document.querySelector('.wc-ppcp-checkout-container');
                 if (el) {
-                    $(el).prepend('<div id="wc-ppcp-paylater-msg-checkout"></div>');
+                    $(el).empty().prepend('<div id="wc-ppcp-paylater-msg-checkout"></div>');
                     el = document.getElementById('wc-ppcp-paylater-msg-checkout');
                 } else {
                     setTimeout(this.createMessage.bind(this), 500);

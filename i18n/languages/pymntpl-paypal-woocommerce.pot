@@ -2,14 +2,14 @@
 # This file is distributed under the same license as the Payment Plugins for PayPal WooCommerce plugin.
 msgid ""
 msgstr ""
-"Project-Id-Version: Payment Plugins for PayPal WooCommerce 1.0.39\n"
+"Project-Id-Version: Payment Plugins for PayPal WooCommerce 1.0.40\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/pymntpl-paypal-woocommerce\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2023-10-04T00:09:57+00:00\n"
+"POT-Creation-Date: 2023-11-23T16:19:30+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.7.1\n"
 "X-Domain: pymntpl-paypal-woocommerce\n"
@@ -373,7 +373,7 @@ msgid "If enabled, the PayPal express buttons will be grouped with the Stripe ex
 msgstr ""
 
 #: src/Admin/Install.php:47
-#: src/Admin/Views/html-main-navigation.php:18
+#: src/Admin/Views/html-main-navigation.php:20
 #: src/Admin/Views/html-main-page.php:17
 msgid "Settings"
 msgstr ""
@@ -618,12 +618,12 @@ msgid "Environment"
 msgstr ""
 
 #: src/Admin/Settings/APISettings.php:42
-#: src/Rest/Routes/Admin/AdminWebhookCreate.php:46
+#: src/Rest/Routes/Admin/AdminWebhookCreate.php:53
 msgid "sandbox"
 msgstr ""
 
 #: src/Admin/Settings/APISettings.php:43
-#: src/Rest/Routes/Admin/AdminWebhookCreate.php:46
+#: src/Rest/Routes/Admin/AdminWebhookCreate.php:53
 msgid "production"
 msgstr ""
 
@@ -728,11 +728,11 @@ msgstr ""
 msgid "Press OK to continue deleting your connection data."
 msgstr ""
 
-#: src/Admin/Settings/APISettings.php:239
+#: src/Admin/Settings/APISettings.php:240
 msgid "Your PayPal account has been connected."
 msgstr ""
 
-#: src/Admin/Settings/APISettings.php:366
+#: src/Admin/Settings/APISettings.php:367
 msgid "The PayPal connect feature is not available at this time. Please manually enter your client ID and secret key."
 msgstr ""
 
@@ -905,16 +905,16 @@ msgstr ""
 msgid "Enable Billing Address"
 msgstr ""
 
-#: src/Admin/Views/html-main-navigation.php:15
+#: src/Admin/Views/html-main-navigation.php:17
 msgid "Main Page"
 msgstr ""
 
-#: src/Admin/Views/html-main-navigation.php:21
+#: src/Admin/Views/html-main-navigation.php:23
 #: src/Admin/Views/html-main-page.php:31
 msgid "Documentation"
 msgstr ""
 
-#: src/Admin/Views/html-main-navigation.php:24
+#: src/Admin/Views/html-main-navigation.php:26
 #: src/Admin/Views/html-main-page.php:49
 msgid "Support"
 msgstr ""
@@ -1056,32 +1056,32 @@ msgstr ""
 msgid "Authorization ID: %s"
 msgstr ""
 
-#: src/PaymentHandler.php:257
+#: src/PaymentHandler.php:260
 msgid "To process a refund, there must be a transaction id associated with the order."
 msgstr ""
 
-#: src/PaymentHandler.php:260
+#: src/PaymentHandler.php:263
 msgid "This payment has a status of Authorize. Only captured payments can be refunded."
 msgstr ""
 
-#: src/PaymentHandler.php:303
+#: src/PaymentHandler.php:306
 msgid "Error capturing payment. Reason: %s"
 msgstr ""
 
-#: src/PaymentHandler.php:307
+#: src/PaymentHandler.php:310
 msgid "Payment captured in PayPal. Capture ID: %s Amount: %s"
 msgstr ""
 
-#: src/PaymentHandler.php:339
+#: src/PaymentHandler.php:342
 msgid "A valid authorization ID is required to perform a void."
 msgstr ""
 
-#: src/PaymentHandler.php:353
-#: src/PaymentHandler.php:384
+#: src/PaymentHandler.php:356
+#: src/PaymentHandler.php:387
 msgid "PayPal authorization cancelled. Authorization ID: %s"
 msgstr ""
 
-#: src/PaymentHandler.php:377
+#: src/PaymentHandler.php:380
 msgid "Order cancellation"
 msgstr ""
 
@@ -1416,22 +1416,26 @@ msgid "Carrier name is required when the selected carrier is \"Other\"."
 msgstr ""
 
 #: src/Rest/Routes/Admin/AdminWebhookCreate.php:45
+msgid "Webhooks cannot be configured on localhost."
+msgstr ""
+
+#: src/Rest/Routes/Admin/AdminWebhookCreate.php:48
+msgid "PayPal requires https when creating a webhook."
+msgstr ""
+
+#: src/Rest/Routes/Admin/AdminWebhookCreate.php:52
 msgid "You must connect %s before your webhook can be created."
 msgstr ""
 
-#: src/Rest/Routes/Admin/AdminWebhookCreate.php:70
-msgid "Your webhook as been created in PayPal."
-msgstr ""
-
-#: src/Rest/Routes/Admin/AdminWebhookCreate.php:76
-msgid "Webhooks cannot be configured on localhost."
+#: src/Rest/Routes/Admin/AdminWebhookCreate.php:77
+msgid "Your webhook has been created in PayPal."
 msgstr ""
 
 #: src/Rest/Routes/Admin/ConnectAccount.php:127
 msgid "Your API credentials have been saved and your PayPal account is connected."
 msgstr ""
 
-#: src/Rest/Routes/CartCheckout.php:73
+#: src/Rest/Routes/CartCheckout.php:74
 msgid "Please fill out all required fields then click Place Order."
 msgstr ""
 
@@ -1443,11 +1447,11 @@ msgstr ""
 msgid "Please enter a valid shipping address."
 msgstr ""
 
-#: src/Rest/Routes/CartShipping.php:63
+#: src/Rest/Routes/CartShipping.php:62
 msgid "There are no shipping options available for the provided address."
 msgstr ""
 
-#: src/Rest/Routes/CartShipping.php:70
+#: src/Rest/Routes/CartShipping.php:68
 msgid "Error fetching order %s. Reason: %s"
 msgstr ""
 
@@ -1459,7 +1463,7 @@ msgstr ""
 msgid "Invalid order key provided."
 msgstr ""
 
-#: src/Rest/Routes/WebhookRoute.php:67
+#: src/Rest/Routes/WebhookRoute.php:68
 msgid "Verification of Webhook signature failed."
 msgstr ""
 
@@ -1475,7 +1479,7 @@ msgstr ""
 msgid "for"
 msgstr ""
 
-#: src/Traits/Settings.php:197
+#: src/Traits/Settings.php:196
 msgid "Click to copy"
 msgstr ""
 

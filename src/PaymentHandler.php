@@ -184,7 +184,10 @@ class PaymentHandler {
 	}
 
 	public function get_paypal_order_id_from_request() {
-		return isset( $_POST[ $this->payment_method->id . '_paypal_order_id' ] ) ? sanitize_text_field( $_POST[ $this->payment_method->id . '_paypal_order_id' ] ) : null;
+		// phpcs:disable WordPress.Security.NonceVerification.Missing
+		return isset( $_POST[ $this->payment_method->id . '_paypal_order_id' ] )
+			? sanitize_text_field( wp_unslash( $_POST[ $this->payment_method->id . '_paypal_order_id' ] ) )
+			: null;
 	}
 
 	/**

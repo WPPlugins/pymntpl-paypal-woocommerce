@@ -44,7 +44,7 @@ trait CheckoutRouteTrait {
 	 * @return bool
 	 */
 	public function is_checkout_validation_enabled( $request ) {
-		return apply_filters( 'wc_ppcp_is_checkout_validation_enabled', \wc_string_to_bool( $this->settings->get_option( 'validate_checkout', 'no' ) ), $request );
+		return apply_filters( 'wc_ppcp_is_checkout_validation_enabled', $this->settings->is_checkout_validation_enabled(), $request );
 	}
 
 }

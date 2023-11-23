@@ -4,7 +4,7 @@ Tags: paypal, paylater, venmo, credit cards
 Requires at least: 4.7
 Tested up to: 6.4
 Requires PHP: 7.1
-Stable tag: 1.0.39
+Stable tag: 1.0.40
 Copyright: Payment Plugins
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
@@ -45,6 +45,12 @@ Our documentation has a step-by-step guide on how to connect the plugin to your 
 Payment Plugins is the team behind several of the highest reviewed and installed Payment integrations for WooCommerce.
 
 == Changelog ==
+= 1.0.40 - 11/23/23 =
+* Added - German translation file added. [Support thread](https://wordpress.org/support/topic/german-translation-168/)
+* Updated - Performance improvements on checkout page when processing a payment.
+* Fixed - Prevent duplicate Pay Later message on checkout page.
+* Fixed - Unsupported regular expression for older versions of Safari.
+* Fixed - FunnelKit upsell order issue introduced in recent version of FunnelKit
 = 1.0.39 - 10/3/23 =
 * Added - When validate required fields option is enabled, validate Germanized checkboxes.
 * Added - Ensure PayPal button is disabled on product page if variation isn't selected.

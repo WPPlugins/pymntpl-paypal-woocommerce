@@ -90,7 +90,7 @@ class CoreFactories {
 		if ( isset( $this->factories[ $key ] ) ) {
 			return $this->factories[ $key ];
 		}
-		\trigger_error( 'Invalid factory key ' . $key );
+		\trigger_error( 'Invalid factory key ' . esc_html( $key ) );
 
 		return null;
 	}

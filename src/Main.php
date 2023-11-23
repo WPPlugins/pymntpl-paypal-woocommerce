@@ -385,7 +385,7 @@ class Main {
 	}
 
 	public function load_text_domain() {
-		load_plugin_textdomain( 'pymntpl-paypal-woocommerce', false, $this->path . 'i18n/languages' );
+		load_plugin_textdomain( 'pymntpl-paypal-woocommerce', false, dirname( $this->plugin_name ) . '/i18n/languages' );
 	}
 
 	private function declare_features() {
