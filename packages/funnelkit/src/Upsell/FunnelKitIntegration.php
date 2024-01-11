@@ -1,9 +1,9 @@
 <?php
 
-namespace PaymentPlugins\PPCP\WooFunnels\Upsell;
+namespace PaymentPlugins\PPCP\FunnelKit\Upsell;
 
 use PaymentPlugins\PayPalSDK\PayPalClient;
-use PaymentPlugins\PPCP\WooFunnels\Upsell\Rest\Routes\UpsellOrderRoute;
+use PaymentPlugins\PPCP\FunnelKit\Upsell\Rest\Routes\UpsellOrderRoute;
 use PaymentPlugins\WooCommerce\PPCP\Assets\AssetsApi;
 use PaymentPlugins\WooCommerce\PPCP\Constants;
 use PaymentPlugins\WooCommerce\PPCP\Integrations\PluginIntegrationsRegistry;
@@ -12,9 +12,9 @@ use PaymentPlugins\WooCommerce\PPCP\Logger;
 use PaymentPlugins\WooCommerce\PPCP\Payments\Gateways\AbstractGateway;
 use PaymentPlugins\WooCommerce\PPCP\WPPayPalClient;
 
-class WooFunnelsIntegration implements PluginIntegrationType {
+class FunnelKitIntegration implements PluginIntegrationType {
 
-	public $id = 'woofunnels_upsell';
+	public $id = 'funnelkit_upsell';
 
 	private $active;
 
@@ -121,7 +121,7 @@ class WooFunnelsIntegration implements PluginIntegrationType {
 		if ( class_exists( 'WFOCU_Common' ) ) {
 			if ( \WFOCU_Common::is_load_admin_assets( 'all' ) ) {
 				// enqueue admin scripts
-				$this->assets->enqueue_script( 'wc-ppcp-funnelkit-admin', 'build/woofunnels-upsell-admin.js' );
+				$this->assets->enqueue_script( 'wc-ppcp-funnelkit-admin', 'build/funnelkit-upsell-admin.js' );
 			}
 		}
 	}

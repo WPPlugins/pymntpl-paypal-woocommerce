@@ -1,9 +1,9 @@
 <?php
 
-namespace PaymentPlugins\PPCP\WooFunnels\Upsell;
+namespace PaymentPlugins\PPCP\FunnelKit\Upsell;
 
 class PaymentGatewaysRegistry extends \PaymentPlugins\WooCommerce\PPCP\Registry\BaseRegistry {
 
-	protected $registry_id = 'woofunnels_gateways';
+	protected $registry_id = 'funnelkit_gateways';
 
 }

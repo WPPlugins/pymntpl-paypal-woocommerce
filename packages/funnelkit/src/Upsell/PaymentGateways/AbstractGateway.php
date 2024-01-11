@@ -1,6 +1,6 @@
 <?php
 
-namespace PaymentPlugins\PPCP\WooFunnels\Upsell\PaymentGateways;
+namespace PaymentPlugins\PPCP\FunnelKit\Upsell\PaymentGateways;
 
 use PaymentPlugins\PayPalSDK\Amount;
 use PaymentPlugins\PayPalSDK\Breakdown;

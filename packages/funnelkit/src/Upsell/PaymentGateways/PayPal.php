@@ -1,6 +1,6 @@
 <?php
 
-namespace PaymentPlugins\PPCP\WooFunnels\Upsell\PaymentGateways;
+namespace PaymentPlugins\PPCP\FunnelKit\Upsell\PaymentGateways;
 
 use PaymentPlugins\WooCommerce\PPCP\Constants;
 
@@ -30,9 +30,9 @@ class PayPal extends AbstractGateway {
 	}
 
 	public function get_payment_method_script_handles() {
-		$this->assets->register_script( 'wc-ppcp-woofunnels', 'build/wc-ppcp-woofunnels-upsell.js' );
+		$this->assets->register_script( 'wc-ppcp-funnelkit', 'build/wc-ppcp-funnelkit-upsell.js' );
 
-		return [ 'wc-ppcp-woofunnels' ];
+		return [ 'wc-ppcp-funnelkit' ];
 	}
 
 	public function is_run_without_token() {

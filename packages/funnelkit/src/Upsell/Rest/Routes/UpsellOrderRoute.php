@@ -1,6 +1,6 @@
 <?php
 
-namespace PaymentPlugins\PPCP\WooFunnels\Upsell\Rest\Routes;
+namespace PaymentPlugins\PPCP\FunnelKit\Upsell\Rest\Routes;
 
 use PaymentPlugins\PayPalSDK\OrderApplicationContext;
 use PaymentPlugins\PayPalSDK\PayPalClient;

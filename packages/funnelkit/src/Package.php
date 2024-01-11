@@ -1,28 +1,27 @@
 <?php
 
-namespace PaymentPlugins\PPCP\WooFunnels;
+namespace PaymentPlugins\PPCP\FunnelKit;
 
 use PaymentPlugins\PayPalSDK\PayPalClient;
-use PaymentPlugins\PPCP\WooFunnels\Checkout\FieldMappings;
-use PaymentPlugins\PPCP\WooFunnels\Upsell\PaymentGatewaysController;
-use PaymentPlugins\WooCommerce\PPCP\Admin\Settings\APISettings;
+use PaymentPlugins\PPCP\FunnelKit\Checkout\FieldMappings;
+use PaymentPlugins\PPCP\FunnelKit\Upsell\PaymentGatewaysController;
 use PaymentPlugins\WooCommerce\PPCP\Assets\AssetsApi;
 use PaymentPlugins\WooCommerce\PPCP\Cache\CacheHandler;
 use PaymentPlugins\WooCommerce\PPCP\Config;
 use PaymentPlugins\WooCommerce\PPCP\Package\AbstractPackage;
 use PaymentPlugins\WooCommerce\PPCP\PaymentButtonController;
 use PaymentPlugins\WooCommerce\PPCP\PaymentHandler;
-use PaymentPlugins\PPCP\WooFunnels\Upsell\PaymentGateways\PayPal;
+use PaymentPlugins\PPCP\FunnelKit\Upsell\PaymentGateways\PayPal;
 
 class Package extends AbstractPackage {
 
-	public $id = 'woofunnels';
+	public $id = 'funnelkit';
 
-	const ASSETS = 'woofunnelsAssets';
+	const ASSETS = 'funnelkitAssets';
 
 	public function initialize() {
 		if ( $this->is_upsell_active() ) {
-			$this->container->get( Upsell\WooFunnelsIntegration::class );
+			$this->container->get( Upsell\FunnelKitIntegration::class );
 			$this->container->get( PaymentGatewaysController::class );
 		}
 		if ( $this->is_checkout_active() ) {
@@ -50,8 +49,8 @@ class Package extends AbstractPackage {
 	}
 
 	private function register_upsell() {
-		$this->container->register( Upsell\WooFunnelsIntegration::class, function ( $container ) {
-			return new Upsell\WooFunnelsIntegration(
+		$this->container->register( Upsell\FunnelKitIntegration::class, function ( $container ) {
+			return new Upsell\FunnelKitIntegration(
 				true,
 				$container->get( PayPalClient::class ),
 				$container->get( self::ASSETS )

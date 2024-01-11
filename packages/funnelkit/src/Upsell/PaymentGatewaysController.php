@@ -1,8 +1,8 @@
 <?php
 
-namespace PaymentPlugins\PPCP\WooFunnels\Upsell;
+namespace PaymentPlugins\PPCP\FunnelKit\Upsell;
 
-use PaymentPlugins\PPCP\WooFunnels\Upsell\PaymentGateways\PayPal;
+use PaymentPlugins\PPCP\FunnelKit\Upsell\PaymentGateways\PayPal;
 use PaymentPlugins\WooCommerce\PPCP\Admin\Settings\APISettings;
 use PaymentPlugins\WooCommerce\PPCP\Constants;
 use PaymentPlugins\WooCommerce\PPCP\Main;
@@ -15,7 +15,7 @@ class PaymentGatewaysController {
 	public function __construct( PaymentGatewaysRegistry $registry ) {
 		$this->registry = $registry;
 		add_action( 'init', [ $this->registry, 'initialize' ] );
-		add_filter( 'woocommerce_ppcp_woofunnels_gateways_registration', [ $this, 'register_gateways' ], 10, 2 );
+		add_filter( 'woocommerce_ppcp_funnelkit_gateways_registration', [ $this, 'register_gateways' ], 10, 2 );
 		add_filter( 'wfocu_wc_get_supported_gateways', [ $this, 'get_supported_gateways' ] );
 		add_filter( 'wfocu_subscriptions_get_supported_gateways', [ $this, 'get_subscription_gateways' ] );
 		add_filter( 'wfocu_gateways_paypal_support_non_reference_trans', [ $this, 'add_no_reference_txn_support' ] );
@@ -34,7 +34,7 @@ class PaymentGatewaysController {
 
 	private function get_payment_gateways() {
 		return [
-			'ppcp' => 'PaymentPlugins\PPCP\WooFunnels\Upsell\PaymentGateways\PayPal'
+			'ppcp' => 'PaymentPlugins\PPCP\FunnelKit\Upsell\PaymentGateways\PayPal'
 		];
 	}
 

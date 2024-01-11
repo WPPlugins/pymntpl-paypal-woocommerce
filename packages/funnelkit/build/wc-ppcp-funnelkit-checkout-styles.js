@@ -5,4 +5,4 @@ var __webpack_exports__ = {};
 
 /******/ })()
 ;
-//# sourceMappingURL=wc-ppcp-woofunnels-checkout-styles.js.map
+//# sourceMappingURL=wc-ppcp-funnelkit-checkout-styles.js.map

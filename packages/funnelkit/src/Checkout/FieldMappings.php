@@ -1,6 +1,6 @@
 <?php
 
-namespace PaymentPlugins\PPCP\WooFunnels\Checkout;
+namespace PaymentPlugins\PPCP\FunnelKit\Checkout;
 
 use PaymentPlugins\WooCommerce\PPCP\Cache\CacheInterface;
 

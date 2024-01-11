@@ -88,7 +88,7 @@ class WebhookRoute extends AbstractRoute {
 			try {
 				$this->log->info(
 					sprintf( 'Executing action %s', $this->get_action_name( $event->event_type ) ),
-					$this->api_settings->debug_webhook_enabled()
+					'webhook'
 				);
 
 				do_action( $this->get_action_name( $event->event_type ), $event->resource, $event, $request );

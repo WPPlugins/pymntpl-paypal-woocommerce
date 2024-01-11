@@ -1,6 +1,6 @@
 <?php
 
-namespace PaymentPlugins\PPCP\WooFunnels\Cart;
+namespace PaymentPlugins\PPCP\FunnelKit\Cart;
 
 use PaymentPlugins\WooCommerce\PPCP\PaymentButtonController;
 

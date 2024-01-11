@@ -1,8 +1,8 @@
 <?php
 
-namespace PaymentPlugins\PPCP\WooFunnels\Checkout;
+namespace PaymentPlugins\PPCP\FunnelKit\Checkout;
 
-use PaymentPlugins\PPCP\WooFunnels\Checkout\Compatibility\PayPal;
+use PaymentPlugins\PPCP\FunnelKit\Checkout\Compatibility\PayPal;
 use PaymentPlugins\WooCommerce\PPCP\Assets\AssetsApi;
 use PaymentPlugins\WooCommerce\PPCP\Main;
 use PaymentPlugins\WooCommerce\PPCP\PaymentButtonController;
@@ -16,9 +16,9 @@ class ExpressIntegration {
 	private $assets;
 
 	/**
-	 * @var \PaymentPlugins\PPCP\WooFunnels\Checkout\Compatibility\AbstractGateway[]
+	 * @var \PaymentPlugins\PPCP\FunnelKit\Checkout\Compatibility\AbstractGateway[]
 	 */
-	private $payment_gateways;
+	private $payment_gateways = [];
 
 	public function __construct( AssetsApi $assets ) {
 		$this->assets = $assets;
@@ -35,7 +35,7 @@ class ExpressIntegration {
 		$this->settings = \WFACP_Common::get_page_settings( \WFACP_Common::get_id() );
 		if ( $this->has_express_buttons() ) {
 			Main::container()->get( AssetsApi::class )->enqueue_script( 'wc-ppcp-checkout-express', 'build/js/paypal-express-checkout.js' );
-			$this->assets->enqueue_style( 'wc-ppcp-checkout-express', 'build/wc-ppcp-woofunnels-checkout-styles.css' );
+			$this->assets->enqueue_style( 'wc-ppcp-checkout-express', 'build/wc-ppcp-funnelkit-checkout-styles.css' );
 		}
 	}
 
