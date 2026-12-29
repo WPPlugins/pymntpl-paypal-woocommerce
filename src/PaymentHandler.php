@@ -6,35 +6,30 @@ namespace PaymentPlugins\WooCommerce\PPCP;
 
 use PaymentPlugins\PayPalSDK\Capture;
 use PaymentPlugins\PayPalSDK\Order;
-use PaymentPlugins\PayPalSDK\OrderApplicationContext;
 use PaymentPlugins\PayPalSDK\PatchRequest;
+use PaymentPlugins\PayPalSDK\PaymentSource;
 use PaymentPlugins\PayPalSDK\PurchaseUnit;
-use PaymentPlugins\PayPalSDK\ShippingAddress;
+use PaymentPlugins\PayPalSDK\Token;
 use PaymentPlugins\WooCommerce\PPCP\Cache\CacheInterface;
 use PaymentPlugins\WooCommerce\PPCP\Exception\RetryException;
 use PaymentPlugins\WooCommerce\PPCP\Factories\CoreFactories;
+use PaymentPlugins\WooCommerce\PPCP\Legacy\LegacyPaymentHandler;
 use PaymentPlugins\WooCommerce\PPCP\Payments\Gateways\AbstractGateway;
 use PaymentPlugins\WooCommerce\PPCP\Utilities\NumberUtil;
 use PaymentPlugins\WooCommerce\PPCP\Utilities\OrderFilterUtil;
-use PaymentPlugins\WooCommerce\PPCP\Utilities\OrderLock;
 use PaymentPlugins\WooCommerce\PPCP\Utilities\PayPalFee;
 
-class PaymentHandler {
-
-	public $client;
-
-	private $factories;
-
-	private $cache;
+class PaymentHandler extends LegacyPaymentHandler {
 
 	/**
-	 * @var AbstractGateway
+	 * Maximum number of RetryException retries for a single process_payment() call.
 	 */
-	protected $payment_method;
+	const MAX_PAYMENT_RETRIES = 2;
 
-	private $current_status = [];
-
-	private $use_billing_agreement = false;
+	/**
+	 * @var int Current RetryException depth of process_payment().
+	 */
+	private $payment_retry_count = 0;
 
 	public function __construct( WPPayPalClient $client, CoreFactories $factories, CacheInterface $cache ) {
 		$this->client    = $client;
@@ -51,65 +46,80 @@ class PaymentHandler {
 	}
 
 	public function process_payment( \WC_Order $order ) {
+		if ( $this->payment_method->supports( 'billing_agreement' ) ) {
+			return parent::process_payment( $order );
+		}
 		$this->set_processing( 'payment' );
-		$this->factories->initialize( $order );
+		$this->review_required = false;
+		$this->factories->initialize( $order, $this->payment_method );
 		$paypal_order = null;
 		$needs_update = false;
+		// phpcs:disable WordPress.Security.NonceVerification.Missing
+		$this->payment_method->set_save_payment_method( ! empty( $_POST["{$this->payment_method->id}_save_payment"] ) );
+		$order_id_from_cache = false;
+		$created_in_request  = false;
 		try {
-			if ( $this->use_billing_agreement ) {
-				$args = $this->get_create_order_params( $order );
-				$this->payment_method->logger->info(
-					sprintf( 'Creating PayPal order with billing agreement via %s. Order ID: %s. Args: %s', __METHOD__, $order->get_id(), print_r( $args->toArray(), true ) ),
-					'payment'
-				);
+			$paypal_order_id = $this->get_paypal_order_id_from_request();
+			if ( ! $paypal_order_id || $this->use_billing_agreement ) {
+				$paypal_order_id     = $this->cache->get( sprintf( '%s_%s', $this->payment_method->id, Constants::PAYPAL_ORDER_ID ) );
+				$order_id_from_cache = (bool) $paypal_order_id;
 
-				$paypal_order = $this->client->orderMode( $order )->orders->create( $args );
-			} else {
-				$paypal_order_id = $this->get_paypal_order_id_from_request();
-				if ( ! $paypal_order_id ) {
-					$paypal_order_id = $this->cache->get( Constants::PAYPAL_ORDER_ID );
-					// If there isn't an existing PayPal order ID or this payment method is using the Place Order
-					// button, create a PayPal order.
-					if ( ! $paypal_order_id || $this->payment_method->is_place_order_button() ) {
-						$args = $this->get_create_order_params( $order );
+				// If there isn't an existing PayPal order ID, create a PayPal order.
+				// If the order ID came from the cache, but the customer is now using a saved payment method, create a new order.
+				if ( ! $paypal_order_id || ( $this->payment_method->supports( 'vault' ) && $this->payment_method->should_use_saved_payment_method() ) ) {
+					$args = $this->get_create_order_params( $order );
 
-						$this->payment_method->logger->info(
-							sprintf( 'Creating PayPal order via %s. Order ID: %s. Args: %s', __METHOD__, $order->get_id(), print_r( $args->toArray(), true ) ),
-							'payment'
-						);
+					$this->payment_method->logger->info(
+						sprintf(
+							'Creating PayPal order via %s. Order ID: %s. Args: %s',
+							__METHOD__, $order->get_id(), print_r( $args->toArray(), true )
+						),
+						'payment'
+					);
 
-						$paypal_order = $this->client->orderMode( $order )->orders->create( $args );
-					}
+					$paypal_order       = $this->client->orderMode( $order )->orders->create( $args );
+					$created_in_request = true;
 				}
-				if ( ! $paypal_order ) {
-					$needs_update = true;
-					$paypal_order = $this->client->orderMode( $order )->orders->retrieve( $paypal_order_id );
-					$this->validate_paypal_order( $paypal_order, $order );
-				}
+			}
+			if ( ! $paypal_order ) {
+				$needs_update = true;
+				$paypal_order = $this->client->orderMode( $order )->orders->retrieve( $paypal_order_id );
 			}
 			if ( is_wp_error( $paypal_order ) ) {
+				/**
+				 * @var \WP_Error $paypal_order
+				 */
+				if ( 'INVALID_RESOURCE_ID' === $paypal_order->get_error_code() ) {
+					$this->cache->delete( sprintf( '%s_%s', $this->payment_method->id, Constants::PAYPAL_ORDER_ID ) );
+					throw new RetryException( 'Create new order' );
+				}
 				throw new \Exception( $paypal_order->get_error_message() );
 			}
+
+			$this->validate_paypal_order( $paypal_order, $order, $order_id_from_cache, $created_in_request );
+
 			$paypal_order_id = $paypal_order->getId();
+
 			if ( ! $paypal_order->isComplete() ) {
-				if ( ! $this->use_billing_agreement && $needs_update ) {
+				if ( $needs_update ) {
 					// update the order, so it has the most recent order data.
 					$response = $this->client->orders->update( $paypal_order->getId(), $this->get_update_order_params( $order, $paypal_order ) );
 					if ( is_wp_error( $response ) ) {
 						throw new \Exception( $response->get_error_message() );
 					}
 				}
-				// only try to process payment if this order is the result of a billing agreement (subscription, pre-order etc)
-				// or the order has been approved.
-				if ( ( $this->use_billing_agreement && $paypal_order->isCreated() ) || $paypal_order->getStatus() === Order::APPROVED ) {
-					if ( Order::CAPTURE === $paypal_order->intent ) {
+				/**
+				 * 1. If an order has status approved, then it can be captured or authorized.
+				 * 2. If an order has status created and it has a payment source, then that means
+				 * 3DS was triggered and it can be captured or authorized.
+				 */
+				if ( $paypal_order->isApproved() || ( $paypal_order->isCreated() && $paypal_order->getPaymentSource() ) ) {
+					if ( Order::CAPTURE === $paypal_order->getIntent() ) {
 						$this->payment_method->logger->info( sprintf( 'Capturing payment for PayPal order %s via %s. Order ID: %s', $paypal_order->getId(), __METHOD__, $order->get_id() ), 'payment' );
-						OrderLock::set_order_lock( $order );
-						$paypal_order = $this->client->orders->capture( $paypal_order->getId(), $this->get_payment_source( $order ) );
+						$paypal_order = $this->client->orders->capture( $paypal_order->getId() );
 					} else {
 						$this->payment_method->logger->info( sprintf( 'Authorizing payment for PayPal order %s via %s. Order ID: %s', $paypal_order->getId(), __METHOD__, $order->get_id() ), 'payment' );
-
-						$paypal_order = $this->client->orders->authorize( $paypal_order->getId(), $this->get_payment_source( $order ) );
+						$paypal_order = $this->client->orders->authorize( $paypal_order->getId() );
 					}
 				}
 			}
@@ -127,31 +137,66 @@ class PaymentHandler {
 						$result->initialize( $paypal_order );
 						$this->payment_complete( $order, $result );
 					} else {
-						$order->update_status( 'failed' );
-						$order->add_order_note( sprintf( __( 'Error processing payment. Reason: %s', 'pymntpl-paypal-woocommerce' ),
-							$result->get_error_message() ) );
+						if ( $result->is_wp_error() ) {
+							$order->update_status(
+								'failed',
+								sprintf( __( 'Error processing payment. Reason: %s', 'pymntpl-paypal-woocommerce' ),
+									$result->get_error_message()
+								)
+							);
+						} else {
+							$order->update_status(
+								'failed',
+								sprintf( __( 'Error processing payment. Reason: %s', 'pymntpl-paypal-woocommerce' ),
+									$result->get_error_message()
+								)
+							);
+						}
 					}
+				}
+			} else {
+				if ( $paypal_order instanceof Order ) {
+					$this->cache->set( sprintf( '%s_%s', $this->payment_method->id, Constants::PAYPAL_ORDER_ID ), $paypal_order->getId() );
 				}
 			}
 
-			OrderLock::release_order_lock( $order );
 
 			return $result;
 		} catch ( RetryException $e ) {
-			return $this->process_payment( $order );
+			if ( $this->payment_retry_count < self::MAX_PAYMENT_RETRIES ) {
+				$this->payment_retry_count ++;
+				try {
+					return $this->process_payment( $order );
+				} finally {
+					$this->payment_retry_count --;
+				}
+			}
+			$this->payment_method->logger->error(
+				sprintf(
+					'Payment retry limit of %1$s reached for order %2$s via %3$s. Last retry reason: %4$s',
+					self::MAX_PAYMENT_RETRIES,
+					$order->get_id(),
+					__METHOD__,
+					$e->getMessage()
+				)
+			);
+			$message = __( 'There was an error processing your payment. Please try again.', 'pymntpl-paypal-woocommerce' );
+			$order->update_status(
+				'failed',
+				sprintf( __( 'Error processing payment. Reason: %s', 'pymntpl-paypal-woocommerce' ), $message )
+			);
+
+			return new PaymentResult( false, $order, $this->payment_method, $message );
 		} catch ( \Exception $e ) {
+			$order->update_status(
+				'failed',
+				sprintf( __( 'Error processing payment. Reason: %s', 'pymntpl-paypal-woocommerce' ),
+					$e->getMessage()
+				)
+			);
+
 			return new PaymentResult( false, $order, $this->payment_method, $e->getMessage() );
 		}
-	}
-
-	public function get_payment_source( \WC_Order $order ) {
-		if ( $this->use_billing_agreement ) {
-			$this->factories->initialize( $order );
-
-			return [ 'payment_source' => $this->factories->paymentSource->from_order() ];
-		}
-
-		return [];
 	}
 
 	/**
@@ -159,10 +204,18 @@ class PaymentHandler {
 	 * @param PaymentResult $result
 	 */
 	public function payment_complete( \WC_Order $order, PaymentResult $result ) {
+		if ( $this->review_required ) {
+			$this->payment_requires_review( $order, $result );
+
+			return;
+		}
+		$this->payment_method->add_payment_complete_note( $order, $result );
+		$this->save_order_meta_data( $order, $result->get_paypal_order() );
+
 		if ( $result->is_captured() ) {
 			PayPalFee::add_fee_to_order( $order, $result->get_capture()->getSellerReceivableBreakdown(), false );
 			$capture = $result->get_capture();
-			if ( $capture->getStatus() === Capture::PENDING ) {
+			if ( $capture->isPending() ) {
 				$order->update_meta_data( Constants::CAPTURE_STATUS, Capture::PENDING );
 				$order->set_transaction_id( $capture->getId() );
 				$order->update_status( apply_filters( 'wc_ppcp_capture_pending_order_status', 'on-hold', $order, $result ),
@@ -172,31 +225,32 @@ class PaymentHandler {
 				$order->payment_complete( $result->get_capture_id() );
 			}
 		} else {
+			$order->set_transaction_id( $result->get_authorization_id() );
 			$order->update_meta_data( Constants::AUTHORIZATION_ID, $result->get_authorization_id() );
-			$order->set_status( apply_filters( 'wc_ppcp_authorized_order_status', $this->payment_method->get_option( 'authorize_status', 'on-hold' ), $order, $result->get_paypal_order(), $this ) );
+			$order->update_status( apply_filters( 'wc_ppcp_authorized_order_status', $this->payment_method->get_option( 'authorize_status', 'on-hold' ), $order, $result->get_paypal_order(), $this ) );
 		}
-		$this->add_payment_complete_message( $order, $result );
-		$this->save_order_meta_data( $order, $result->paypal_order );
+
 		do_action( 'wc_ppcp_order_payment_complete', $order, $result, $this );
 	}
 
 	public function add_payment_complete_message( \WC_Order $order, PaymentResult $result ) {
-		$order->add_order_note( sprintf( __( 'PayPal order %s created. %s', 'pymntpl-paypal-woocommerce' ),
-			$result->paypal_order->id, $result->is_captured() ? sprintf( __( 'Capture ID: %s', 'pymntpl-paypal-woocommerce' ), $result->get_capture_id() ) : sprintf( __( 'Authorization ID: %s', 'pymntpl-paypal-woocommerce' ), $result->get_authorization_id() ) ) );
+		$this->payment_method->add_payment_complete_note( $order, $result );
 	}
 
 	public function save_order_meta_data( \WC_Order $order, Order $paypal_order ) {
-		$token = $this->get_payment_method_token_from_paypal_order( $paypal_order );
-		$order->set_payment_method_title( $token->get_payment_method_title() );
-		$order->update_meta_data( Constants::ORDER_ID, $paypal_order->id );
-		$order->update_meta_data( Constants::PPCP_ENVIRONMENT, $this->client->getEnvironment() );
-		$order->update_meta_data( Constants::PAYER_ID, $paypal_order->payer->payer_id );
 		try {
-			do_action( 'wc_ppcp_save_order_meta_data', $order, $paypal_order, $this->payment_method );
+			$token = $this->get_payment_method_token_from_paypal_order( $paypal_order );
+			$token->set_environment( $paypal_order->getEnvironment() );
+			$order->set_payment_method_title( $token->get_payment_method_title() );
+			$order->update_meta_data( Constants::ORDER_ID, $paypal_order->getId() );
+			$order->update_meta_data( Constants::PPCP_ENVIRONMENT, $this->client->getEnvironment() );
+
+			do_action( 'wc_ppcp_save_order_meta_data', $order, $paypal_order, $this->payment_method, $token );
 		} catch ( \Exception $e ) {
 			$this->payment_method->logger->info( sprintf( 'Error saving order data. Error: %s', $e->getMessage() ) );
+		} finally {
+			$order->save();
 		}
-		$order->save();
 	}
 
 	public function get_paypal_order_id_from_request() {
@@ -212,7 +266,7 @@ class PaymentHandler {
 	 * @return \PaymentPlugins\PayPalSDK\Order
 	 */
 	public function get_create_order_params( \WC_Order $order ) {
-		$this->factories->initialize( $order );
+		$this->factories->initialize( $order, $this->payment_method );
 		$paypal_order = $this->factories->order->from_order( $this->payment_method->get_option( 'intent' ) );
 		OrderFilterUtil::filter_order( $paypal_order );
 		/**
@@ -224,12 +278,28 @@ class PaymentHandler {
 			unset( $purchase_unit->items );
 		}
 
+		if ( $this->payment_method->supports( 'vault' ) && $this->payment_method->should_use_saved_payment_method() ) {
+			$id = $this->payment_method->get_saved_payment_method_token_id_from_request( $order );
+			$this->payment_method->set_payment_token_id( $id );
+			$order->update_meta_data( Constants::PAYMENT_METHOD_TOKEN, $id );
+			$payment_source = $this->factories->paymentSource->from_order();
+			$paypal_order->setPaymentSource( $payment_source );
+		} elseif ( $this->use_billing_agreement ) {
+			$id             = $order->get_meta( Constants::BILLING_AGREEMENT_ID );
+			$payment_source = ( new PaymentSource() )
+				->setToken( ( new Token() )->setId( $id )->setType( Token::BILLING_AGREEMENT ) );
+			$paypal_order->setPaymentSource( $payment_source );
+		} else {
+			$paypal_order->setPaymentSource( $this->factories->paymentSource->from_checkout() );
+		}
+
 		return apply_filters( 'wc_ppcp_create_order_params', $paypal_order, $order, $this );
 	}
 
 	protected function get_update_order_params( \WC_Order $order, Order $paypal_order ) {
 		$this->factories->initialize( $order );
 		$patches = [];
+
 		/**
 		 * @var PurchaseUnit $pu
 		 */
@@ -238,15 +308,20 @@ class PaymentHandler {
 		 * @var PurchaseUnit $purchase_unit
 		 */
 		foreach ( $paypal_order->purchase_units as $purchase_unit ) {
-			if ( $purchase_unit->getReferenceId() ) {
-				$pu->setReferenceId( $purchase_unit->getReferenceId() );
-			} else {
-				$pu->setReferenceId( 'default' );
-			}
-			$pu->patch();
-			$pu->addPatchRequest( '', PatchRequest::REPLACE );
+			$purchase_unit->setAmount( $pu->getAmount() );
+			$purchase_unit->setInvoiceId( $pu->getInvoiceId() );
+			$purchase_unit->setCustomId( $pu->getCustomId() );
+			$purchase_unit->setItems( $pu->getItems() );
+			$purchase_unit->setDescription( $pu->getDescription() );
 
-			$patches = array_merge( $patches, $pu->getPatchRequests() );
+			$purchase_unit->setShipping( $pu->getShipping() );
+
+			$purchase_unit->patch();
+			$purchase_unit->addPatchRequest( '', PatchRequest::REPLACE );
+
+			$patches = array_merge( $patches, $purchase_unit->getPatchRequests() );
+
+			//$this->payment_method->logger->info( 'PayPal Patches: ' . print_r( $patches, true ) );
 		}
 
 		/**
@@ -268,10 +343,9 @@ class PaymentHandler {
 	 * @param string    $reason
 	 */
 	public function process_refund( \WC_Order $order, $amount, $reason = '' ) {
-		$id = $order->get_transaction_id();
-		if ( empty( $id ) ) {
-			// transaction is empty so check if there is an authorization ID.
-			$auth_id = $order->get_meta( Constants::AUTHORIZATION_ID );
+		$id      = $order->get_transaction_id();
+		$auth_id = $order->get_meta( Constants::AUTHORIZATION_ID );
+		if ( empty( $id ) || $id === $auth_id ) {
 			if ( ! $auth_id ) {
 				throw new \Exception( __( 'To process a refund, there must be a transaction id associated with the order.',
 					'pymntpl-paypal-woocommerce' ) );
@@ -280,18 +354,10 @@ class PaymentHandler {
 					'pymntpl-paypal-woocommerce' ) );
 			}
 		}
-		$refunds = $order->get_refunds();
-		/**
-		 * @var \WC_Order_Refund $a
-		 * @var \WC_Order_Refund $b
-		 */
-		if ( \is_array( $refunds ) ) {
-			usort( $refunds, function ( $a, $b ) {
-				return $a->get_id() < $b->get_id() ? 1 : - 1;
-			} );
-		}
+		$refund_manager = wc_ppcp_get_container()->get( RefundsManager::class );
+		$refund         = $refund_manager->get_refund();
 
-		return $this->client->orderMode( $order )->captures->refund( $id, $this->factories->refunds->from_refund( $refunds[0], $amount, $reason ) );
+		return $this->client->orderMode( $order )->captures->refund( $id, $this->factories->refunds->from_refund( $refund, $amount, $reason ) );
 	}
 
 	public function process_capture( \WC_Order $order, $amount = '' ) {
@@ -300,7 +366,6 @@ class PaymentHandler {
 		if ( $auth_id ) {
 			$authorization = $this->client->orderMode( $order )->authorizations->retrieve( $auth_id );
 			if ( ! is_wp_error( $authorization ) && ! $authorization->isCaptured() ) {
-				OrderLock::set_order_lock( $order );
 				$amount = $amount ? $amount : $order->get_total();
 				$result = $this->client->orderMode( $order )->authorizations->capture( $auth_id, [
 					'amount' => [
@@ -309,7 +374,6 @@ class PaymentHandler {
 					]
 				] );
 				if ( is_wp_error( $result ) ) {
-					OrderLock::release_order_lock( $order );
 					$order->add_order_note( sprintf( __( 'Error capturing payment. Reason: %s', 'pymntpl-paypal-woocommerce' ),
 						$result->get_error_message() ) );
 				} else {
@@ -344,19 +408,22 @@ class PaymentHandler {
 			$authorization_id = $order->get_meta( Constants::AUTHORIZATION_ID );
 			if ( ! $authorization_id ) {
 				if ( ! $manual ) {
-					return;
+					return false;
 				}
 				throw new \Exception( __( 'A valid authorization ID is required to perform a void.', 'pymntpl-paypal-woocommerce' ) );
 			}
 			// fetch the authorization object and verify that it can be voided.
 			$authorization = $this->client->orderMode( $order )->authorizations->retrieve( $authorization_id );
 			if ( is_wp_error( $authorization ) ) {
+				/**
+				 * @var \WP_Error $authorization
+				 */
 				throw new \Exception( $authorization->get_error_message() );
 			}
 			if ( $authorization->isCreated() ) {
 				$result = $this->client->orderMode( $order )->authorizations->void( $authorization_id );
 				if ( is_wp_error( $result ) ) {
-					throw new \Exception( $authorization->get_error_message() );
+					throw new \Exception( $result->get_error_message() );
 				}
 				if ( ! $order->has_status( 'cancelled' ) ) {
 					$this->set_processing( 'void' );
@@ -375,9 +442,9 @@ class PaymentHandler {
 	/**
 	 * @param \WC_Order $order
 	 *
-	 * @since 1.0.22
 	 * @return void
 	 * @throws \Exception
+	 * @since 1.0.22
 	 */
 	public function process_order_cancellation( \WC_Order $order ) {
 		$txn_id      = $order->get_transaction_id();
@@ -387,10 +454,9 @@ class PaymentHandler {
 			'reason'         => __( 'Order cancellation', 'pymntpl-paypal-woocommerce' ),
 			'refund_payment' => false
 		];
-		if ( ! $txn_id ) {
+		if ( ! $txn_id || $txn_id === $order->get_meta( Constants::AUTHORIZATION_ID ) ) {
 			$result = $this->process_void( $order );
-			if ( ! is_wp_error( $result ) ) {
-				wc_create_refund( $refund_args );
+			if ( ! is_wp_error( $result ) && $result !== false ) {
 				$order->add_order_note( sprintf( __( 'PayPal authorization cancelled. Authorization ID: %s', 'pymntpl-paypal-woocommerce' ), $order->get_meta( Constants::AUTHORIZATION_ID ) ) );
 			}
 		} else {
@@ -415,9 +481,14 @@ class PaymentHandler {
 		return $this->current_status === $status;
 	}
 
-	protected function get_payment_method_token_from_paypal_order( Order $order ) {
+	public function get_payment_method_token_from_paypal_order( Order $order ) {
 		$token = $this->payment_method->get_payment_method_token_instance();
-		$token->initialize_from_payer( $order->payer );
+		$token->initialize_from_paypal_order( $order );
+		if ( ! $token->get_token() && $this->payment_method->supports( 'vault' ) ) {
+			if ( $this->payment_method->get_payment_token_id() ) {
+				$token->set_token( $this->payment_method->get_payment_token_id() );
+			}
+		}
 
 		return $token;
 	}
@@ -429,28 +500,110 @@ class PaymentHandler {
 	/**
 	 * @param \WP_Error|Order $paypal_order
 	 * @param \WC_Order       $order
+	 * @param bool            $order_id_from_cache Whether $paypal_order was resolved from our own
+	 *                                             cached PAYPAL_ORDER_ID rather than a
+	 *                                             client-submitted value. A mismatch in that case
+	 *                                             is our own bookkeeping going stale, not a
+	 *                                             customer/attacker-facing failure - see
+	 *                                             the RetryException branch below.
+	 * @param bool            $created_in_request Whether $paypal_order was created by process_payment() in this request.
 	 *
 	 * @return void
+	 * @throws \Exception
+	 * @throws RetryException
 	 */
-	private function validate_paypal_order( $paypal_order, $order ) {
-		// Only validate orders with a CREATED status because that means they haven't been approved yet.
-		// An order with an APPROVED status means the customer clicked complete payment in the PayPal popup
-		if ( $paypal_order instanceof Order && $paypal_order->isCreated() ) {
-			$this->factories->initialize( $order );
-			$new_order           = $this->factories->order->from_order( $this->payment_method->get_option( 'intent' ) );
-			$shipping_preference = $this->cache->get( Constants::SHIPPING_PREFERENCE );
-			/**
-			 * If the shipping preference is GET_FROM_FILE then we know the PayPal order was created using the PayPal buttons.
-			 * But if the PayPal order created from the WC_Order has shipping preference SET_PROVIDED_ADDRESS, then a new order
-			 * should be created. This ensures the shipping address can't be edited on the PayPal redirect based payment page.
-			 */
-			if ( $shipping_preference === OrderApplicationContext::GET_FROM_FILE ) {
-				if ( $new_order->getApplicationContext()->getShippingPreference() === OrderApplicationContext::SET_PROVIDED_ADDRESS ) {
-					$this->cache->delete( Constants::PAYPAL_ORDER_ID );
-					$this->cache->delete( Constants::SHIPPING_PREFERENCE );
-					throw new RetryException( 'Create new order' );
-				}
+	private function validate_paypal_order( $paypal_order, $order, $order_id_from_cache = false, $created_in_request = false ) {
+		if ( ! $paypal_order instanceof Order ) {
+			return;
+		}
+		// Whenever the PayPal order carries a custom_id, compare it to the WooCommerce order ID
+		// regardless of PayPal order state - an APPROVED order is just as capturable as a
+		// COMPLETED one (see process_payment() below), so this can't be gated to isComplete()
+		// only. custom_id is absent for orders created via the REST-driven cart/express-checkout
+		// flow (PurchaseUnitFactory::from_cart() doesn't set it, since no WC order exists yet at
+		// that point); those orders are bound to the buyer by the session-cache check further
+		// down instead (issue #15 / WPScan 47254).
+		// Only the default purchase unit is checked, the same unit get_paypal_order_amount() uses, so a PayPal order
+		// created outside the plugin with several purchase units can't pay more than one WC order.
+		$purchase_unit = $paypal_order->getPurchaseUnitByReferenceId( Constants::DEFAULT_REFERENCE_ID );
+		if ( ! $purchase_unit ) {
+			throw new \Exception(
+				sprintf(
+					__( 'PayPal order %1$s does not match store order ID %2$s.', 'pymntpl-paypal-woocommerce' ),
+					$paypal_order->getId(),
+					$order->get_id()
+				)
+			);
+		}
+		$custom_id     = $purchase_unit->getCustomId();
+		$has_custom_id = (bool) $custom_id;
+		$ids_match     = $has_custom_id && (int) $custom_id === (int) $order->get_id();
+		// If a custom_id was present and didn't match the WC_Order ID then throw an exception.
+		if ( $has_custom_id && ! $ids_match ) {
+			// Clear the cached PayPal order ID so a retry doesn't keep reusing this same stale
+			// entry - e.g. WooCommerce can create a new order object for a retry after a failed
+			// payment, leaving the cache pointing at a PayPal order already patched to the
+			// abandoned one. The next attempt will fall through to creating a fresh PayPal order
+			// for whichever WC order actually exists at that point.
+			$this->cache->delete( sprintf( '%s_%s', $this->payment_method->id, Constants::PAYPAL_ORDER_ID ) );
+
+			if ( $order_id_from_cache ) {
+				// This is our own cache going stale, not a client-submitted value - retry
+				// transparently now that the cache is cleared, instead of surfacing a hard
+				// failure to the customer for something they didn't do wrong. Whether the
+				// abandoned PayPal order is CREATED/APPROVED/COMPLETE doesn't matter here - it's
+				// never acted on, just replaced.
+				$this->payment_method->logger->info(
+					sprintf(
+						'Cached PayPal order ID %1$s did not match store order %2$s via %3$s. Cache cleared, retrying with a new PayPal order.',
+						$paypal_order->getId(),
+						$order->get_id(),
+						__METHOD__
+					),
+					'payment'
+				);
+				throw new RetryException( 'Create new order' );
 			}
+
+			throw new \Exception(
+				sprintf(
+					__( 'PayPal order %1$s does not match store order ID %2$s.', 'pymntpl-paypal-woocommerce' ),
+					$paypal_order->getId(),
+					$order->get_id()
+				)
+			);
+		}
+
+		// No custom_id: order created from the cart (PurchaseUnitFactory::from_cart(), no WC order
+		// yet). A request-supplied id must then match the one CartOrder/CartItem cached in this
+		// session, so another buyer's order id can't be replayed against this order (#15).
+		// Orders created in this request are skipped since their ID didn't come from the client.
+		if ( ! $has_custom_id && ! $order_id_from_cache && ! $created_in_request ) {
+			$cache_key       = sprintf( '%s_%s', $this->payment_method->id, Constants::PAYPAL_ORDER_ID );
+			$cached_order_id = $this->cache->get( $cache_key );
+			if ( ! $cached_order_id || (string) $cached_order_id !== (string) $paypal_order->getId() ) {
+				// Clear the submitted id (else the retry re-reads it and loops), then retry with a
+				// fresh, WC-order-bound PayPal order.
+				unset( $_POST[ $this->payment_method->id . '_paypal_order_id' ] ); // phpcs:ignore WordPress.Security.NonceVerification.Missing
+				$this->cache->delete( $cache_key );
+				$this->payment_method->logger->info( sprintf( 'PayPal order %1$s not bound to session for store order %2$s. Creating a new PayPal order.', $paypal_order->getId(), $order->get_id() ), 'payment' );
+				throw new RetryException( 'Create new order' );
+			}
+		}
+
+		// A completed PayPal order can't be updated, so its amount may never have been synced with the WC order, e.g. it was
+		// created or captured in the browser, with or without a custom_id. If the amount is less than the order total, the order is put on hold.
+		// DeferredWebhookHandler::process_capture_completed() applies the same check. Orders created in this request are
+		// skipped since their amount comes from the WC order, e.g. a saved payment method returns COMPLETED on create.
+		if ( ! $created_in_request && $paypal_order->isComplete() && ! $this->is_valid_completed_order_amount( $paypal_order, $order ) ) {
+			$this->cache->delete( sprintf( '%s_%s', $this->payment_method->id, Constants::PAYPAL_ORDER_ID ) );
+			$this->review_required = true;
+			$this->payment_method->logger->error( sprintf( 'PayPal order %1$s amount is less than order %2$s total. The order will be placed on hold via %3$s.', $paypal_order->getId(), $order->get_id(), __METHOD__ ), 'payment' );
+		}
+
+		// Skip gateway validation for already-completed orders; those are handled by the ID check above.
+		if ( ! $paypal_order->isComplete() ) {
+			$this->payment_method->validate_paypal_order( $paypal_order, $order );
 		}
 	}
 

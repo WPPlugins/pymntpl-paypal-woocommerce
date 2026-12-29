@@ -129,6 +129,21 @@ class Order extends AbstractObject {
 	}
 
 	/**
+	 * @param string $reference_id
+	 *
+	 * @return \PaymentPlugins\PayPalSDK\PurchaseUnit|null
+	 */
+	public function getPurchaseUnitByReferenceId( $reference_id ) {
+		foreach ( $this->getPurchaseUnits() ?? [] as $purchase_unit ) {
+			if ( $purchase_unit->getReferenceId() === $reference_id ) {
+				return $purchase_unit;
+			}
+		}
+
+		return null;
+	}
+
+	/**
 	 * @return string
 	 */
 	public function getStatus() {

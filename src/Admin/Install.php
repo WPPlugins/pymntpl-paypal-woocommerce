@@ -27,10 +27,14 @@ class Install {
 	}
 
 	public function initialize() {
+		if ( wp_doing_ajax() || ! current_user_can( 'manage_woocommerce' ) ) {
+			return;
+		}
 		if ( get_option( Constants::INSTALL_PROCESS, 'no' ) === 'yes' ) {
 			// redirect to the API Settings page if this is the first time the merchant is installing the plugin.
 			delete_option( Constants::INSTALL_PROCESS );
 			wp_safe_redirect( admin_url( 'admin.php?page=wc-ppcp-main&wc_ppcp_init' ) );
+			exit;
 		}
 	}
 
@@ -44,7 +48,8 @@ class Install {
 
 	public function add_links( $links ) {
 		return $links + [
-				'settings' => sprintf( '<a href="%1$s">%2$s</a>', admin_url( 'admin.php?page=wc-settings&tab=checkout&section=ppcp_api' ), esc_html__( 'Settings', 'pymntpl-paypal-woocommerce' ) )
+				'settings'      => sprintf( '<a href="%1$s">%2$s</a>', admin_url( 'admin.php?page=wc-settings&tab=checkout&section=ppcp_api' ), esc_html__( 'Settings', 'pymntpl-paypal-woocommerce' ) ),
+				'documentation' => sprintf( '<a href="%1$s" target="_blank">%2$s</a>', 'https://paymentplugins.com/documentation/paypal/', esc_html__( 'Documentation', 'pymntpl-paypal-woocommerce' ) )
 			];
 	}
 
